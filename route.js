@@ -7,7 +7,6 @@
     analysis:'返回课程分析', courseMatrix:'返回关联矩阵', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
   const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
   let detailOrigin;
-  let pendingCatalogNavigation;
   let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;
   function read(hash) {
     if (!hash || hash === '#') return {page:'top'};
@@ -97,24 +96,8 @@
     }
     scheduleMark();
   }
-  function finishCatalogNavigation(ticket, finished) {
-    if (pendingCatalogNavigation !== ticket) return;
-    pendingCatalogNavigation = null;
-    if (!finished || history.state?.atlasEntry !== ticket.entry || location.hash !== ticket.hash) return;
-    const detail = document.getElementById('detail');
-    const title = detail.querySelector('h2')?.getBoundingClientRect();
-    const mobile = window.matchMedia('(max-width:700px)').matches;
-    const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
-    detail.focus({preventScroll:true});
-    if (mobile || !title || title.top < headerBottom || title.bottom > window.innerHeight) {
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      detail.scrollIntoView({block:'start',behavior:smooth ? 'smooth' : 'instant'});
-    }
-    scheduleMark();
-  }
   function activate({restore=false, initial=false, repeat=false, source} = {}) {
     if (!repeat && !initial && location.hash === activeHash && history.state?.atlasEntry === entry) return;
-    pendingCatalogNavigation = null;
     const missing = !read(location.hash);
     if (missing) history.replaceState(history.state,'','#explore');
     if (entry) positions.set(entry,window.scrollY);
@@ -129,18 +112,19 @@
     const route = read(location.hash);
     activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
-    const selectingRow = route.page === 'contest' && source?.matches('[data-select],[data-catalog-mirror-id]') &&
-      source.closest('#contestList .catalog-cycle-viewport') && window.JingtuContestList?.select;
-    const ticket = selectingRow ? {entry,hash:activeHash} : null;
+    const catalogPick = route.page === 'contest' && source?.closest('#contestList');
+    const keyboardPick = catalogPick && source === document.activeElement && source.matches(':focus-visible');
     const update = () => onNavigate(route, missing, initial, restore);
-    if (ticket) {
-      pendingCatalogNavigation = ticket;
-      window.JingtuContestList.select(source,update).then(finished=>finishCatalogNavigation(ticket,finished));
+    if (catalogPick && source.closest('.catalog-cycle-viewport')) {
+      window.JingtuContestList.select(source,update);
     } else update();
+    if (keyboardPick) {
+      catalogPick.querySelector('.catalog-pinned [data-select]')?.focus({preventScroll:true});
+    }
     detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
     const back = document.querySelector('[data-return-contest]');
     if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
-    if (!ticket) {
+    if (!catalogPick) {
       if (returningToCatalog) focusCatalogCard(previousOrigin.id);
       else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
       else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
@@ -151,6 +135,7 @@
   function go(hash, source) {
     const same = location.hash === hash;
     const section = hash.startsWith('#contest/') && source?.closest(sourceSections);
+    if (same && section?.id === 'contestList' && source.closest('.catalog-pinned')) return;
     const step = {atlasEntry:String(performance.timeOrigin + performance.now())};
     if (section) {
       const id = decodeURIComponent(hash.slice(9));
@@ -177,13 +162,6 @@
     window.addEventListener('hashchange', () => activate({restore:true}));
     window.addEventListener('scroll',scheduleMark,{passive:true});
     window.addEventListener('resize',scheduleMark);
-    const interruptCatalogNavigation = () => { pendingCatalogNavigation = null; };
-    window.addEventListener('pointerdown',interruptCatalogNavigation,{capture:true,passive:true});
-    window.addEventListener('touchstart',interruptCatalogNavigation,{capture:true,passive:true});
-    window.addEventListener('wheel',event => { if (event.deltaY) interruptCatalogNavigation(); },{capture:true,passive:true});
-    window.addEventListener('keydown',event => {
-      if (!['Shift','Control','Alt','Meta'].includes(event.key)) interruptCatalogNavigation();
-    },true);
     document.addEventListener('click',event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.button !== 0 || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -207,7 +185,6 @@
     }
   }
   window.JingtuRouter = {go,start,replaceAnchor(hash) {
-    pendingCatalogNavigation = null;
     history.replaceState(history.state,'',hash);
     activeHash = hash;
   }};

@@ -133,9 +133,6 @@
     $('#courseCloud').style.transform=`translate(-50%,-50%) scale(${scale})`;
     cloudViewport.scrollLeft=cloudStage.offsetWidth/2+localX*scale-point.x;
     cloudViewport.scrollTop=cloudStage.offsetHeight/2+localY*scale-point.y;
-    $('#cloudZoomReset').textContent=Math.round(cloudZoom*100)+'% · 复位';
-    $('#cloudZoomOut').disabled=cloudZoom<=.6;
-    $('#cloudZoomIn').disabled=cloudZoom>=2.5;
   }
   cloudViewport.addEventListener('wheel',event=>{
     if(!event.deltaY)return;
@@ -145,9 +142,6 @@
     const delta=Math.max(-240,Math.min(240,event.deltaY*unit));
     updateCloudZoom(cloudZoom*Math.exp(-delta*.002),{x:event.clientX-rect.left,y:event.clientY-rect.top});
   },{passive:false});
-  $('#cloudZoomIn').addEventListener('click',()=>updateCloudZoom(cloudZoom*1.2));
-  $('#cloudZoomOut').addEventListener('click',()=>updateCloudZoom(cloudZoom/1.2));
-  $('#cloudZoomReset').addEventListener('click',()=>updateCloudZoom(1));
   function layoutCourseCloud() {
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
     words.sort((a,b)=>(b.dataset.course==='程序设计')-(a.dataset.course==='程序设计'));

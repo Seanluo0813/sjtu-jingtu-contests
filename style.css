@@ -343,12 +343,7 @@ header nav a{color:#573a45}
 
 /* Horizontal course labels use collision-tested bounds within a zoomable viewport. */
 #analysis .coursebox{margin-top:0;overflow:hidden}
-.cloud-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}
-.cloud-toolbar p{margin:0;color:#80636c;font-size:14px;line-height:1.6}
-.cloud-controls{display:flex;align-items:center;gap:6px}
-.cloud-controls button{min-height:44px;min-width:44px;padding:8px 12px;border:1px solid #ecd6cb;border-radius:9px;background:#fff9f6;color:#923746;font-size:14px;cursor:pointer}
-.cloud-controls button:hover{background:#fbeee8}.cloud-controls button:disabled{opacity:.4;cursor:default}
-.cloud-controls button:focus-visible,#courseCloudViewport:focus-visible{outline:2px solid #c8161e;outline-offset:3px}
+#courseCloudViewport:focus-visible{outline:2px solid #c8161e;outline-offset:3px}
 #courseCloudViewport{width:100%;max-width:1000px;height:min(700px,65vw);margin:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7a7ac transparent;border-radius:12px}
 #courseCloudStage{position:relative;min-width:100%;min-height:100%}
 #courseCloud{display:block;position:absolute;width:700px;height:700px;max-width:none;padding:0;margin:0;left:50%;top:50%;transform-origin:center;background:none}
@@ -359,7 +354,7 @@ header nav a{color:#573a45}
 #courseCloud>.muted{position:absolute;top:45%;width:100%;text-align:center}
 #courseCloud.cloud-fallback{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px}
 #courseCloud.cloud-fallback .course-word{position:static!important;transform:none!important;font-size:22px!important}
-@media(max-width:700px){#courseCloudViewport{height:calc(100vw - 84px)}.cloud-toolbar{gap:10px}.cloud-toolbar p{font-size:14px}}
+@media(max-width:700px){#courseCloudViewport{height:calc(100vw - 84px)}}
 
 #calendarList .calendar-date{color:#111;font-size:16px;line-height:1.7;font-weight:500}#calendarList .calendar-date small{display:block;color:#333;font-size:14px;font-weight:400;margin-top:6px}.calendarbox .month-cell span,.calendarbox .month-cell small{font-size:14px}.calendarbox .month-cell strong{font-size:26px}.calendarbox .calendar-name strong{font-size:15px}.calendarbox .calendar-name small,.calendarbox .calendar-caption{font-size:14px}
 

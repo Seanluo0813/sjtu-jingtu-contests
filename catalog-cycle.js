@@ -1,8 +1,8 @@
 (() => {
   'use strict';
-  const list = document.getElementById('contestList');
+  const catalog = document.getElementById('contestList');
+  const list = catalog.querySelector('.catalog-rows');
   const viewport = list.parentElement;
-  const toggle = document.getElementById('toggleCatalogMotion');
   const dialog = document.getElementById('compareDialog');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const before = document.createElement('div');
@@ -11,7 +11,7 @@
   const after = before.cloneNode(false);
   list.before(before);
   list.after(after);
-  let period = 0, signature = '', paused = reduced.matches;
+  let period = 0, signature = '';
   let visible = false, hovered = false, touching = false, wakeTimer = 0, frame = 0;
 
   function stop() {
@@ -20,8 +20,8 @@
     frame = 0;
   }
   function mayPlay() {
-    return period && visible && !paused && !hovered && !touching &&
-      !viewport.contains(document.activeElement) && !document.hidden && !dialog.open;
+    return period && visible && !reduced.matches && !hovered && !touching &&
+      !catalog.contains(document.activeElement) && !document.hidden && !dialog.open;
   }
   function playAfter(delay = 1600) {
     stop();
@@ -63,12 +63,6 @@
       viewport.scrollTop = y - shift * period;
     }
   }
-  function showControl() {
-    toggle.hidden = !period;
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? '开始自动滚动' : '暂停自动滚动');
-    toggle.textContent = paused ? '开始滚动' : '暂停滚动';
-  }
   function measure(top) {
     const previous = period;
     // Use the measured band height so fractional row heights stay aligned at the seam.
@@ -80,7 +74,6 @@
       const offset = top ?? (previous ? viewport.scrollTop - previous : 0);
       viewport.scrollTop = period ? period + Math.max(0, Math.min(offset, period - 1)) : 0;
     }
-    showControl();
     playAfter();
   }
   function refresh() {
@@ -92,7 +85,7 @@
   }
   function rowsFor(id) {
     const key = CSS.escape(id);
-    return [...viewport.querySelectorAll('[data-select="'+key+'"],[data-catalog-mirror-id="'+key+'"]')];
+    return [...catalog.querySelectorAll('[data-select="'+key+'"],[data-catalog-mirror-id="'+key+'"]')];
   }
   function offset(id) {
     const top = viewport.getBoundingClientRect().top + viewport.clientTop;
@@ -118,28 +111,23 @@
     const id = mirror.dataset.catalogMirrorId;
     list.querySelector('[data-select="'+CSS.escape(id)+'"]')?.click();
   });
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    showControl();
-    playAfter(0);
-  });
-  viewport.addEventListener('pointerenter', e => {
+  catalog.addEventListener('pointerenter', e => {
     if (e.pointerType !== 'touch') { hovered = true; stop(); }
   });
-  viewport.addEventListener('pointerleave', e => {
+  catalog.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'touch') { hovered = false; playAfter(); }
   });
-  viewport.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
+  catalog.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
   function releaseTouch(e) {
     touching = e.touches.length > 0;
     if (!touching) playAfter(4200);
   }
-  viewport.addEventListener('touchend',releaseTouch,{passive:true});
-  viewport.addEventListener('touchcancel',releaseTouch,{passive:true});
+  catalog.addEventListener('touchend',releaseTouch,{passive:true});
+  catalog.addEventListener('touchcancel',releaseTouch,{passive:true});
   viewport.addEventListener('wheel',() => playAfter(4200),{passive:true});
-  viewport.addEventListener('focusin',stop);
-  viewport.addEventListener('focusout',() => queueMicrotask(() => playAfter(2500)));
-  reduced.addEventListener('change', () => { paused = reduced.matches; showControl(); playAfter(); });
+  catalog.addEventListener('focusin',stop);
+  catalog.addEventListener('focusout',() => queueMicrotask(() => playAfter(2500)));
+  reduced.addEventListener('change', () => playAfter());
   document.addEventListener('visibilitychange', () => playAfter());
   document.addEventListener('close',() => playAfter(),true);
   new IntersectionObserver(([entry]) => {

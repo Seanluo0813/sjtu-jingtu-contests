@@ -45,14 +45,21 @@
     const value = CSS.escape(id);
     return section.querySelectorAll(`a[href="#contest/${value}"],button[data-select="${value}"]`);
   }
-  function catalogTop(section, offset, fallback) {
-    const viewport = section.closest('.catalog-cycle-viewport');
-    return viewport && Number.isFinite(offset) ? viewport.getBoundingClientRect().top + viewport.clientTop + offset : fallback;
+  function focusCatalogCard(id) {
+    const list = document.getElementById('contestList');
+    const card = contestControls(list,id)[0];
+    if (card) card.focus({preventScroll:true});
+    else {
+      list.tabIndex = -1;
+      list.focus({preventScroll:true});
+    }
+    const panel = list.closest('.listpanel') || list;
+    const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+    window.scrollBy({top:panel.getBoundingClientRect().top-headerBottom-12,behavior:'instant'});
   }
   function returnToResult(origin) {
     const section = document.getElementById(origin.section);
     if (!section) return;
-    if (section.id === 'contestList') window.JingtuContestList?.reveal(origin.id,origin.listOffset);
     const category = section.querySelector('#matchCategory');
     if (category && typeof origin.category === 'string' && category.value !== origin.category) {
       category.value = origin.category;
@@ -74,8 +81,7 @@
     const box = control.getBoundingClientRect();
     const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
     const top = Math.max(headerBottom + 4, Math.min(origin.top, window.innerHeight - box.height));
-    const currentTop = section.id === 'contestList' ? catalogTop(section,window.JingtuContestList?.offset(origin.id),box.top) : box.top;
-    window.scrollBy({top:currentTop-top,behavior:'instant'});
+    window.scrollBy({top:box.top-top,behavior:'instant'});
   }
   function scrollToRoute(route) {
     if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
@@ -94,19 +100,24 @@
     if (!repeat && !initial && location.hash === activeHash && history.state?.atlasEntry === entry) return;
     const missing = !read(location.hash);
     if (missing) history.replaceState(history.state,'','#explore');
-    const route = read(location.hash);
     if (entry) positions.set(entry,window.scrollY);
     entry = history.state?.atlasEntry || String(performance.timeOrigin + performance.now());
     if (!history.state?.atlasEntry) history.replaceState({...history.state,atlasEntry:entry},'');
+    const previousOrigin = detailOrigin;
+    const returningToCatalog = restore && previousOrigin?.entry === entry && previousOrigin.section === 'contestList';
+    if (returningToCatalog) {
+      const url = location.hash.startsWith('#contest/') ? '#explore' : location.href;
+      history.replaceState({...history.state,atlasContest:previousOrigin.id},'',url);
+    }
+    const route = read(location.hash);
     activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
     onNavigate(route, missing, initial, restore);
-    const previousOrigin = detailOrigin;
     detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
-    if (route.page === 'contest' && !detailOrigin) window.JingtuContestList?.reveal(route.id);
     const back = document.querySelector('[data-return-contest]');
     if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
-    if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
+    if (returningToCatalog) focusCatalogCard(previousOrigin.id);
+    else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
     else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
     else if (activeHash || !initial) scrollToRoute(route);
     scheduleMark();
@@ -119,11 +130,6 @@
       const id = decodeURIComponent(hash.slice(9));
       step.atlasReturn = {entry,section:section.id,id,index:[...contestControls(section,id)].indexOf(source),
         top:source.getBoundingClientRect().top,scrollY:window.scrollY};
-      if (section.id === 'contestList') {
-        const offset = window.JingtuContestList?.offset(id);
-        step.atlasReturn.listOffset = offset;
-        step.atlasReturn.top = catalogTop(section,offset,step.atlasReturn.top);
-      }
       if (section.id === 'learningMatch') step.atlasReturn.category = section.querySelector('#matchCategory').value;
     }
     if (!same || (section && window.matchMedia('(max-width:700px)').matches)) history.pushState(step,'',hash);
@@ -134,16 +140,7 @@
       history.back();
     } else {
       go('#explore');
-      const id = link.dataset.returnContest;
-      const list = document.getElementById('contestList');
-      const card = contestControls(list,id)[0];
-      if (!card) return;
-      window.JingtuContestList?.reveal(id);
-      card.focus({preventScroll:true});
-      const box = card.getBoundingClientRect();
-      const top = catalogTop(list,window.JingtuContestList?.offset(id),box.top);
-      const center = (document.querySelector('header').getBoundingClientRect().bottom + window.innerHeight)/2;
-      window.scrollBy({top:top + box.height/2 - center,behavior:'instant'});
+      focusCatalogCard(link.dataset.returnContest);
     }
   }
   function start(lookup, navigate) {

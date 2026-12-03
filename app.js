@@ -46,11 +46,19 @@
   function recommendedYear(c) {
     return c.suggestedStartYear || c.grades[0];
   }
+  function contestCard(c) {
+    return `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`;
+  }
   function renderList() {
     $('#activeCourse').hidden = !state.course;
     $('#clearCourse').textContent = state.course + ' ×';
     $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
-    $('#contestList').innerHTML = filtered.length ? filtered.map(c => `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    const selected = filtered.find(c => c.id === state.selected);
+    const pinned = $('#contestList .catalog-pinned');
+    const rows = $('#contestList .catalog-rows');
+    pinned.innerHTML = selected ? contestCard(selected) : '';
+    rows.innerHTML = filtered.length ? filtered.filter(c => c !== selected).map(contestCard).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    rows.parentElement.hidden = !!selected && filtered.length === 1;
     window.JingtuContestList.refresh();
   }
   let detailId, detailScope;

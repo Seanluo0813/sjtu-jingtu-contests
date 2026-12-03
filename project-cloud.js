@@ -150,7 +150,7 @@
         const other = catalogue.filter(c => c.id !== contest.id && c.courses.includes(name));
         if (!other.length) return;
         const links = nodes('details',null,'related-contests');
-        links.append(nodes('summary',`同样关联「${name}」的其他赛事（${other.length}）`));
+        links.append(nodes('summary',`同样用到「${name}」的赛事（${other.length}）`));
         const list = nodes('ul');
         for (const c of other) {
           const li = nodes('li'), a = nodes('a',c.name);

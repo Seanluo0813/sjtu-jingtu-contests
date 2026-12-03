@@ -247,7 +247,7 @@
     const progress = create('span', '', 'prep-guide-progress');
     summary.append(summaryText, progress);
     const body = create('div', '', 'prep-guide-body');
-    const description = create('p', '以下为备赛练习建议。勾选后在此浏览器保存进度。', 'prep-guide-note');
+    const description = create('p', '勾选已完成的练习，进度会保存在此浏览器。', 'prep-guide-note');
     body.append(description);
     const tasks = create('ol', '', 'prep-guide-steps');
     const phaseNames = ['起步', '练习', '自验'];
@@ -265,7 +265,7 @@
         let mask = readState(key);
         mask = checkbox.checked ? (mask | (1 << index)) : (mask & ~(1 << index));
         const persisted = saveState(key, mask);
-        if (!persisted) description.textContent = '以下为备赛练习建议。浏览器存储不可用，进度仅保留在当前页面。';
+        if (!persisted) description.textContent = '本次进度已暂存在当前页面，刷新后会清除。';
         update(mask);
       });
       return checkbox;
@@ -280,7 +280,7 @@
       progress.setAttribute('aria-label', '已完成 ' + done + ' 项，共 ' + guide.steps.length + ' 项');
       panel.classList.toggle('prep-complete', done === guide.steps.length);
     }
-    if (volatileProgress.has(key)) description.textContent = '以下为备赛练习建议。浏览器存储不可用，进度仅保留在当前页面。';
+    if (volatileProgress.has(key)) description.textContent = '本次进度已暂存在当前页面，刷新后会清除。';
     update(readState(key));
     activePanel = {key, panel, update};
     body.append(tasks); panel.append(summary, body);

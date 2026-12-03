@@ -69,7 +69,7 @@
     addLink(campusGroup, campus.college);
 
     const policyGroup = resourceGroup(grid, '推免政策', policyMatches[contest.id] ||
-      '核对官方附件中的赛事全称、赛道和奖项等级，再向所在学院确认认定方式。');
+      '按获奖证书上的赛事全称查阅附件 1，可查看学院列出的赛道、奖级和分值。');
     policyGroup.append(element('p', '适用范围为交大计算机学院（网络空间安全学院、密码学院）2023 级本科生。多项加分取最高值。', 'resource-scope'));
     addLink(policyGroup, policy);
     addLink(policyGroup, schedule);

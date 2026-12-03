@@ -70,14 +70,14 @@
     }
     detailId = c?.id;
     detailScope = scope;
-    if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>等待一个新的方向</h3><p>调整筛选条件，继续寻找适合你的竞赛。</p></div>'; return; }
+    if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>暂无赛事详情</h3><p>调整筛选条件后，从赛事列表打开详情。</p></div>'; return; }
     const r = c.registration;
     $('#detail').innerHTML = `<div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
       <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
       <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
-      <div class="info-grid"><div class="info-card"><span>报名时间窗口</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次待核验')}${r.status === 'complete'?' · 已核实完整区间':r.status === 'partial'?' · 仅核实部分日期':' · 完整日期待核验'}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong><small>详细资格以所链接届次章程为准</small></div></div>
-      <section class="detail-section"><div class="detail-section-head"><h3>赛事检索关键词</h3><span>选词后可在社交平台搜索</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p><small>根据本站收录的赛事任务整理，用于判断自己的准备重点。</small></div></section>
-      <section class="detail-section evidence-section"><h3>赛事资料</h3><p class="detail-note">${esc(r.note)} ${esc(c.levelNote || 'A类认定请查询所在学校的竞赛目录。')}</p><div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
+      <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong></div></div>
+      <section class="detail-section"><div class="detail-section-head"><h3>赛事检索关键词</h3><span>选词后搜索相关内容</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
+      <section class="detail-section evidence-section"><h3>赛事资料</h3>${r.note ? `<p class="detail-note">${esc(r.note)}</p>` : ''}<div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
     window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
     window.JingtuPreparation.mount($('#detail'), c);
     window.JingtuResources?.mount(document.querySelector('#detail'), c);
@@ -143,7 +143,7 @@
         const dateLabel = competition ? '比赛日期' : start && end ? '报名窗口' : end ? '报名截止' : '报名开始';
         const displayDate = start && end && start!==end ? `${start} 至 ${end}` : start || end;
         return `<div class="calendar-entry"><div class="calendar-name"><strong>${esc(contest.name)}</strong><small>${esc(label)}</small></div><div class="calendar-date"><small>${dateLabel}</small>${esc(displayDate)}</div><div class="date-row-actions">${sourceUrl?`<a href="${safeUrl(sourceUrl)}" target="_blank" rel="noopener">赛程来源</a>`:''}<a href="#contest/${encodeURIComponent(contest.id)}" data-calendar-contest="${esc(contest.id)}">赛事详情</a></div></div>`;
-      }).join('') : '<div class="empty-state compact"><p>这个时段暂无已收录的日期。</p></div>');
+      }).join('') : '<div class="empty-state compact"><p>这段时间没有日期记录，可切换月份或查看全年。</p></div>');
     window.JingtuSelects?.refresh();
   }
   $('#calendarList').addEventListener('click', event => {
@@ -347,7 +347,7 @@
     const pairLabel = companionCourse ? `${esc(state.course)} × ${esc(companionCourse)}` : '';
     panel.innerHTML = `<div class="course-drill-head"><div><p>关联课程云图</p><h4>${esc(state.course)}</h4></div>
       <div class="course-drill-actions"><a href="#explore">查看 ${filtered.length} 项匹配赛事</a><button type="button" data-cloud-back>返回总云图</button></div></div>
-      <p class="drill-hint">点另一门课程，可继续查看它在赛事中关联的课程。</p>
+      <p class="drill-hint">点另一门课，查看哪些课程与它用于同一项赛事。</p>
       ${pairLabel ? `<div class="course-pair-results"><h5>${pairLabel} · ${paired.length} 项赛事</h5><ul>${paired.map(c => `<li><button type="button" data-select="${esc(c.id)}">${esc(c.name)}</button></li>`).join('')}</ul></div>` : ''}`;
   }
 
@@ -837,7 +837,7 @@
     const reading = $('#matrixReading');
     reading.hidden = !hasSelection;
     if (chosenCourse && selected) {
-      let description = '当前资料未标注这组课程与赛事的关联。';
+      let description = '该赛事的关联课程中还未列出这门课。';
       if (selected.courses.includes(chosenCourse)) {
         const practice = coursePractice[chosenCourse];
         description = practice ? `课程练习示例：${practice}` : `关联课程：${chosenCourse}。赛事简介：${selected.summary}`;
@@ -865,16 +865,16 @@
     matches.sort((a,b) => Number(recommendedYear(b)===chosenGrade)-Number(recommendedYear(a)===chosenGrade) || stageMatches(b)-stageMatches(a) || a.catalogNumber-b.catalogNumber);
     $('#gradeRoutes').querySelectorAll('[data-plan-grade]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.planGrade)===chosenGrade)));
     $('#routeGoal').innerHTML = `<h3>${grade.goal}</h3><ol class="route-steps">${grade.steps.map(step=>`<li>${step}</li>`).join('')}</ol>`;
-    $('#routeCount').textContent = matches.length ? `匹配 ${matches.length} 项 · 优先展示本阶段建议赛事及相关课程较多的赛事` : '没有同时匹配的赛事。可以放宽方向或课程条件。';
+    $('#routeCount').textContent = matches.length ? `匹配 ${matches.length} 项 · 优先推荐适合本年级起步的赛事，同组按本阶段相关课程数排序` : '没有匹配赛事，试试选择「全部方向」或「全部课程」。';
     const practice = coursePractice[course];
     $('#planPractice').hidden = !practice;
     $('#planPractice').textContent = practice ? `${course}练习示例：${practice}` : '';
     const cards = matches.map(c => {
       const relevant = course ? [course] : c.courses.filter(k=>grade.focus.includes(k));
-      const reason = course ? `关联课程：${esc(course)}。赛事简介：${esc(c.summary)}` : relevant.length ? `与本阶段课程相关：${relevant.map(esc).join('、')}` : `资料建议年级包含${grade.name}，可从${esc(c.courses[0])}入手`;
+      const reason = course ? `关联课程：${esc(course)}。赛事简介：${esc(c.summary)}` : relevant.length ? `与本阶段课程相关：${relevant.map(esc).join('、')}` : `适合${grade.name}，可从${esc(c.courses[0])}入手`;
       return `<article><span class="plan-meta">${esc(c.category)} · ${esc(c.teamFormat)}</span><h4>${planLink(c)}</h4><p>${reason}</p><div class="plan-window"><b>${c.registration.year} 届报名记录</b><span>${esc(c.registration.windowText)}</span></div></article>`;
     });
-    $('#routeResults').innerHTML = cards.length ? `<div class="route-cards">${cards.slice(0,3).join('')}</div>${cards.length>3?`<details class="plan-more"><summary>查看其余 ${cards.length-3} 项</summary><div class="route-cards">${cards.slice(3).join('')}</div></details>`:''}<p class="plan-footnote">路线和年级为学习建议，报名条件以各赛事当届通知为准。</p>` : '';
+    $('#routeResults').innerHTML = cards.length ? `<div class="route-cards">${cards.slice(0,3).join('')}</div>${cards.length>3?`<details class="plan-more"><summary>查看其余 ${cards.length-3} 项</summary><div class="route-cards">${cards.slice(3).join('')}</div></details>`:''}` : '';
   }
 
   function savedMarkup() {
@@ -979,7 +979,7 @@
   }
   $('#category').innerHTML+=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   $('#orbitNodes').innerHTML=categories.map((c,i)=>`<button class="orbit-node n${i+1}" data-orbit-category="${esc(c)}"><strong>${esc(c)}</strong><small>${all.filter(x=>x.category===c).length} 项赛事</small></button>`).join('');
-  $('#sourceSummary').innerHTML=`<a class="source-link" href="${safeUrl(data.meta.catalogUrl)}" target="_blank" rel="noopener">竞赛目录基准 · ${data.meta.catalogCount || 84} 个母项 ${ext}</a><p>优先计算机专业核心方向，当前收录 ${all.length} 个 2026 赛事／赛项，对应 ${new Set(all.map(c=>c.catalogNumber)).size} 个目录母项；同一系列的独立赛项分开展示。</p><p><strong>只收录已查到可靠 2026 当届信息的比赛。</strong>查不到当届信息、官网不可用或偏离计算机技术方向的均不收录；未核实报名日期保留空值。2027 届不纳入。跨年赛季保留真实报名年份。</p><p>2023—2025 年目录材料仅用于核对赛事归属，不作为本届报名或赛制数据。五大分类、年级建议与课程关联由本项目整理；A 类认定以本校政策为准。</p><div class="source-date">2026 资料核对日期 <strong>${esc(data.meta.accessed)}</strong></div><p>官网不可用的赛事已整项剔除；保留条目的官网均已通过本次浏览器核查。<a href="official-link-audit.html" target="_blank" rel="noopener">官网核查结果</a> · <a href="catalog-audit.md" target="_blank" rel="noopener">目录筛选记录</a></p>`;
+  $('#sourceSummary').innerHTML=`<a class="source-link" href="${safeUrl(data.meta.catalogUrl)}" target="_blank" rel="noopener">竞赛目录基准 · ${data.meta.catalogCount || 84} 个母项 ${ext}</a><p>收录 ${all.length} 项 2026 届计算机相关赛事和赛项，对应 ${new Set(all.map(c=>c.catalogNumber)).size} 个目录母项。同一赛事的独立赛项分别列出。</p><p>报名时间和赛制来自当届赛事章程与通知。跨年赛季按实际报名年份查询。</p><p>赛事编号沿用 2023 年目录，归属参照 2024—2025 年资料核对。竞赛方向、关联课程和年级路线由本站整理。A 类认定请查阅本校竞赛目录。</p><div class="source-date">2026 资料核对日期 <strong>${esc(data.meta.accessed)}</strong></div><p><a href="official-link-audit.html" target="_blank" rel="noopener">官网核查结果</a> · <a href="catalog-audit.md" target="_blank" rel="noopener">目录筛选记录</a></p>`;
   ['search','category','grade','format'].forEach(key=>$('#'+key).addEventListener(key==='search'?'input':'change',()=>{state[key]=$('#'+key).value.trim();render();}));
   $('#savedOnly').addEventListener('change',()=>{state.saved=$('#savedOnly').checked;render();});
   $('#clearCourse').addEventListener('click',()=>{state.course='';render();});

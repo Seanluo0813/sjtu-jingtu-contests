@@ -22,7 +22,7 @@
     };
 
     panel.innerHTML = `
-      <div class="match-intro"><h2>我的课程匹配</h2><p>选出已经学过的课程，查看可以一起备赛的赛事和接下来可补的知识。</p></div>
+      <div class="match-intro"><h2>我的课程匹配</h2><p>勾选学过的课程，查看适合的赛事和可以补学的课程。</p></div>
       <div class="match-layout"><div class="match-input">
         <h3>已学课程</h3>
         <label class="match-search"><span class="sr-only">查找已学课程</span><input type="search" placeholder="查找课程" autocomplete="off"></label>
@@ -79,8 +79,8 @@
     function renderResults() {
       results.replaceChildren();
       if (!selected.size) {
-        find('.match-status').textContent='选择一门或多门课程，即可按课程覆盖比例查看赛事。';
-        const presets=node('div',null,'match-presets'); presets.append(node('h4','从常见课程组合开始'));
+        find('.match-status').textContent='先选一门课，或从下面的课程组合开始。';
+        const presets=node('div',null,'match-presets'); presets.append(node('h4','常见课程组合'));
         for (const group of [['程序设计','数据结构','算法设计'],['线性代数','概率统计','Python程序设计'],['数字逻辑','计算机组成','嵌入式系统']]) {
           if (!group.every(name=>counts.has(name))) continue;
           const button=node('button',group.join(' + ')); button.type='button';
@@ -95,8 +95,8 @@
       }).filter(row=>row.hits.length).sort((a,b)=>
         b.hits.length/b.total - a.hits.length/a.total || b.hits.length-a.hits.length || a.contest.name.localeCompare(b.contest.name,'zh-CN'));
       find('.match-status').textContent = ranking.length
-        ? `匹配 ${ranking.length} 项，按已选课程占赛事关联课程的比例排序。`
-        : '这个方向暂无课程交集。可更换方向，或再选一门课。';
+        ? `匹配 ${ranking.length} 项，按已学课程占该赛事关联课程的比例排序。`
+        : '这个方向没有匹配赛事，试试换个方向或再选一门课。';
       for (const row of ranking.slice(0,showAllMatches?ranking.length:3)) results.append(resultCard(row));
       if (ranking.length>3) {
         const button=node('button',showAllMatches?'收起其余赛事':`再看 ${ranking.length-3} 项赛事`,'match-expand');

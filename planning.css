@@ -8,7 +8,8 @@
 #planning .matrix-key {display:flex; gap:16px; align-items:center; min-height:38px; margin-bottom:8px; color:#68565b; font-size:14px}
 #planning .matrix-key span:first-child {color:#a72133}
 #planning .matrix-key button {margin-left:auto}
-#planning .matrix-scroll {max-height: min(550px, 64vh); border:1px solid #e4d7d5; border-radius: 9px}
+#planning .matrix-scroll {max-height:none; overflow-x:auto; overflow-y:hidden; border:1px solid #e4d7d5; border-radius:9px}
+#planning .matrix thead th {transform:translateY(var(--matrix-heading-offset, 0px))}
 #planning .matrix {border-spacing:0; border-collapse:separate; font-size:14px; line-height:1.4}
 #planning .matrix th, #planning .matrix td {padding:0; border:0; border-right:1px solid #eadedb; border-bottom:1px solid #eadedb}
 #planning .matrix th {min-width:118px; background:#fff8f5; color:#412931}
@@ -30,7 +31,7 @@
 #planning .route-steps li {display:inline-flex; align-items:center; gap:6px; counter-increment:step}
 #planning .route-steps li::before {content:counter(step); display:grid; place-items:center; width:20px; height:20px; border:1px solid #e6c9c9; border-radius:50%; font-size:12px; color:#8b2434}
 #planning .plan-fields {display:flex; gap:10px 18px; flex-wrap:wrap; margin:16px 0}
-#planning .plan-fields label {display:grid; gap:3px; min-width:160px; color:#523840; font-size:14px; font-weight:600}
+#planning .plan-fields > :is(label,.plan-field) {display:grid; gap:3px; min-width:160px; color:#523840; font-size:14px; font-weight:600}
 #planning .plan-fields :is(input,select) {box-sizing:border-box; min-height:42px; width:100%; border:1px solid #dbcbca; border-radius:8px; padding:7px 12px; background:#fff; color:#34282b; font:inherit; font-weight:400}
 #planning #routeCount, #planning #savedCount, #planning .plan-footnote {color:#655059; font-size:14px}
 #planning .route-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
@@ -54,9 +55,11 @@
   #planning .grade-tabs {display:flex}
   #planning .grade-tabs button {min-width:0; flex:1; padding:9px 5px}
   #planning .plan-fields {gap:8px}
-  #planning .plan-fields label {min-width:0; flex:1 1 125px}
+  #planning .plan-fields > :is(label,.plan-field) {min-width:0; flex:1 1 125px}
   #planning .matrix th, #planning .matrix td {min-width:96px}
   #planning .matrix th:first-child {min-width:91px}
   #planning .matrix th button {padding:8px 5px}
   #planning .matrix-key {gap:8px; flex-wrap:wrap}
 }
+
+#planning .plan-field .select-trigger { min-height:44px; font-size:14px; }

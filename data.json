@@ -140,7 +140,24 @@
         }
       ],
       "suggestedStartYear": 2,
-      "gradeReason": "掌握数据结构后，与两位队友做一次限时模拟。"
+      "gradeReason": "掌握数据结构后，与两位队友做一次限时模拟。",
+      "searchKeywords": [
+        {
+          "term": "ICPC 武汉站 滚榜",
+          "exampleUrl": "https://www.bilibili.com/video/BV1Dbx46tErV/",
+          "exampleTitle": "2026ICPC武汉区域赛银牌滚榜"
+        },
+        {
+          "term": "ICPC 东亚区总决赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1DaFwzuEyq/",
+          "exampleTitle": "正式赛｜「华为杯」第 50 届 ICPC 国际大学生程序设计竞赛东亚区总决赛"
+        },
+        {
+          "term": "ICPC World Finals",
+          "exampleUrl": "https://www.bilibili.com/video/BV15BaHzUEMk/",
+          "exampleTitle": "WF全球所有队伍一览【2025 ICPC World Finals Baku直播切片】"
+        }
+      ]
     },
     {
       "id": "cumcm",
@@ -262,7 +279,19 @@
         }
       ],
       "suggestedStartYear": 1,
-      "gradeReason": "先复现一份往届模型，再和队友分工完成程序与报告。"
+      "gradeReason": "先复现一份往届模型，再和队友分工完成程序与报告。",
+      "searchKeywords": [
+        {
+          "term": "数学建模国赛 赛题讲评",
+          "exampleUrl": "https://www.bilibili.com/video/BV1QW4y1n7wt/",
+          "exampleTitle": "赛题讲评：2012D 机器人避障问题讲评"
+        },
+        {
+          "term": "全国大学生数学建模竞赛 优秀论文",
+          "exampleUrl": "https://www.bilibili.com/video/BV1AU4y1v7SE/",
+          "exampleTitle": "国赛必看！全国大学生数学建模竞赛历年优秀论文精讲"
+        }
+      ]
     },
     {
       "id": "nuedc",
@@ -362,7 +391,19 @@
         "scope": "嵌入式人工智能、模拟电子系统、信息科技前沿专题"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "学过数字电路后，尝试在限定时间内完成测量与联调。"
+      "gradeReason": "学过数字电路后，尝试在限定时间内完成测量与联调。",
+      "searchKeywords": [
+        {
+          "term": "英特尔杯 嵌入式AI专题赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1UW4y1q7wx/",
+          "exampleTitle": "2022年全国大学生电子设计竞赛英特尔杯嵌入式系统设计专题邀请赛参赛作品"
+        },
+        {
+          "term": "TI杯 模拟电子系统设计专题赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1RbSXYqEAb/",
+          "exampleTitle": "极限40小时，披荆斩棘！2024年 TI 杯模拟电子系统设计专题赛助梦想起航"
+        }
+      ]
     },
     {
       "id": "smartcar",
@@ -462,6 +503,18 @@
           "end": "2026-08-23",
           "label": "主赛道全国总决赛 · 安徽大学",
           "sourceUrl": "https://www.ahu.edu.cn/2026/0903/c15129a399674/page.htm"
+        }
+      ],
+      "searchKeywords": [
+        {
+          "term": "智能车竞赛 疯狂电路组",
+          "exampleUrl": "https://www.bilibili.com/video/BV1c297BWEzb/",
+          "exampleTitle": "【摄像头&光电管·闪电鼠N车模】21届全国大学生智能车竞赛---疯狂电路组方案验证"
+        },
+        {
+          "term": "智能车竞赛 Robotaxi",
+          "exampleUrl": "https://www.bilibili.com/video/BV1yLLU6nEpm/",
+          "exampleTitle": "2026全国大学生智能车竞赛-创意赛（智慧城市Robotaxi挑战赛）演示视频"
         }
       ]
     },
@@ -568,6 +621,18 @@
           "end": "2026-06-02",
           "label": "超级对抗赛北部区域赛 · 沈阳",
           "sourceUrl": "https://neunews.neu.edu.cn/info/1002/976971.htm"
+        }
+      ],
+      "searchKeywords": [
+        {
+          "term": "RMUC 区域赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1viLj62Ecu/",
+          "exampleTitle": "南部第82场 全国赛名额争夺 南华大学2:1深圳技术大学 | RMUC2026区域赛"
+        },
+        {
+          "term": "RoboMaster 超级对抗赛 总决赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1nmMB6PECa/",
+          "exampleTitle": "全国赛 第十八场 哈尔滨工业大学（深圳）南工骁鹰战队 VS 西安交通大学 笃行战队 RoboMaster 2026 超级对抗赛 全国总决赛"
         }
       ]
     },
@@ -676,6 +741,18 @@
           "label": "软件应用与开发类全国决赛 · 青岛农业大学",
           "sourceUrl": "https://news.qau.edu.cn/content/zonghe/19ac4c8f99b84c9baf6e4550306f18ed"
         }
+      ],
+      "searchKeywords": [
+        {
+          "term": "计算机设计大赛 软件应用与开发",
+          "exampleUrl": "https://www.bilibili.com/video/BV11u4y1W7ym/",
+          "exampleTitle": "2023年中国大学生计算机设计大赛（软件应用与开发赛道国三）作品答辩视频"
+        },
+        {
+          "term": "计算机设计大赛 信息可视化",
+          "exampleUrl": "https://www.bilibili.com/video/BV1RM4m1D72D/",
+          "exampleTitle": "遗梦寻踪——非物质文化遗产的数据可视化[中国大学生计算机设计大赛-信息可视化设计]"
+        }
       ]
     },
     {
@@ -778,7 +855,19 @@
         }
       ],
       "suggestedStartYear": 1,
-      "gradeReason": "用入门题熟悉编程与计时，再逐步提高题目难度。"
+      "gradeReason": "用入门题熟悉编程与计时，再逐步提高题目难度。",
+      "searchKeywords": [
+        {
+          "term": "团体程序设计天梯赛 题解",
+          "exampleUrl": "https://www.bilibili.com/video/BV1WT4y1y74t/",
+          "exampleTitle": "第六届团队程序设计天梯赛全题目解析(讲解+代码)"
+        },
+        {
+          "term": "PTA 天梯赛 L2",
+          "exampleUrl": "https://www.bilibili.com/video/BV1bA411K75e/",
+          "exampleTitle": "【团队程序设计天梯赛】PTA Level 2 题目选讲"
+        }
+      ]
     },
     {
       "id": "lanqiao",
@@ -880,6 +969,18 @@
           "label": "软件类全国总决赛 · 广西民族大学赛点",
           "sourceUrl": "https://ai.gxmzu.edu.cn/info/1004/45911.htm"
         }
+      ],
+      "searchKeywords": [
+        {
+          "term": "蓝桥杯 软件赛 大纲",
+          "exampleUrl": "https://www.bilibili.com/video/BV159yoYuEkx/",
+          "exampleTitle": "【第16届蓝桥杯大赛】软件赛（C/C++、Java、Python）竞赛大纲解读"
+        },
+        {
+          "term": "蓝桥杯 C++B组 省赛真题",
+          "exampleUrl": "https://www.bilibili.com/video/BV1oQd6YRERX/",
+          "exampleTitle": "第16届大学生蓝桥杯C&C++软件赛 省赛B组 真题 详细讲解"
+        }
       ]
     },
     {
@@ -978,7 +1079,19 @@
         "scope": "软件设计相关赛题"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "完成过课程项目后，尝试围绕企业题目交付可演示的软件。"
+      "gradeReason": "完成过课程项目后，尝试围绕企业题目交付可演示的软件。",
+      "searchKeywords": [
+        {
+          "term": "中国软件杯 同元A8",
+          "exampleUrl": "https://www.bilibili.com/video/BV1BSL46mEb2/",
+          "exampleTitle": "【直播回放】第十五届“中国软件杯”大学生软件设计大赛——同元软控赛题A8线上解析会（第一期） 2026年05月21日14点场"
+        },
+        {
+          "term": "中国软件杯 金蝶赛题",
+          "exampleUrl": "https://www.bilibili.com/video/BV1g3J36PEdi/",
+          "exampleTitle": "2026中国软件杯赛题解析-金蝶软件赛题-A6、B3"
+        }
+      ]
     },
     {
       "id": "huawei-ict",
@@ -1088,6 +1201,18 @@
           "label": "实践赛全球总决赛 · 深圳",
           "sourceUrl": "https://www.huawei.com/minisite/ict-competition-2025-2026-global/cn/"
         }
+      ],
+      "searchKeywords": [
+        {
+          "term": "华为ICT大赛 网络赛道",
+          "exampleUrl": "https://www.bilibili.com/video/BV1794vz7EFN/",
+          "exampleTitle": "2025年华为ICT大赛最新的实践赛网络赛道-省初赛理论考点拆解 + 答题技巧（附真题示例）"
+        },
+        {
+          "term": "华为ICT大赛 昇腾AI赛道",
+          "exampleUrl": "https://www.bilibili.com/video/BV1M9sgzWEcZ/",
+          "exampleTitle": "2025第十届华为ICT大赛昇腾AI赛道辅导-理论讲解和实验演示+免费获取资源"
+        }
       ]
     },
     {
@@ -1186,7 +1311,19 @@
         "scope": "芯片应用赛道"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "从开发板上的一个外设入手，逐步整合功能。"
+      "gradeReason": "从开发板上的一个外设入手，逐步整合功能。",
+      "searchKeywords": [
+        {
+          "term": "嵌赛 海思星火杯",
+          "exampleUrl": "https://www.bilibili.com/video/BV1qhUPBtEvG/",
+          "exampleTitle": "【嵌赛海思星火杯&国一】基于Hi3863的智能物联网健康桌面系统"
+        },
+        {
+          "term": "嵌赛 ST赛道",
+          "exampleUrl": "https://www.bilibili.com/video/BV1LNtd6xEBg/",
+          "exampleTitle": "6500 + 队伍角逐！2026 嵌赛 ST 赛道南京决赛高光回顾"
+        }
+      ]
     },
     {
       "id": "baidu-star",
@@ -1280,7 +1417,19 @@
         "scope": "程序设计省赛"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "掌握常见算法后，练习独立限时解题。"
+      "gradeReason": "掌握常见算法后，练习独立限时解题。",
+      "searchKeywords": [
+        {
+          "term": "百度之星程序设计大赛 省赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1GUh9zMEdQ/",
+          "exampleTitle": "百度之星程序设计大赛深度讲解（一）竞赛介绍"
+        },
+        {
+          "term": "百度之星 决赛滚榜",
+          "exampleUrl": "https://www.bilibili.com/video/BV1qWHaeAE4q/",
+          "exampleTitle": "2024百度之星决赛滚榜"
+        }
+      ]
     },
     {
       "id": "system-design",
@@ -1385,6 +1534,23 @@
           "end": "2026-08-20",
           "label": "操作系统设计赛全国总决赛 · 南开大学",
           "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
+        }
+      ],
+      "searchKeywords": [
+        {
+          "term": "操作系统设计赛 内核实现",
+          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
+          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
+        },
+        {
+          "term": "操作系统设计赛 功能挑战",
+          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
+          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
+        },
+        {
+          "term": "操作系统设计赛 技术培训会",
+          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
+          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
         }
       ]
     },
@@ -1499,7 +1665,19 @@
         "scope": "高校机器人技术赛项，不含青少年组"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "已有感知或控制基础后，可从机器人单项任务入手。"
+      "gradeReason": "已有感知或控制基础后，可从机器人单项任务入手。",
+      "searchKeywords": [
+        {
+          "term": "RoboCup中国赛 足球仿真3D",
+          "exampleUrl": "https://www.bilibili.com/video/BV1Av411V7q3/",
+          "exampleTitle": "【2021RoboCup机器人世界杯中国赛】RoboCup足球机器人仿真3D组比赛录像--东北大学"
+        },
+        {
+          "term": "中国机器人大赛 送药巡诊",
+          "exampleUrl": "https://www.bilibili.com/video/BV1BxWpzTEGu/",
+          "exampleTitle": "【冠军】2024中国机器人大赛 送药巡诊机器人赛项 从零开始的冠军"
+        }
+      ]
     },
     {
       "id": "raicom",
@@ -1597,7 +1775,19 @@
         "scope": "CAIM、CAIA、CAIP、CAIR；示例为CAIM"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "先选具体赛道，完成一个能复现的机器人应用任务。"
+      "gradeReason": "先选具体赛道，完成一个能复现的机器人应用任务。",
+      "searchKeywords": [
+        {
+          "term": "睿抗 CAIP智海算法调优",
+          "exampleUrl": "https://www.bilibili.com/video/BV1pgXBByEQp/",
+          "exampleTitle": "CAIP赛道-智海算法调优赛题讲解"
+        },
+        {
+          "term": "睿抗 CAIA设计赛道",
+          "exampleUrl": "https://www.bilibili.com/video/BV1fbXHB4E99/",
+          "exampleTitle": "CAIA赛道—AIDT 技术在智能制造场景的创新应用（A组）赛题讲解"
+        }
+      ]
     },
     {
       "id": "datang-cup",
@@ -1690,7 +1880,19 @@
         "scope": "原大唐杯，2026名称为信科赛"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "学过网络或通信基础后，用小型仿真实验练习配置与分析。"
+      "gradeReason": "学过网络或通信基础后，用小型仿真实验练习配置与分析。",
+      "searchKeywords": [
+        {
+          "term": "信科赛 大唐杯",
+          "exampleUrl": "https://www.bilibili.com/video/BV1iVNMz5ELG/",
+          "exampleTitle": "第十二届信科赛（原大唐杯）理论真题讲解（呕心沥血，倾心打造，全网独创）"
+        },
+        {
+          "term": "大唐杯 工程实践",
+          "exampleUrl": "https://www.bilibili.com/video/BV1EbdDYHEVs/",
+          "exampleTitle": "大唐杯仿真实验-工程实践"
+        }
+      ]
     },
     {
       "id": "craic",
@@ -1788,7 +1990,19 @@
         "scope": "本科生机器人与人工智能赛项"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "先在可控环境里验证感知、决策与控制，再做联调。"
+      "gradeReason": "先在可控环境里验证感知、决策与控制，再做联调。",
+      "searchKeywords": [
+        {
+          "term": "CRAIC Aelos机器人挑战赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1aQQ7BAE9X/",
+          "exampleTitle": "规则演示-2026CRAIC-Aelos机器人挑战赛（树莓派版本）"
+        },
+        {
+          "term": "CRAIC 复合机器人月球探索",
+          "exampleUrl": "https://www.bilibili.com/video/BV1hy411Y76C/",
+          "exampleTitle": "2024年 中国机器人及人工智能大赛——机器人任务挑战赛——复合机器人月球探索赛项"
+        }
+      ]
     },
     {
       "id": "iscc",
@@ -1887,7 +2101,19 @@
         "scope": "线上挑战赛：破阵夺旗、无限擂台、数据安全"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "完成网络和系统基础课程后，从授权练习环境中的防护任务入手。"
+      "gradeReason": "完成网络和系统基础课程后，从授权练习环境中的防护任务入手。",
+      "searchKeywords": [
+        {
+          "term": "ISCC 信息安全与对抗技术竞赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1ZXCMBcEn4/",
+          "exampleTitle": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍"
+        },
+        {
+          "term": "ISCC 竞赛介绍",
+          "exampleUrl": "https://www.bilibili.com/video/BV1ZXCMBcEn4/",
+          "exampleTitle": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍"
+        }
+      ]
     },
     {
       "id": "digital-media",
@@ -1986,7 +2212,19 @@
         "scope": "数字媒体技术、交互与智能创意项目"
       },
       "suggestedStartYear": 1,
-      "gradeReason": "从交互原型或数字媒体作品入手，记录设计与测试过程。"
+      "gradeReason": "从交互原型或数字媒体作品入手，记录设计与测试过程。",
+      "searchKeywords": [
+        {
+          "term": "数字媒体科技作品及创意竞赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1j9HC6kE2z/",
+          "exampleTitle": "全国大学生数字媒体科技作品及创意竞赛讲解"
+        },
+        {
+          "term": "数媒竞赛 国赛作品",
+          "exampleUrl": "https://www.bilibili.com/video/BV1o5bBztE4n/",
+          "exampleTitle": "2024年数媒竞赛全国现场总决赛回顾"
+        }
+      ]
     },
     {
       "id": "global-ai",
@@ -2099,7 +2337,19 @@
         "scope": "面向本科生的算法创新、应用及主题赛题"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "掌握线性代数和模型训练基础后，再建立可复现的基线。"
+      "gradeReason": "掌握线性代数和模型训练基础后，再建立可复现的基线。",
+      "searchKeywords": [
+        {
+          "term": "AIC算法大赛 算法主题赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1C3sBzdES8/",
+          "exampleTitle": "AIC-算法主题赛 motionsense-基于AI的运动情绪识别反馈系统作品展示"
+        },
+        {
+          "term": "算法精英大赛 智慧社区",
+          "exampleUrl": "https://www.bilibili.com/video/BV1WW19zxE79/",
+          "exampleTitle": "恭祝2026第八届全球校园人工智能算法精英大赛智慧社区总决赛圆满收官，南京墨问科技全程技术支持保驾护航！"
+        }
+      ]
     },
     {
       "id": "outsourcing",
@@ -2205,7 +2455,19 @@
         "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "suggestedStartYear": 3,
-      "gradeReason": "有团队项目经验后，练习把需求拆成可验收的功能。"
+      "gradeReason": "有团队项目经验后，练习把需求拆成可验收的功能。",
+      "searchKeywords": [
+        {
+          "term": "第十七届服创大赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1DCw3zzE4W/",
+          "exampleTitle": "第十七届服创大赛企业直播答疑回放-【A09】中国移动通信集团山东有限公司"
+        },
+        {
+          "term": "服务外包创新创业大赛 获奖作品",
+          "exampleUrl": "https://www.bilibili.com/video/BV14hMQzaEfw/",
+          "exampleTitle": "获奖作品——第十六届中国大学生服务外包创新创业大赛"
+        }
+      ]
     },
     {
       "id": "c4-bigdata",
@@ -2304,7 +2566,19 @@
         }
       ],
       "suggestedStartYear": 3,
-      "gradeReason": "掌握数据分析后，比较基线方案与改进方案的效果。"
+      "gradeReason": "掌握数据分析后，比较基线方案与改进方案的效果。",
+      "searchKeywords": [
+        {
+          "term": "中国高校计算机大赛 大数据挑战赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1FaavzcE41/",
+          "exampleTitle": "2025中国高校计算机大赛—大数据挑战赛全国总决赛"
+        },
+        {
+          "term": "中国高校大数据挑战赛 赛题解析",
+          "exampleUrl": "https://www.bilibili.com/video/BV1NA5f6jEDi/",
+          "exampleTitle": "2026中国高校大数据挑战赛 第3次解析"
+        }
+      ]
     },
     {
       "id": "c4-ai",
@@ -2395,7 +2669,19 @@
         "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "suggestedStartYear": 3,
-      "gradeReason": "先做可运行的模型原型，再准备演示与项目说明。"
+      "gradeReason": "先做可运行的模型原型，再准备演示与项目说明。",
+      "searchKeywords": [
+        {
+          "term": "中国高校计算机大赛 人工智能创意赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV1eB4y197FT/",
+          "exampleTitle": "2021年中国高校计算机大赛-人工智能创意赛一等奖作品——来自中南大学的CSU团队的墨智AI-书法智能教学系统"
+        },
+        {
+          "term": "C4-AI 参赛作品",
+          "exampleUrl": "https://www.bilibili.com/video/BV1Gu4V6ZEi9/",
+          "exampleTitle": "【2026C4-AI】JianJiCode"
+        }
+      ]
     },
     {
       "id": "compiler26",
@@ -2493,6 +2779,18 @@
           "end": "2026-08-20",
           "label": "编译系统设计赛全国总决赛 · 南开大学",
           "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
+        }
+      ],
+      "searchKeywords": [
+        {
+          "term": "毕昇杯 编译系统设计赛",
+          "exampleUrl": "https://www.bilibili.com/video/BV19m5NzdE25/",
+          "exampleTitle": "2025编译系统设计赛（华为毕昇杯）"
+        },
+        {
+          "term": "华为毕昇杯技术培训会 编译原理",
+          "exampleUrl": "https://www.bilibili.com/video/BV1jh4y157wh/",
+          "exampleTitle": "2023年华为毕昇杯技术培训会 | 第七场（2）：CUDA特性及其硬件指令编译"
         }
       ]
     },
@@ -2598,6 +2896,18 @@
           "end": "2026-08-23",
           "label": "龙芯杯全国决赛 · 个人指令集答题、团体答辩",
           "sourceUrl": "https://www.nscscc.com/?p=940"
+        }
+      ],
+      "searchKeywords": [
+        {
+          "term": "龙芯杯 CPU设计",
+          "exampleUrl": "https://www.bilibili.com/video/BV1i1eneaEMk/",
+          "exampleTitle": "第八届\"龙芯杯\"团队赛决赛作品展示_重庆大学Archer say maybe_NSCSCC2024"
+        },
+        {
+          "term": "龙芯杯 CPU 个人赛经验分享",
+          "exampleUrl": "https://www.bilibili.com/video/BV1PxsLeBEu5/",
+          "exampleTitle": "龙芯杯个人赛经验分享 - 杨骐嘉 - 一生一芯双周分享会"
         }
       ]
     }

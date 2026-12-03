@@ -54,7 +54,7 @@
 .rank-track { height: 12px; border-radius: 4px; background: #f3e7e4; overflow: hidden; }
 .rank-track i { display: block; height: 100%; background: #b9505e; border-radius: inherit; }
 .rank-row b { white-space: nowrap; text-align: right; font-size: 14px; }
-#courseRank summary, .compare-overlap summary {
+.compare-overlap summary {
   min-height: 38px;
   padding: 9px 0;
   font-size: 14px;
@@ -201,3 +201,5 @@
 }
 #courseCloudViewport.is-panning, #courseCloudViewport.is-panning .course-word { cursor: grabbing; }
 .cloud-depth-plane { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }
+
+#courseCloud .course-focus { color:var(--red-deep); font-weight:700; cursor:inherit; scale:1; }

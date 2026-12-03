@@ -30,7 +30,7 @@
         <button class="match-more" type="button" aria-expanded="false">展开全部课程</button>
         <div class="match-selected"><h4>已选 <span></span></h4><button class="match-clear" type="button">清空选择</button><div class="match-tags"></div></div>
       </div><div class="match-output">
-        <div class="match-output-head"><h3>赛事匹配结果</h3><label><span class="sr-only">匹配结果的竞赛方向</span><select><option value="">全部方向</option></select></label></div>
+        <div class="match-output-head"><h3>赛事匹配结果</h3><select id="matchCategory" aria-label="匹配结果的竞赛方向"><option value="">全部方向</option></select></div>
         <p class="match-status" role="status"></p><div class="match-ranked"></div>
       </div></div>`;
     const options = find('.match-options'), query = find('input'), more = find('.match-more');
@@ -128,6 +128,7 @@
       }
     });
     courseOptions();selectionSummary();renderResults();
+    window.JingtuSelects?.refresh();
   }
   window.JingtuCourseMatch = {mount};
 })();

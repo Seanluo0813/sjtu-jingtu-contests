@@ -33,3 +33,6 @@
   #calendarList .date-row-actions{display:grid;gap:2px;justify-content:end}
   #calendarList .date-row-actions a{padding:4px 0}
 }
+
+.match-output-head > .custom-select { min-width:112px; max-width:52%; }
+.match-output-head .select-trigger { min-height:44px; font-size:14px; }

@@ -31,7 +31,7 @@
   const toast = message => { $('#toast').textContent = message; $('#toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2400); };
   const count = (list, field) => list.reduce((result,c) => { for (const value of [].concat(c[field] || [])) result[value] = (result[value] || 0) + 1; return result; }, {});
   function matchParentFilters(c) {
-    const text = [c.name,c.catalogName,c.category,c.summary,...c.courses,...(c.tags || [])].join(' ').toLowerCase();
+    const text = [c.name,c.catalogName,c.category,c.summary,...c.courses,...(c.tags || []),...(c.searchKeywords || []).map(keyword=>keyword.term)].join(' ').toLowerCase();
     return (!state.search || text.includes(state.search.toLowerCase())) && (!state.category || c.category === state.category) && (!state.grade || c.grades.includes(Number(state.grade))) && (!state.format || c.teamFormat.includes(state.format)) && (!state.saved || saved.has(c.id));
   }
   function match(c) {
@@ -46,37 +46,12 @@
   function recommendedYear(c) {
     return c.suggestedStartYear || c.grades[0];
   }
-  let catalogPage = 0, previousResults = '';
-  const catalogPageSize = 9;
-  function renderList(revealSelection = false) {
-    const resultIds = filtered.map(c => c.id).join('|');
-    if (previousResults !== resultIds) catalogPage = 0;
-    previousResults = resultIds;
-    if (revealSelection) {
-      const index = filtered.findIndex(c => c.id === state.selected);
-      if (index >= 0) catalogPage = Math.floor(index / catalogPageSize);
-    }
-    const pages = Math.ceil(filtered.length / catalogPageSize);
-    const start = catalogPage * catalogPageSize;
+  function renderList() {
     $('#activeCourse').hidden = !state.course;
     $('#clearCourse').textContent = state.course + ' ×';
     $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
-    $('#contestList').innerHTML = filtered.length ? filtered.slice(start, start + catalogPageSize).map(c => `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
-    $('#catalogPager').hidden = pages <= 1;
-    $('#catalogPage').textContent = (catalogPage + 1) + ' / ' + pages;
-    for (const button of $('#catalogPager').querySelectorAll('button')) {
-      button.disabled = Number(button.dataset.listStep) < 0 ? catalogPage === 0 : catalogPage >= pages - 1;
-    }
+    $('#contestList').innerHTML = filtered.length ? filtered.map(c => `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
   }
-  $('#catalogPager').addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button || button.disabled) return;
-    catalogPage += Number(button.dataset.listStep);
-    renderList();
-    const first = $('#contestList .contest-item');
-    first?.focus({preventScroll:true});
-    $('#resultStatus').scrollIntoView({block:'start',behavior:'instant'});
-  });
   let detailId, detailScope;
   function renderDetail() {
     const c = byId(state.selected);
@@ -101,7 +76,7 @@
       <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
       <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
       <div class="info-grid"><div class="info-card"><span>报名时间窗口</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次待核验')}${r.status === 'complete'?' · 已核实完整区间':r.status === 'partial'?' · 仅核实部分日期':' · 完整日期待核验'}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong><small>详细资格以所链接届次章程为准</small></div></div>
-      <section class="detail-section"><div class="detail-section-head"><h3>本项赛事的关键词</h3><span>点击词语，查看关联</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p><small>根据本站收录的赛事任务整理，用于判断自己的准备重点。</small></div></section>
+      <section class="detail-section"><div class="detail-section-head"><h3>赛事检索关键词</h3><span>选词后可在社交平台搜索</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p><small>根据本站收录的赛事任务整理，用于判断自己的准备重点。</small></div></section>
       <section class="detail-section evidence-section"><h3>赛事资料</h3><p class="detail-note">${esc(r.note)} ${esc(c.levelNote || 'A类认定请查询所在学校的竞赛目录。')}</p><div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
     window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
     window.JingtuPreparation.mount($('#detail'), c);
@@ -317,12 +292,13 @@
   };
   let rootCloudKey = '', rootCloudSnapshot = [];
   let movingBackdrop = null;
-  function courseWordMarkup(entries, nested) {
-    const peak = entries[0]?.[1] || 1;
+  function courseWordMarkup(entries, focus = '') {
+    const peak = Math.max(1,...entries.filter(([name])=>name!==focus).map(([,n])=>n));
     return entries.map(([name,n]) => {
-      const purpose = nested ? '查看共同关联的赛事' : '查看相关课程与赛事';
-      const pressed = nested ? ` aria-pressed="${name === companionCourse}"` : '';
-      return `<button type="button" class="course-word" data-course="${esc(name)}"${pressed} style="--weight:${n/peak}" title="${esc(name)} · ${n}项关联赛事" aria-label="${esc(name)}：${n}项关联赛事，${purpose}">${esc(name)}<sup>${n}</sup></button>`;
+      if (name === focus) {
+        return `<span class="course-word course-focus" data-course="${esc(name)}" tabindex="-1" style="--weight:1.12" aria-label="当前课程：${esc(name)}，${n}项赛事">${esc(name)}<sup>${n}</sup></span>`;
+      }
+      return `<button type="button" class="course-word" data-course="${esc(name)}" style="--weight:${n/peak}" title="${esc(name)} · ${n}项关联赛事" aria-label="${esc(name)}：${n}项关联赛事，展开这门课的云图">${esc(name)}<sup>${n}</sup></button>`;
     }).join('');
   }
   function captureCourseParent() {
@@ -342,7 +318,7 @@
     const parentEntries = Object.entries(count(candidates, 'courses')).sort((a,b) => b[1] - a[1]);
     const key = JSON.stringify(parentEntries);
     if (!rootCloudSnapshot.length || rootCloudKey !== key) {
-      cloud.innerHTML = courseWordMarkup(parentEntries, false);
+      cloud.innerHTML = courseWordMarkup(parentEntries);
       layoutCourseCloud();
       rootCloudSnapshot = captureCourseParent();
       rootCloudKey = key;
@@ -371,26 +347,26 @@
     const pairLabel = companionCourse ? `${esc(state.course)} × ${esc(companionCourse)}` : '';
     panel.innerHTML = `<div class="course-drill-head"><div><p>关联课程云图</p><h4>${esc(state.course)}</h4></div>
       <div class="course-drill-actions"><a href="#explore">查看 ${filtered.length} 项匹配赛事</a><button type="button" data-cloud-back>返回总云图</button></div></div>
-      <p class="drill-hint">图中列出在同一项赛事里与这门课一起出现的课程。点击课程可查看赛事。</p>
+      <p class="drill-hint">点另一门课程，可继续查看它在赛事中关联的课程。</p>
       ${pairLabel ? `<div class="course-pair-results"><h5>${pairLabel} · ${paired.length} 项赛事</h5><ul>${paired.map(c => `<li><button type="button" data-select="${esc(c.id)}">${esc(c.name)}</button></li>`).join('')}</ul></div>` : ''}`;
   }
 
-  function chooseCloudCourse(name) {
-    if (!state.course) {
-      rootCloudSnapshot = captureCourseParent();
-      state.course = name;
-      companionCourse = '';
+  function changeCloudFocus(next, trigger) {
+    const previous = state.course;
+    if (next === previous) return;
+    const beforeTop = cloudViewport.getBoundingClientRect().top;
+    const arrivalName = next || previous;
+    const arrival = () => [...cloud.querySelectorAll('.course-word')].find(el=>el.dataset.course===arrivalName);
+    window.JingtuCloudTransition.run(cloudViewport,trigger,() => {
+      if (!previous) rootCloudSnapshot = captureCourseParent();
+      companionCourse = next ? previous : '';
+      state.course = next;
       render();
-    } else {
-      companionCourse = name;
-      renderCourseDrill();
-      $('#courseCloud').querySelectorAll('.course-word').forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.course === name));
-      });
-    }
-    const panel = $('#courseDrill');
-    panel.focus({preventScroll:true});
-    panel.scrollIntoView({behavior:'instant', block:'start'});
+      // The contest directory above can change height when its filter changes.
+      const shift = cloudViewport.getBoundingClientRect().top - beforeTop;
+      if (Math.abs(shift) > .5) window.scrollBy({top:shift,behavior:'instant'});
+      arrival()?.focus({preventScroll:true});
+    },arrival,{returning:!next});
   }
   function chooseCourseView(view) {
     analysisView = view;
@@ -417,19 +393,13 @@
     });
     $('#resetCourseCloud').insertAdjacentElement('beforebegin', controls);
     $('#resetCourseCloud').addEventListener('click', () => {
+      window.JingtuCloudTransition.cancel(cloudViewport);
       fitCloud([...$('#courseCloud').querySelectorAll('.course-word')]);
     });
-    $('#courseCloudViewport').insertAdjacentHTML('beforebegin', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section>');
+    $('#courseCloudViewport').insertAdjacentHTML('afterend', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section><div id="courseRank" hidden></div>');
     $('#courseDrill').addEventListener('click', event => {
-      if (!event.target.closest('[data-cloud-back]')) return;
-      state.course = '';
-      companionCourse = '';
-      render();
-      const viewButton = $('#courseViewSwitch [data-view="cloud"]');
-      viewButton.focus({preventScroll:true});
-      viewButton.scrollIntoView({behavior:'instant', block:'center'});
+      if (event.target.closest('[data-cloud-back]')) changeCloudFocus('',cloud.querySelector('.course-focus'));
     });
-    $('#courseCloudViewport').insertAdjacentHTML('afterend', '<div id="courseRank" hidden></div>');
   }
 
   function renderAnalysis() {
@@ -443,22 +413,14 @@
     const entries = Object.entries(courseCounts).sort((a,b) => b[1] - a[1]);
     const peak = entries[0]?.[1] || 1;
     const noCourses = '<p class="muted">暂无课程关联</p>';
-    const cloudEntries = entries.filter(([name]) => name !== state.course);
     setCourseBackdrop(entries);
     renderCourseDrill();
-    $('#courseCloud').innerHTML = courseWordMarkup(cloudEntries, Boolean(state.course))
+    $('#courseCloud').innerHTML = courseWordMarkup(entries, state.course)
       || (state.course ? '<p class="muted">当前筛选下没有共同出现的其他课程</p>' : noCourses);
     const bars = entries.map(([name,n]) => `<button type="button" class="rank-row" data-course="${esc(name)}" aria-label="${esc(name)}：${n}项关联赛事，点击筛选"><span>${esc(name)}</span><span class="rank-track" aria-hidden="true"><i style="width:${n / peak * 100}%"></i></span><b>${n} 项</b></button>`);
     const rank = $('#courseRank');
-    const wasExpanded = rank.querySelector('details')?.open;
-    rank.innerHTML = bars.slice(0,8).join('') || noCourses;
-    if (bars.length > 8) {
-      const details = document.createElement('details');
-      details.open = Boolean(wasExpanded);
-      details.innerHTML = `<summary>其余 ${bars.length - 8} 门课程</summary>${bars.slice(8).join('')}`;
-      rank.append(details);
-    }
-    if (analysisView === 'cloud') requestAnimationFrame(layoutCourseCloud);
+    rank.innerHTML = bars.join('') || noCourses;
+    if (analysisView === 'cloud') layoutCourseCloud();
   }
   const cloudViewport = $('#courseCloudViewport');
   const cloud = $('#courseCloud');
@@ -522,14 +484,19 @@
     const contentH = Math.max(1, bounds.bottom - bounds.top);
     fitScale = Math.min((width - 2 * inset) / contentW, (height - 2 * inset) / contentH);
     // Leave room at the upper resting limit for a visible stretch inside the frame.
-    scale = Math.min(1, width / 700, height / 700, fitScale * .82);
+    const focus = cloud.querySelector('.course-focus');
+    const centerX = focus ? focus.offsetLeft + focus.offsetWidth / 2 : (bounds.left + bounds.right) / 2;
+    const centerY = focus ? focus.offsetTop + focus.offsetHeight / 2 : (bounds.top + bounds.bottom) / 2;
+    const horizontalFit = (width / 2 - inset) / Math.max(centerX - bounds.left, bounds.right - centerX, 1);
+    const verticalFit = (height / 2 - inset) / Math.max(centerY - bounds.top, bounds.bottom - centerY, 1);
+    scale = Math.min(1, width / 700, height / 700, fitScale * .82, horizontalFit, verticalFit);
     minScale = scale * .72;
     maxScale = Math.min(fitScale * .93, scale * 2.25);
     inputScale = targetScale = scale;
     anchorX = width / 2;
     anchorY = height / 2;
-    originX = anchorX - scale * (bounds.left + bounds.right) / 2;
-    originY = anchorY - scale * (bounds.top + bounds.bottom) / 2;
+    originX = anchorX - scale * centerX;
+    originY = anchorY - scale * centerY;
     home = {x:originX, y:originY, scale};
     paintScale(scale);
     if (movingBackdrop) {
@@ -632,19 +599,29 @@
       }, 150);
     }
   }, {passive: false});
+  const courseLayouts = new Map();
   function layoutCourseCloud() {
     if (!cloudViewport.clientWidth || !cloudViewport.clientHeight) return;
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
-    words.sort((a,b)=>(b.dataset.course==='程序设计')-(a.dataset.course==='程序设计'));
+    const centralCourse = state.course || '程序设计';
+    words.sort((a,b)=>(b.dataset.course===centralCourse)-(a.dataset.course===centralCourse));
+    cloud.classList.remove('cloud-fallback');
+    // The same words and font metrics reuse their settled positions on return.
+    const idealSizes = words.map(word=>23 + Number(word.style.getPropertyValue('--weight')) * 38);
+    words.forEach((word,i)=>{
+      word.style.position = 'absolute';
+      word.style.fontSize = idealSizes[i]+'px';
+    });
+    const key = JSON.stringify(words.map((w,i)=>[w.dataset.course,idealSizes[i],w.offsetWidth,w.offsetHeight]));
     // Stable per-word offsets stagger horizontal labels without reshuffling on each render.
-    let layout=null;
-    for(let attempt=0;words.length&&attempt<30;attempt++){
+    let layout=courseLayouts.get(key);
+    for(let attempt=0;!layout&&words.length&&attempt<30;attempt++){
       const placed=[];let success=true;
+      const shrink = Math.pow(.95,attempt);
+      if (attempt) words.forEach((word,i)=>{word.style.fontSize=idealSizes[i]*shrink+'px';});
       for(let index=0;index<words.length;index++){
-        const word=words[index],weight=Number(word.style.getPropertyValue('--weight'));
+        const word=words[index];
         const seed=cloudHash(word.dataset.course);
-        word.style.fontSize=((23+weight*38)*Math.pow(.95,attempt))+'px';
-        word.style.position='absolute';
         const w=word.offsetWidth,h=word.offsetHeight;
         const gap=9+seed%10;
         const phase=(seed%360)*Math.PI/180;
@@ -653,16 +630,23 @@
         for(let t=0;t<(index?22000:1);t++){
           const angle=phase+t*.19,r=index?2.8*Math.sqrt(t):0;
           const x=350+offsetX+r*Math.cos(angle)-w/2,y=350+offsetY+r*Math.sin(angle)-h/2;
-          if(Math.max(...[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>Math.hypot(a-350,b-350)))>338)continue;
+          const dx=Math.abs(x+w/2-350)+w/2, dy=Math.abs(y+h/2-350)+h/2;
+          if(dx*dx+dy*dy>338*338)continue;
           if(placed.some(p=>x<p.x+p.w+gap&&x+w+gap>p.x&&y<p.y+p.h+gap&&y+h+gap>p.y))continue;
-          placed.push({x,y,w,h});found=true;break;
+          placed.push({x,y,w,h,font:idealSizes[index]*shrink});found=true;break;
         }
         if(!found){success=false;break;}
       }
-      if(success){layout=placed;break;}
+      if(success){
+        layout=placed;
+        if (courseLayouts.size>=48) courseLayouts.delete(courseLayouts.keys().next().value);
+        courseLayouts.set(key,layout);
+      }
     }
     cloud.classList.toggle('cloud-fallback',words.length>0&&!layout);
-    if(layout)layout.forEach((p,i)=>{words[i].style.left=p.x+'px';words[i].style.top=p.y+'px'});
+    if(layout)layout.forEach((p,i)=>{
+      Object.assign(words[i].style,{left:p.x+'px',top:p.y+'px',fontSize:p.font+'px'});
+    });
     fitCloud(words);
   }
   let cloudLayoutFrame;
@@ -791,7 +775,7 @@
       router.replaceAnchor('#explore');
     }
     rememberBrowseState();
-    renderList(Boolean(selection || lastFilters !== filterKey));
+    renderList();
     lastFilters = filterKey;
     renderDetail();
     if (ids !== lastCalendar) { lastCalendar = ids; renderCalendar(); }
@@ -825,7 +809,7 @@
     return `<section class="coursebox" id="courseMatrix"><h2>课程 × 赛事关联矩阵</h2>
       <p>点击课程或赛事名称，高亮对应关系。点击交叉格可查看关联情况和课程练习示例。</p>
       <div class="matrix-key"><span>● 已有关联</span><span>— 暂未标注</span><button type="button" class="plan-action" id="matrixClear" hidden>清除选择</button></div>
-      <div class="matrix-scroll" tabindex="0" role="region" aria-label="课程与赛事关联，可横向和纵向滚动"><table class="matrix"><caption class="sr-only">12 门代表课程与 ${all.length} 项赛事的关联</caption><thead><tr><th scope="col">课程 / 赛事</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
+      <div class="matrix-scroll" tabindex="0" role="region" aria-label="课程与赛事关联，可横向滚动查看全部赛事"><table class="matrix"><caption class="sr-only">12 门代表课程与 ${all.length} 项赛事的关联</caption><thead><tr><th scope="col">课程 / 赛事</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
       <div id="matrixReading" class="matrix-reading" role="status"></div></section>`;
   }
 
@@ -870,7 +854,7 @@
   function routeMarkup() {
     return `<section class="coursebox" id="gradeRoutes"><h2>按年级规划备赛路线</h2><p>选择年级、方向和已学课程，查看匹配的赛事与备赛建议。</p>
       <div class="grade-tabs" role="group" aria-label="选择年级">${gradePlans.map((g,i)=>`<button type="button" data-plan-grade="${i+1}" aria-pressed="${i+1===chosenGrade}">${g.name}</button>`).join('')}</div>
-      <div id="routeGoal"></div><div class="plan-fields"><label>感兴趣的方向<select id="planCategory"><option value="">全部方向</option>${planOptions(categories)}</select></label><label>已学课程<select id="planCourse"><option value="">全部课程</option>${planOptions(allCourseNames)}</select></label></div>
+      <div id="routeGoal"></div><div class="plan-fields"><div class="plan-field"><label for="planCategory">感兴趣的方向</label><select id="planCategory"><option value="">全部方向</option>${planOptions(categories)}</select></div><div class="plan-field"><label for="planCourse">已学课程</label><select id="planCourse"><option value="">全部课程</option>${planOptions(allCourseNames)}</select></div></div>
       <p id="planPractice" hidden></p><p id="routeCount" role="status"></p><div id="routeResults"></div></section>`;
   }
 
@@ -896,7 +880,7 @@
   function savedMarkup() {
     return `<section class="coursebox" id="savedContests"><h2>我的收藏</h2>
       <div class="plan-fields" id="savedTools"><label>在收藏中搜索<input type="search" id="savedQuery" placeholder="赛事名称或课程" autocomplete="off"></label>
-      <label>按方向筛选<select id="savedCategory"><option value="">全部方向</option>${planOptions(categories)}</select></label></div>
+      <div class="plan-field"><label for="savedCategory">按方向筛选</label><select id="savedCategory"><option value="">全部方向</option>${planOptions(categories)}</select></div></div>
       <p id="savedCount" role="status"></p><div id="savedResults"></div></section>`;
   }
 
@@ -927,6 +911,26 @@
 
   function setupPlanning(box) {
     box.innerHTML = matrixMarkup()+routeMarkup()+savedMarkup();
+    const matrix = box.querySelector('.matrix');
+    // Horizontal overflow gives the table its own sticky container. Follow the
+    // document's vertical scroll with the same header cells used for navigation.
+    let headingFrame = 0, lastOffset = -1;
+    function alignHeadings() {
+      headingFrame = 0;
+      const rect = matrix.getBoundingClientRect();
+      const limit = Math.max(0, rect.height - matrix.tHead.offsetHeight);
+      const offset = Math.round(Math.min(limit, Math.max(0, header.getBoundingClientRect().bottom - rect.top)));
+      if (offset !== lastOffset) {
+        matrix.tHead.style.setProperty('--matrix-heading-offset',offset+'px');
+        lastOffset = offset;
+      }
+    }
+    function scheduleHeadings() {
+      if (!headingFrame) headingFrame = requestAnimationFrame(alignHeadings);
+    }
+    window.addEventListener('scroll',scheduleHeadings,{passive:true});
+    const matrixObserver = new ResizeObserver(scheduleHeadings);
+    for (const element of [matrix, header, document.body]) matrixObserver.observe(element);
     box.addEventListener('click',e => {
       const b = e.target.closest('button,a');
       if (!b) return;
@@ -935,7 +939,8 @@
       }
       if (b.dataset.planGrade) { chosenGrade=Number(b.dataset.planGrade); updateRoutes(); return; }
       if (b.id==='clearSavedQuery') {
-        $('#savedQuery').value=''; $('#savedCategory').value=''; updateSaved(); $('#savedQuery').focus(); return;
+        $('#savedQuery').value=''; $('#savedCategory').value='';
+        $('#savedCategory').dispatchEvent(new Event('change',{bubbles:true})); $('#savedQuery').focus(); return;
       }
       if (b.dataset.mcourse) {
         chosenCourse=chosenCourse===b.dataset.mcourse && !chosenContest ? '' : b.dataset.mcourse;
@@ -1000,7 +1005,7 @@
       syncControls();
       render(); router.go('#explore');
     }
-    else if(b.dataset.course && b.closest('#courseCloud')) chooseCloudCourse(b.dataset.course);
+    else if(b.dataset.course && b.closest('#courseCloud')) changeCloudFocus(b.dataset.course,b);
     else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;render();router.go('#explore');}
     else if(b.dataset.month){state.month=state.month===Number(b.dataset.month)?null:Number(b.dataset.month);renderCalendar();}
     else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest);}

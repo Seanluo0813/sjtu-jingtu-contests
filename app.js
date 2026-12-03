@@ -145,11 +145,14 @@
     velocity = 0;
     const items = words.length ? words : [...cloud.children];
     if (!items.length) return;
+    // Allow the edge words to grow on hover, even at the peak of a zoom gesture.
+    const hoverScale = Number(getComputedStyle(cloud).getPropertyValue('--course-hover-scale')) || 1;
+    const margin = (hoverScale - 1) / 2;
     bounds = {
-      left: Math.min(...items.map(item => item.offsetLeft)),
-      top: Math.min(...items.map(item => item.offsetTop)),
-      right: Math.max(...items.map(item => item.offsetLeft + item.offsetWidth)),
-      bottom: Math.max(...items.map(item => item.offsetTop + item.offsetHeight))
+      left: Math.min(...items.map(item => item.offsetLeft - item.offsetWidth * margin)),
+      top: Math.min(...items.map(item => item.offsetTop - item.offsetHeight * margin)),
+      right: Math.max(...items.map(item => item.offsetLeft + item.offsetWidth * (1 + margin))),
+      bottom: Math.max(...items.map(item => item.offsetTop + item.offsetHeight * (1 + margin)))
     };
     const width = cloudViewport.clientWidth, height = cloudViewport.clientHeight;
     const contentW = Math.max(1, bounds.right - bounds.left);

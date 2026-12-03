@@ -11,27 +11,6 @@
     practice: ['ACM 班在线评测平台', '上海交大 ACM 班 · 编程练习', 'https://acm.sjtu.edu.cn/OnlineJudge/']
   };
 
-  const reading = {
-    icpc: [
-      ['陈碧辉谈专题训练与队内分工', '西安建筑科技大学 · 2024', 'https://xkxy.xauat.edu.cn/info/1049/11317.htm'],
-      ['殷吴辉谈区域赛协作与游戏开发', '杭州师范大学 · 2025', 'https://hise.hznu.edu.cn/c/2025-09-19/3109727.shtml']
-    ],
-    cumcm: [
-      ['建模、编程、写作如何配合？三位队员的国赛回顾', '上海交大巴黎卓越工程师学院 · 2026 国赛', 'https://speit.sjtu.edu.cn/about/news/38558']
-    ],
-    lanqiao: [
-      ['钟焯佳谈备赛节奏与薄弱题型', '济南大学 · 2026', 'https://math.ujn.edu.cn/info/1124/17717.htm'],
-      ['陈佳彬的 Python 组备赛笔记', '西安建筑科技大学 · 2024', 'https://xkxy.xauat.edu.cn/info/1049/11297.htm']
-    ],
-    'computer-design': [
-      ['软件应用与开发组队员回顾作品迭代', '闽江学院 · 2024', 'https://jsj.mju.edu.cn/2024/0726/c6137a178798/page.htm']
-    ],
-    smartcar: [
-      ['郭祖轩回顾智慧医疗赛道的调试与迭代', '山东大学 · 2026', 'https://www.sdrj.sdu.edu.cn/info/1003/45608.htm'],
-      ['张冠杰记录室外赛前的排故与场地准备', '山东大学 · 2024', 'https://www.sdrj.sdu.edu.cn/info/1003/39527.htm']
-    ]
-  };
-
   const policy = ['推免工作办法', '上海交大计算机学院 · 2027 届', 'https://www.cs.sjtu.edu.cn/news/1856.html'];
   const schedule = ['竞赛奖项及加分表（PDF）', '计算机学院 · 办法附件 1', 'https://www.cs.sjtu.edu.cn/upload/ueditor/file/20260901/03218828/附件1-计算机学院（网络空间安全学院、密码学院）关于高水平科技竞赛获奖本科生推免加分的规定.pdf'];
   // Match the exact competitions in the attachment, never a similar contest title.
@@ -88,16 +67,6 @@
       contest.category === '算法编程' ? campus.practice : campus.notices;
     addLink(campusGroup, specialist);
     addLink(campusGroup, campus.college);
-
-    const stories = resourceGroup(grid, '参赛经验');
-    for (const entry of reading[contest.id] || []) addLink(stories, entry);
-    const keywords = contest.name.replace(/[“”]/g, '').replace(/\s*[·（(]\s*/g, ' ').replace(/[）)]/g, '');
-    const q = encodeURIComponent(keywords + ' 参赛经验');
-    const searches = element('div', '', 'experience-search');
-    searches.append(element('span', '按赛名搜索'));
-    addLink(searches, ['知乎', '', 'https://www.zhihu.com/search?type=content&q=' + q]);
-    addLink(searches, ['小红书', '', 'https://www.xiaohongshu.com/search_result?keyword=' + q]);
-    stories.append(searches);
 
     const policyGroup = resourceGroup(grid, '推免政策', policyMatches[contest.id] ||
       '核对官方附件中的赛事全称、赛道和奖项等级，再向所在学院确认认定方式。');

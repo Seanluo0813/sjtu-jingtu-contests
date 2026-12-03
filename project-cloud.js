@@ -61,9 +61,9 @@
     }
     container.replaceChildren(field,note);
     if (depth) {
-      depth.mount(field, backdrop);
+      depth.mount(field, backdrop, terms);
       const captureWords = () => {
-        if (field.isConnected) previousWords = depth.capture(field, [...buttons.values()]);
+        if (field.isConnected && field.clientWidth) previousWords = depth.capture(field, [...buttons.values()]);
       };
       captureWords();
       sizeObserver = new ResizeObserver(captureWords);

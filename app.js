@@ -39,45 +39,43 @@
   }
   function syncControls() { for (const key of ['search','category','grade','format']) $('#' + key).value = state[key]; $('#savedOnly').checked = state.saved; }
   function clearFilters() { Object.assign(state,{course:'',search:'',category:'',grade:'',format:'',saved:false}); syncControls(); }
-  function navigate(id, reset = false) {
-    if (!byId(id)) return;
-    if (reset) clearFilters();
-    state.selected = id;
-    render({syncRoute:false});
-    const hash = '#contest/' + encodeURIComponent(id);
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    const target = window.matchMedia('(max-width: 700px)').matches ? $('#detail') : $('#explore');
-    target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-    if (target.id === 'detail') target.focus({preventScroll:true});
+  const router = window.JingtuRouter;
+  function navigate(id) {
+    if (byId(id)) router.go('#contest/' + encodeURIComponent(id));
   }
   function recommendedYear(c) {
     return c.suggestedStartYear || c.grades[0];
   }
-  let autoPaused=false,autoDirection=1,lastAutoTime=0,manualUntil=0;
-  const scrollingList=$('#contestList');
-  const pauseControl=document.createElement('button');pauseControl.type='button';pauseControl.className='auto-scroll-toggle';pauseControl.textContent='暂停自动滚动';
-  scrollingList.before(pauseControl);
-  pauseControl.onclick=()=>{autoPaused=!autoPaused;pauseControl.textContent=autoPaused?'开启自动滚动':'暂停自动滚动'};
-  ['wheel','touchstart','keydown','click'].forEach(type=>scrollingList.addEventListener(type,()=>{manualUntil=performance.now()+8000},{passive:true}));
-  function tickList(now){
-    const elapsed=Math.min(now-lastAutoTime,50);lastAutoTime=now;
-    const rect=scrollingList.getBoundingClientRect();
-    if(!autoPaused&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&now>manualUntil&&!scrollingList.matches(':hover,:focus-within')&&rect.top<innerHeight&&rect.bottom>0){
-      scrollingList.scrollTop+=autoDirection*elapsed*.018;
-      if(scrollingList.scrollTop>=scrollingList.scrollHeight-scrollingList.clientHeight-1)autoDirection=-1;
-      if(scrollingList.scrollTop<=0)autoDirection=1;
-    }
-    requestAnimationFrame(tickList);
-  }
-  requestAnimationFrame(tickList);
+  let catalogPage = 0, previousResults = '';
+  const catalogPageSize = 9;
   function renderList() {
-    $('#activeCourse').hidden=!state.course;$('#clearCourse').textContent=state.course+' ×';
-    $('#listCount').textContent = filtered.length;
-    $('#resultStatus').textContent = `找到 ${filtered.length} 项赛事，共收录 ${all.length} 项 ${state.course ? ' · 课程精确匹配「'+state.course+'」' : ' · 点击赛事查看规则、报名窗口与课程关联'}`;
-    $('#contestList').innerHTML = filtered.length ? filtered.map(c => `<button type="button" class="contest-item ${c.id === state.selected ? 'active':''}" data-select="${esc(c.id)}" aria-pressed="${c.id === state.selected}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></button>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    const resultIds = filtered.map(c => c.id).join('|');
+    if (previousResults !== resultIds) catalogPage = 0;
+    previousResults = resultIds;
+    const pages = Math.ceil(filtered.length / catalogPageSize);
+    const start = catalogPage * catalogPageSize;
+    $('#activeCourse').hidden = !state.course;
+    $('#clearCourse').textContent = state.course + ' ×';
+    $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
+    $('#contestList').innerHTML = filtered.length ? filtered.slice(start, start + catalogPageSize).map(c => `<a class="contest-item" href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    $('#catalogPager').hidden = pages <= 1;
+    $('#catalogPage').textContent = (catalogPage + 1) + ' / ' + pages;
+    for (const button of $('#catalogPager').querySelectorAll('button')) {
+      button.disabled = Number(button.dataset.listStep) < 0 ? catalogPage === 0 : catalogPage >= pages - 1;
+    }
   }
+  $('#catalogPager').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    catalogPage += Number(button.dataset.listStep);
+    renderList();
+    const first = $('#contestList .contest-item');
+    first?.focus({preventScroll:true});
+    $('#resultStatus').scrollIntoView({block:'start',behavior:'instant'});
+  });
   function renderDetail() {
-    const c = filtered.find(c => c.id === state.selected);
+    if (router.page !== 'contest') return;
+    const c = byId(state.selected);
     if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>等待一个新的方向</h3><p>调整筛选条件，继续寻找适合你的竞赛。</p></div>'; return; }
     const r = c.registration;
     $('#detail').innerHTML = `<div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
@@ -87,9 +85,12 @@
       <section class="detail-section"><div class="detail-section-head"><h3>本项赛事的关键词</h3><span>点击词语，查看关联</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p><small>根据本站收录的赛事任务整理，用于判断自己的准备重点。</small></div></section>
       <section class="detail-section evidence-section"><h3>赛事资料</h3><p class="detail-note">${esc(r.note)} ${esc(c.levelNote || 'A类认定请查询所在学校的竞赛目录。')}</p><div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
     window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
+    window.JingtuPreparation.mount($('#detail'), c);
     window.JingtuResources?.mount(document.querySelector('#detail'), c);
   }
   let calendarMode = 'registration';
+  let calendarPage = 1, calendarFilterKey = '';
+  const calendarPageSize = 6;
   function calendarEntries(contest) {
     if (calendarMode === 'competition') {
       return (contest.competitionDates || []).map(date => ({...date, contest}));
@@ -126,16 +127,41 @@
     }).join('');
     const rows = entries.filter(row => matchesPeriod(row,state.month)).sort((a,b) =>
       (a.start || a.end).localeCompare(b.start || b.end));
+    const filterKey = JSON.stringify([calendarMode, state.year, state.month, state.category, state.grade, state.format, state.search, state.course, state.saved]);
+    if (filterKey !== calendarFilterKey) {
+      calendarPage = 1;
+      calendarFilterKey = filterKey;
+    }
+    const pageCount = Math.ceil(rows.length / calendarPageSize);
+    calendarPage = Math.min(calendarPage, Math.max(1, pageCount));
+    const first = (calendarPage - 1) * calendarPageSize;
+    const last = Math.min(first + calendarPageSize, rows.length);
+    const pager = pageCount > 1 ? `<div class="calendar-pager" role="group" aria-label="日历结果分页">
+      <span>第 ${first + 1}–${last} 条，共 ${rows.length} 条记录</span>
+      <div><button type="button" data-calendar-page="${calendarPage - 1}" aria-label="上一页日历记录" ${calendarPage === 1 ? 'disabled' : ''}>上一页</button>
+      <b aria-label="第 ${calendarPage} 页，共 ${pageCount} 页">${calendarPage} / ${pageCount}</b>
+      <button type="button" data-calendar-page="${calendarPage + 1}" aria-label="下一页日历记录" ${calendarPage === pageCount ? 'disabled' : ''}>下一页</button></div>
+    </div>` : '';
     const caption = `${state.year} 年${state.month?' '+state.month+' 月':''} · ${contestCount(rows)} 项赛事`;
     $('#clearMonth').textContent = state.month?'查看全年':'全年';
     $('#calendarList').innerHTML = `<div class="calendar-caption">${caption}<span>当前筛选中，${contestCount(entries)} 项有${competition?'比赛日期':'报名日期'}记录</span></div>` +
-      (rows.length ? rows.map(({contest,start,end,label,sourceUrl}) => {
+      pager + (rows.length ? rows.slice(first,last).map(({contest,start,end,label,sourceUrl}) => {
         const dateLabel = competition ? '比赛日期' : start && end ? '报名窗口' : end ? '报名截止' : '报名开始';
         const displayDate = start && end && start!==end ? `${start} 至 ${end}` : start || end;
         return `<div class="calendar-entry"><div class="calendar-name"><strong>${esc(contest.name)}</strong><small>${esc(label)}</small></div><div class="calendar-date"><small>${dateLabel}</small>${esc(displayDate)}</div><div class="date-row-actions">${sourceUrl?`<a href="${safeUrl(sourceUrl)}" target="_blank" rel="noopener">赛程来源</a>`:''}<a href="#contest/${encodeURIComponent(contest.id)}" data-calendar-contest="${esc(contest.id)}">赛事详情</a></div></div>`;
       }).join('') : '<div class="empty-state compact"><p>这个时段暂无已收录的日期。</p></div>');
     window.JingtuSelects?.refresh();
   }
+  $('#calendarList').addEventListener('click', event => {
+    const button = event.target.closest('button[data-calendar-page]');
+    if (!button || button.disabled) return;
+    const direction = Number(button.dataset.calendarPage) > calendarPage ? 1 : -1;
+    calendarPage = Number(button.dataset.calendarPage);
+    renderCalendar();
+    const focus = $('#calendarList').querySelector(`[data-calendar-page="${calendarPage + direction}"]:enabled`) ||
+                  $('#calendarList').querySelector('[data-calendar-page]:enabled');
+    focus?.focus({preventScroll:true});
+  });
   for (const [id, mode] of [['registrationDates','registration'], ['competitionDates','competition']]) {
     $('#'+id).addEventListener('click', () => {
       if (calendarMode === mode) return;
@@ -175,14 +201,22 @@
       surface.querySelector(':scope > .cloud-depth-backdrop')?.remove();
       surface.classList.remove('cloud-depth-surface');
     },
-    mount(surface, snapshot) {
+    mount(surface, snapshot, foreground) {
       this.clear(surface);
-      if (!snapshot.length) return;
+      const key = label => label.normalize('NFKC').trim().toLocaleLowerCase();
+      const seen = new Set(foreground.map(key));
+      const background = snapshot.filter(({label}) => {
+        const name = key(label);
+        if (seen.has(name)) return false;
+        seen.add(name);
+        return true;
+      });
+      if (!background.length) return;
       const layer = document.createElement('div');
       layer.className = 'cloud-depth-backdrop';
       layer.setAttribute('aria-hidden', 'true');
       layer.inert = true;
-      for (const item of snapshot) {
+      for (const item of background) {
         const dx = item.x - .5, dy = item.y - .5;
         const radius = Math.hypot(dx, dy);
         const spread = 1.13 + .045 / Math.max(.1, radius);
@@ -201,6 +235,7 @@
     }
   };
   let rootCloudKey = '', rootCloudSnapshot = [];
+  let movingBackdrop = null;
   function courseWordMarkup(entries, nested) {
     const peak = entries[0]?.[1] || 1;
     return entries.map(([name,n]) => {
@@ -215,11 +250,12 @@
   function setCourseBackdrop(entries) {
     if (!state.course) {
       cloudBackdrop.clear(cloudViewport);
+      movingBackdrop = null;
       rootCloudKey = JSON.stringify(entries);
       rootCloudSnapshot = [];
       return;
     }
-    if (analysisView !== 'cloud') return;
+    if (analysisView !== 'cloud' || !cloudViewport.clientWidth) return;
     // A different parent filter may have changed both the words and their sizes.
     const candidates = all.filter(matchParentFilters).sort((a,b) => recommendedYear(a) - recommendedYear(b) || a.catalogNumber - b.catalogNumber);
     const parentEntries = Object.entries(count(candidates, 'courses')).sort((a,b) => b[1] - a[1]);
@@ -230,7 +266,19 @@
       rootCloudSnapshot = captureCourseParent();
       rootCloudKey = key;
     }
-    cloudBackdrop.mount(cloudViewport, rootCloudSnapshot);
+    cloudBackdrop.mount(cloudViewport, rootCloudSnapshot, entries.map(([name]) => name));
+    const mask = cloudViewport.querySelector('.cloud-depth-backdrop');
+    movingBackdrop = null;
+    if (mask) {
+      const plane = document.createElement('div');
+      plane.className = 'cloud-depth-plane';
+      const words = [...mask.children].map(word => ({
+        word, x:parseFloat(word.style.left)/100, y:parseFloat(word.style.top)/100
+      }));
+      plane.append(...mask.children);
+      mask.append(plane);
+      movingBackdrop = {mask, plane, words};
+    }
   }
 
   let analysisView = 'cloud';
@@ -272,11 +320,10 @@
     $('#courseCloudViewport').hidden = !showCloud;
     $('#courseRank').hidden = showCloud;
     $('#resetCourseCloud').hidden = !showCloud;
-    renderCourseDrill();
     $('#courseViewSwitch').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     });
-    if (showCloud) renderAnalysis();
+
   }
 
   function setupCourseViews() {
@@ -288,7 +335,7 @@
     controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button>';
     controls.addEventListener('click', event => {
       const button = event.target.closest('button[data-view]');
-      if (button) chooseCourseView(button.dataset.view);
+      if (button) router.go(button.dataset.view === 'cloud' ? '#analysis' : '#courseRank');
     });
     $('#resetCourseCloud').insertAdjacentElement('beforebegin', controls);
     $('#resetCourseCloud').addEventListener('click', () => {
@@ -313,7 +360,9 @@
     $('#statCategories').textContent = Object.keys(counts).length;
     $('#statCourses').textContent = Object.keys(courseCounts).length;
     $('#statTeam').textContent = filtered.filter(c => c.teamFormat.includes('团队')).length;
+    if (!['analysis','courseRank'].includes(router.page)) return;
     setupCourseViews();
+    chooseCourseView(router.page === 'courseRank' ? 'bars' : 'cloud');
     const entries = Object.entries(courseCounts).sort((a,b) => b[1] - a[1]);
     const peak = entries[0]?.[1] || 1;
     const noCourses = '<p class="muted">暂无课程关联</p>';
@@ -345,6 +394,22 @@
   let originX = 0, originY = 0, anchorX = 0, anchorY = 0;
   let animation = 0, releaseTimer = 0, previousTime = 0;
   const inset = 10;
+  let home = {x:0, y:0, scale:1};
+  function paintBackdrop(width, height) {
+    if (!movingBackdrop || !width || !height) return;
+    const factor = scale / home.scale;
+    const x = originX - home.x * factor, y = originY - home.y * factor;
+    const {mask, plane, words} = movingBackdrop;
+    // Move only the words. The fading mask stays fixed to the visible frame.
+    plane.style.transform = `translate(${x}px,${y}px) scale(${factor})`;
+    mask.style.opacity = clamp(.32 / Math.pow(factor,1.65), .10, .5);
+    for (const item of words) {
+      const dx = 2 * ((x / width) + item.x * factor) - 1;
+      const dy = 2 * ((y / height) + item.y * factor) - 1;
+      const distance = Math.min(1, Math.hypot(dx,dy));
+      item.word.style.filter = `blur(${((.7 + 2.4 * distance * distance) / factor).toFixed(2)}px)`;
+    }
+  }
 
   function paintScale(next) {
     // Keep the point under the cursor steady until a word reaches the inset.
@@ -355,9 +420,11 @@
       inset - bounds.top * next, cloudViewport.clientHeight - inset - bounds.bottom * next);
     scale = next;
     cloud.style.transform = `translate(${originX}px, ${originY}px) scale(${scale})`;
+    paintBackdrop(cloudViewport.clientWidth, cloudViewport.clientHeight);
   }
 
   function fitCloud(words) {
+    if (!cloudViewport.clientWidth || !cloudViewport.clientHeight) return;
     cancelAnimationFrame(animation);
     clearTimeout(releaseTimer);
     animation = 0;
@@ -386,6 +453,7 @@
     anchorY = height / 2;
     originX = anchorX - scale * (bounds.left + bounds.right) / 2;
     originY = anchorY - scale * (bounds.top + bounds.bottom) / 2;
+    home = {x:originX, y:originY, scale};
     paintScale(scale);
   }
 
@@ -407,6 +475,48 @@
     paintScale(clamp(next, minScale * .90, fitScale));
     animation = requestAnimationFrame(animateScale);
   }
+
+  // A short move remains a course click. Only take pointer capture once a drag starts.
+  let drag = null, suppressPointerClick = false;
+  cloudViewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || !bounds || cloudViewport.hidden) return;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, active:false};
+    suppressPointerClick = false;
+  });
+  cloudViewport.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.hypot(dx,dy) < 5) return;
+      drag.active = true;
+      cloudViewport.setPointerCapture(event.pointerId);
+      cloudViewport.classList.add('is-panning');
+    }
+    originX += dx;
+    originY += dy;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    paintScale(scale);
+  });
+  function endDrag(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    suppressPointerClick = drag.active;
+    drag = null;
+    cloudViewport.classList.remove('is-panning');
+  }
+  cloudViewport.addEventListener('pointerup', endDrag);
+  cloudViewport.addEventListener('pointercancel', endDrag);
+  cloudViewport.addEventListener('lostpointercapture', endDrag);
+  cloudViewport.addEventListener('pointerleave', event => {
+    if (drag && !drag.active) endDrag(event);
+  });
+  cloudViewport.addEventListener('click', event => {
+    if (suppressPointerClick && event.detail > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    suppressPointerClick = false;
+  }, true);
 
   cloudViewport.addEventListener('wheel', event => {
     if (!event.deltaY || !bounds || !cloud.querySelector('.course-word')) return;
@@ -443,7 +553,7 @@
     }
   }, {passive: false});
   function layoutCourseCloud() {
-    if (cloudViewport.hidden) return;
+    if (!cloudViewport.clientWidth || !cloudViewport.clientHeight) return;
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
     words.sort((a,b)=>(b.dataset.course==='程序设计')-(a.dataset.course==='程序设计'));
     // Stable per-word offsets stagger horizontal labels without reshuffling on each render.
@@ -582,17 +692,21 @@
     ];
     $('#compareTable').innerHTML = `${courseComparison(cs)}<div class="compare-rows" role="region" aria-label="并排对比表" tabindex="0"><table><caption class="sr-only">所选赛事的报名、赛制、课程与备赛难点</caption><thead><tr><th scope="col">对比维度</th>${cs.map(c => `<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,fn]) => `<tr><th scope="row">${label}</th>${cs.map(c => `<td>${fn(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
-  function render({syncRoute=true} = {}) {
+  function render() {
     document.querySelectorAll('[data-orbit-category]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.orbitCategory === state.category));
     });
     filtered=all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
-    if(!filtered.some(c=>c.id===state.selected))state.selected=filtered[0]?.id;
-    if(syncRoute && location.hash.startsWith('#contest/')) {
-      const next=state.selected ? '#contest/'+encodeURIComponent(state.selected) : '#explore';
-      if(location.hash!==next)history.replaceState(null,'',next);
-    }
-    renderList();renderDetail();renderCalendar();renderAnalysis();renderCompare();renderPlanning();
+    const filters = [state.category, state.course, state.grade && grades([Number(state.grade)]), state.format,
+      state.search && '搜索「'+state.search+'」', state.saved && '仅看收藏'].filter(Boolean);
+    $('#routeFilter').hidden = !filters.length || !['top','calendar','analysis','courseRank','sources'].includes(router.page);
+    $('#routeFilterSummary').textContent = '当前筛选 · ' + filters.join(' / ') + ' · ' + filtered.length + ' 项赛事';
+    if (router.page === 'explore') renderList();
+    if (router.page === 'contest') renderDetail();
+    if (router.page === 'calendar') renderCalendar();
+    if (router.page === 'savedContests') updateSaved();
+    renderAnalysis();
+    renderCompare();
   }
   const matrixCourses = ['程序设计','数据结构','算法设计','计算机组成','操作系统','计算机网络','数据库','软件工程','人工智能','机器学习','信息安全','嵌入式系统'];
   const allCourseNames = [...new Set(all.flatMap(c => c.courses))].sort((a,b) => a.localeCompare(b,'zh-CN'));
@@ -724,7 +838,7 @@
       const b = e.target.closest('button,a');
       if (!b) return;
       if (b.dataset.planLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-        e.preventDefault(); navigate(b.dataset.planLink,true); return;
+        e.preventDefault(); navigate(b.dataset.planLink); return;
       }
       if (b.dataset.planGrade) { chosenGrade=Number(b.dataset.planGrade); updateRoutes(); return; }
       if (b.id==='clearSavedQuery') {
@@ -780,19 +894,23 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-select],[data-save],[data-compare],[data-category],[data-orbit-category],[data-orbit-all],[data-course],[data-month],[data-reset],[data-calendar-contest]');
     if(!b)return;
-    if(b.dataset.select)navigate(b.dataset.select);
+    if(b.dataset.select) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); navigate(b.dataset.select);
+    }
     else if(b.dataset.save){const id=b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('jingtu.saved.v1',JSON.stringify([...saved]));}catch{toast('此浏览器无法保存收藏，当前页面仍可使用。');}render();}
     else if(b.dataset.compare)toggleCompare(b.dataset.compare);
     else if(b.hasAttribute('data-reset')){clearFilters();render();}
-    else if(b.hasAttribute('data-orbit-all')){
-      if(state.category){state.category='';syncControls();render({syncRoute:false});}
-      $('#explore').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+    else if(b.hasAttribute('data-orbit-all') || b.dataset.category || b.dataset.orbitCategory){
+      clearFilters();
+      state.category = b.dataset.category || b.dataset.orbitCategory || '';
+      syncControls();
+      if (router.page === 'explore') render(); else router.go('#explore');
     }
-    else if(b.dataset.category||b.dataset.orbitCategory){clearFilters();state.category=b.dataset.category||b.dataset.orbitCategory;syncControls();render();$('#explore').scrollIntoView({behavior:'smooth'});}
     else if(b.dataset.course && b.closest('#courseCloud')) chooseCloudCourse(b.dataset.course);
-    else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;render();$('#explore').scrollIntoView({behavior:'smooth'});}
+    else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;router.go('#explore');}
     else if(b.dataset.month){state.month=state.month===Number(b.dataset.month)?null:Number(b.dataset.month);renderCalendar();}
-    else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest,true);}
+    else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest);}
   });
   const directory = $('.nav-directory');
   directory.addEventListener('click', event => {
@@ -807,14 +925,17 @@
       directory.querySelector('summary').focus();
     }
   });
-  function fromHash() { const m=location.hash.match(/^#contest\/(.+)$/);if(m){let id;try{id=decodeURIComponent(m[1]);}catch{return;}if(byId(id)){state.selected=id;clearFilters();render({syncRoute:false});$('#explore').scrollIntoView();}else{history.replaceState(null,'','#explore');clearFilters();render({syncRoute:false});toast('该赛事已移出当前目录：仅收录2026届、官网可用且贴合计算机专业的赛事。');$('#explore').scrollIntoView();}} }
-  window.addEventListener('hashchange',fromHash);
-  window.addEventListener('popstate',fromHash);
   $('#export').addEventListener('click',()=>{
     const cols=['赛事','榜单序号','方向','级别','建议年级','报名届次','报名窗口','报名补充说明','附加报名记录','开始日期','截止日期','日期核验','建议备赛起点','已收录比赛日期','赛程来源','个人/团队','人数','线上/线下','课程关联','官网','官网状态','官网核查日期','证据链接','2026资料访问日期'];
     const rows=filtered.map(c=>[c.name,c.catalogNumber,c.category,c.level,grades(c.grades),c.registration.edition,c.registration.windowText,c.registration.note,(c.registration.additionalWindows || []).map(w=>`${w.label}: ${w.start || '开始日待核实'} — ${w.end || '截止日待核实'}`).join('；'),c.registration.start,c.registration.end,c.registration.status,grades([recommendedYear(c)]),(c.competitionDates || []).map(d=>[d.label,d.start,d.end].join(' / ')).join('；'),(c.competitionDates || []).map(d=>d.sourceUrl).join(' | '),c.teamFormat,c.teamSize,c.deliveryMode,c.courses.join('、'),c.officialUrl || '官网暂不可用',c.officialLink?.note || '',c.officialLink?.checkedAt || '',c.evidence.filter(e=>!e.linkUnavailable).map(e=>e.url).join(' | '),data.meta.accessed]);
     const cell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
     const blob=new Blob(['\ufeff'+[cols,...rows].map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='竞途-赛事筛选.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(`已导出 ${filtered.length} 项赛事`);
   });
-  render({syncRoute:false});fromHash();
+  window.JingtuCourseMatch.mount($('#learningMatch'), all, navigate);
+  renderPlanning();
+  router.start(byId, (route, missing) => {
+    if (route.page === 'contest') state.selected = route.id;
+    render();
+    if (missing) toast('此链接暂不可用，已打开赛事目录。');
+  });
 })();

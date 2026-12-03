@@ -455,7 +455,15 @@
         "scope": "竞速赛；学校通知所列赛道"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "从传感器读数与闭环控制入手，逐步调试整车。"
+      "gradeReason": "从传感器读数与闭环控制入手，逐步调试整车。",
+      "competitionDates": [
+        {
+          "start": "2026-08-21",
+          "end": "2026-08-23",
+          "label": "主赛道全国总决赛 · 安徽大学",
+          "sourceUrl": "https://www.ahu.edu.cn/2026/0903/c15129a399674/page.htm"
+        }
+      ]
     },
     {
       "id": "robomaster",
@@ -553,7 +561,15 @@
         "scope": "RMUC 2026"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "适合已有单模块经验后，进入战队参与软硬件联调。"
+      "gradeReason": "适合已有单模块经验后，进入战队参与软硬件联调。",
+      "competitionDates": [
+        {
+          "start": "2026-05-29",
+          "end": "2026-06-02",
+          "label": "超级对抗赛北部区域赛 · 沈阳",
+          "sourceUrl": "https://neunews.neu.edu.cn/info/1002/976971.htm"
+        }
+      ]
     },
     {
       "id": "computer-design",
@@ -652,7 +668,15 @@
         "scope": "软件、数据应用、AI、物联网与数字媒体相关赛道"
       },
       "suggestedStartYear": 1,
-      "gradeReason": "从一个小作品入手，练习功能实现与现场演示。"
+      "gradeReason": "从一个小作品入手，练习功能实现与现场演示。",
+      "competitionDates": [
+        {
+          "start": "2026-08-11",
+          "end": "2026-08-15",
+          "label": "软件应用与开发类全国决赛 · 青岛农业大学",
+          "sourceUrl": "https://news.qau.edu.cn/content/zonghe/19ac4c8f99b84c9baf6e4550306f18ed"
+        }
+      ]
     },
     {
       "id": "gplt",
@@ -848,7 +872,15 @@
         "scope": "软件赛与电子赛"
       },
       "suggestedStartYear": 1,
-      "gradeReason": "从熟悉的编程语言入手，整理常见题型与测试用例。"
+      "gradeReason": "从熟悉的编程语言入手，整理常见题型与测试用例。",
+      "competitionDates": [
+        {
+          "start": "2026-06-06",
+          "end": "2026-06-06",
+          "label": "软件类全国总决赛 · 广西民族大学赛点",
+          "sourceUrl": "https://ai.gxmzu.edu.cn/info/1004/45911.htm"
+        }
+      ]
     },
     {
       "id": "software-cup",
@@ -1048,7 +1080,15 @@
         "scope": "中国赛实践赛；创新赛/编程赛见附加窗口"
       },
       "suggestedStartYear": 2,
-      "gradeReason": "可从计算机网络基础入手，再补选定技术方向的实验。"
+      "gradeReason": "可从计算机网络基础入手，再补选定技术方向的实验。",
+      "competitionDates": [
+        {
+          "start": "2026-06-02",
+          "end": "2026-06-02",
+          "label": "实践赛全球总决赛 · 深圳",
+          "sourceUrl": "https://www.huawei.com/minisite/ict-competition-2025-2026-global/cn/"
+        }
+      ]
     },
     {
       "id": "embedded",
@@ -1338,7 +1378,15 @@
         "scope": "操作系统设计赛"
       },
       "suggestedStartYear": 3,
-      "gradeReason": "完成操作系统实验后，尝试定位并修复一个内核模块问题。"
+      "gradeReason": "完成操作系统实验后，尝试定位并修复一个内核模块问题。",
+      "competitionDates": [
+        {
+          "start": "2026-08-18",
+          "end": "2026-08-20",
+          "label": "操作系统设计赛全国总决赛 · 南开大学",
+          "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
+        }
+      ]
     },
     {
       "id": "robocup-china",
@@ -2438,7 +2486,15 @@
         "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "suggestedStartYear": 3,
-      "gradeReason": "学过编译原理后，从一个可测试的编译阶段入手。"
+      "gradeReason": "学过编译原理后，从一个可测试的编译阶段入手。",
+      "competitionDates": [
+        {
+          "start": "2026-08-18",
+          "end": "2026-08-20",
+          "label": "编译系统设计赛全国总决赛 · 南开大学",
+          "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
+        }
+      ]
     },
     {
       "id": "cpu26",
@@ -2529,7 +2585,21 @@
         "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "suggestedStartYear": 3,
-      "gradeReason": "学过计算机组成后，尝试实现并验证一个处理器模块。"
+      "gradeReason": "学过计算机组成后，尝试实现并验证一个处理器模块。",
+      "competitionDates": [
+        {
+          "start": "2026-08-22",
+          "end": "2026-08-22",
+          "label": "龙芯杯全国决赛 · 团体指令集答题与展示",
+          "sourceUrl": "https://www.nscscc.com/?p=940"
+        },
+        {
+          "start": "2026-08-23",
+          "end": "2026-08-23",
+          "label": "龙芯杯全国决赛 · 个人指令集答题、团体答辩",
+          "sourceUrl": "https://www.nscscc.com/?p=940"
+        }
+      ]
     }
   ]
 }

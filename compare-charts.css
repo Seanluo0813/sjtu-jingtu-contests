@@ -180,9 +180,9 @@
   pointer-events: none;
   user-select: none;
   opacity: .32;
-  mask-image: radial-gradient(ellipse 50% 50% at center, transparent 15%, rgb(0 0 0 / .18) 34%, #000 60%, #000 73%, transparent 96%);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 0%, rgb(0 0 0 / .9) 28%, rgb(0 0 0 / .68) 54%, rgb(0 0 0 / .30) 76%, transparent 96%);
 }
-.cloud-depth-backdrop > span {
+.cloud-depth-backdrop span {
   position: absolute;
   display: block;
   transform: translate(-50%, -50%);
@@ -202,3 +202,12 @@
   background: rgb(255 255 255 / .94);
   filter: blur(4px);
 }
+
+
+#courseCloudViewport {
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+#courseCloudViewport.is-panning, #courseCloudViewport.is-panning .course-word { cursor: grabbing; }
+.cloud-depth-plane { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }

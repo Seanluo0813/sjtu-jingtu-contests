@@ -28,7 +28,7 @@
 .contest-resources[open] summary::after {transform: rotate(225deg);margin-bottom:-4px}
 .contest-resources-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px 22px;
   padding: 6px 2px 18px;
 }
@@ -51,8 +51,6 @@
 }
 .contest-resources-grid a:hover {text-decoration-color: currentColor}
 .contest-resources-grid small {display: block;color: #67575e;font-size:12px;line-height:1.55}
-.contest-resources-grid .experience-search {display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
-.experience-search span {color:#65565c;font-size:13px}
 .contest-resources :is(summary,a):focus-visible {outline: 2px solid #bf374d;outline-offset: 2px}
 @media(max-width: 750px) {
   .contest-resources-grid {grid-template-columns: minmax(0, 1fr);gap: 18px}

@@ -21,7 +21,7 @@
   }
   function mayPlay() {
     return period && visible && !reduced.matches && !hovered && !touching &&
-      !catalog.contains(document.activeElement) && !document.hidden && !dialog.open;
+      !viewport.contains(document.activeElement) && !document.hidden && !dialog.open;
   }
   function playAfter(delay = 1600) {
     stop();
@@ -111,22 +111,22 @@
     const id = mirror.dataset.catalogMirrorId;
     list.querySelector('[data-select="'+CSS.escape(id)+'"]')?.click();
   });
-  catalog.addEventListener('pointerenter', e => {
+  viewport.addEventListener('pointerenter', e => {
     if (e.pointerType !== 'touch') { hovered = true; stop(); }
   });
-  catalog.addEventListener('pointerleave', e => {
+  viewport.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'touch') { hovered = false; playAfter(); }
   });
-  catalog.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
+  viewport.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
   function releaseTouch(e) {
     touching = e.touches.length > 0;
     if (!touching) playAfter(4200);
   }
-  catalog.addEventListener('touchend',releaseTouch,{passive:true});
-  catalog.addEventListener('touchcancel',releaseTouch,{passive:true});
+  viewport.addEventListener('touchend',releaseTouch,{passive:true});
+  viewport.addEventListener('touchcancel',releaseTouch,{passive:true});
   viewport.addEventListener('wheel',() => playAfter(4200),{passive:true});
-  catalog.addEventListener('focusin',stop);
-  catalog.addEventListener('focusout',() => queueMicrotask(() => playAfter(2500)));
+  viewport.addEventListener('focusin',stop);
+  viewport.addEventListener('focusout',() => queueMicrotask(() => playAfter(2500)));
   reduced.addEventListener('change', () => playAfter());
   document.addEventListener('visibilitychange', () => playAfter());
   document.addEventListener('close',() => playAfter(),true);

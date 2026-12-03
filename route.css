@@ -39,3 +39,17 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 @media (max-width:700px) {
   #contestList { max-height:clamp(190px,54vh,470px); max-height:clamp(190px,54svh,470px); }
 }
+
+#contestList { position:relative; }
+.catalog-exchange {
+  position:absolute; inset:0; z-index:3; overflow:clip;
+  border-radius:inherit; pointer-events:none;
+}
+#contestList [data-flight-target] { opacity:0; }
+.catalog-exchange .catalog-traveller {
+  position:absolute; isolation:isolate; margin:0; pointer-events:none;
+  border-top-color:#f5eae5; background:#fff; box-sizing:border-box;
+}
+.catalog-traveller > .catalog-travel-tint {
+  position:absolute; z-index:-1; inset:-1px; width:auto; margin:0; padding:0;
+}

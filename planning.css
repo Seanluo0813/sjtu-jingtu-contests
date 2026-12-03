@@ -1,0 +1,62 @@
+#planning {padding: 0}
+#planning .coursebox {margin: 0 0 24px; padding: clamp(20px, 3vw, 36px); min-width: 0}
+#planning h2 {margin: 0 0 5px; font-size: clamp(20px, 2vw, 27px); line-height: 1.45}
+#planning h3 {margin: 14px 0 8px; font-size: 18px}
+#planning p {margin: 7px 0 16px; color: #59434a; line-height: 1.65}
+#planning :where(a, button, input, select, summary):focus-visible {outline: 2px solid #a51c30; outline-offset: 2px}
+#planning [hidden] {display: none}
+#planning .matrix-key {display:flex; gap:16px; align-items:center; min-height:38px; margin-bottom:8px; color:#68565b; font-size:14px}
+#planning .matrix-key span:first-child {color:#a72133}
+#planning .matrix-key button {margin-left:auto}
+#planning .matrix-scroll {max-height: min(550px, 64vh); border:1px solid #e4d7d5; border-radius: 9px}
+#planning .matrix {border-spacing:0; border-collapse:separate; font-size:14px; line-height:1.4}
+#planning .matrix th, #planning .matrix td {padding:0; border:0; border-right:1px solid #eadedb; border-bottom:1px solid #eadedb}
+#planning .matrix th {min-width:118px; background:#fff8f5; color:#412931}
+#planning .matrix th button {line-height:1.45; padding:10px 8px; font-weight:600; width:100%; height:100%}
+#planning .matrix td {min-width:105px; background:#fff; color:#826b72}
+#planning .matrix td button {display:block; width:100%; min-height:38px; line-height:1.2}
+#planning .matrix td.linked {background:#ae293b; color:#fff}
+#planning .matrix .matrix-match {background:#f8ded9; color:#7e1627; box-shadow:inset 0 -3px #b72837}
+#planning .matrix-inspecting td.linked {background:#f2dadd; color:#793a43}
+#planning .matrix-inspecting td.matrix-hit {box-shadow:inset 0 0 0 2px #a11931}
+#planning .matrix-inspecting td.linked.matrix-hit {background:#a31d30; color:#fff}
+#planning .matrix :focus-visible {outline-offset:-3px; outline-color:currentColor}
+#planning .matrix-reading {display:grid; gap:3px; margin-top:12px; padding:12px 15px; border-left:3px solid #ab2639; color:#52373e; background:#fcf5f2; font-size:14px}
+#planning .matrix-reading a:hover, #planning .saved-row a:hover, #planning .route-cards a:hover {color:#a41c30; text-decoration:underline}
+#planning .grade-tabs {display:inline-flex; gap:3px; background:#f7efed; border-radius:10px; padding:4px}
+#planning .grade-tabs button {min-width:65px; padding:8px 14px; border:0; border-radius:7px; background:transparent; color:#51383f; font-weight:600}
+#planning .grade-tabs [aria-pressed=true] {color:#fff; background:#a52a3b}
+#planning .route-steps {display:flex; flex-wrap:wrap; gap:5px 18px; padding:0; margin:0 0 16px; list-style:none; counter-reset:step; font-size:14px; color:#513a40}
+#planning .route-steps li {display:inline-flex; align-items:center; gap:6px; counter-increment:step}
+#planning .route-steps li::before {content:counter(step); display:grid; place-items:center; width:20px; height:20px; border:1px solid #e6c9c9; border-radius:50%; font-size:12px; color:#8b2434}
+#planning .plan-fields {display:flex; gap:10px 18px; flex-wrap:wrap; margin:16px 0}
+#planning .plan-fields label {display:grid; gap:3px; min-width:160px; color:#523840; font-size:14px; font-weight:600}
+#planning .plan-fields :is(input,select) {box-sizing:border-box; min-height:42px; width:100%; border:1px solid #dbcbca; border-radius:8px; padding:7px 12px; background:#fff; color:#34282b; font:inherit; font-weight:400}
+#planning #routeCount, #planning #savedCount, #planning .plan-footnote {color:#655059; font-size:14px}
+#planning .route-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+#planning .route-cards article {min-width:0; display:flex; flex-direction:column; padding:16px; background:#fffdfb; border:1px solid #e6d7d2; border-radius:10px}
+#planning .route-cards h4 {margin:4px 0; font-size:16px; line-height:1.5}
+#planning .plan-meta {font-size:13px; color:#8b3341}
+#planning .plan-window {display:grid; gap:2px; border-top:1px solid #ede0dd; padding-top:10px; margin-top:auto; color:#503e44; font-size:14px}
+#planning .plan-window b {font-size:13px}
+#planning .plan-more {margin-top:12px}
+#planning .plan-more summary {cursor:pointer; padding:6px 0; color:#932337; width:max-content; max-width:100%; font-weight:600}
+#planning .plan-more[open] summary {margin-bottom:8px}
+#planning .plan-footnote {margin-bottom:0}
+#planning .plan-action {border:1px solid #dfc4c4; border-radius:7px; background:#fff8f6; padding:6px 12px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; color:#902439; font-size:14px; white-space:nowrap}
+#planning .plan-action[aria-pressed=true] {border-color:#a82436; background:#f6e4e4}
+#planning .saved-group h3 {color:#672636; font-size:16px}
+#planning .saved-group h3 small {color:#786367; font-weight:400}
+#planning .saved-row {align-items:center; padding:10px 0; border-color:#eadedb}
+#planning .saved-row small {display:block; font-size:13px; color:#635057}
+@media(max-width:760px) {
+  #planning .route-cards {grid-template-columns:1fr}
+  #planning .grade-tabs {display:flex}
+  #planning .grade-tabs button {min-width:0; flex:1; padding:9px 5px}
+  #planning .plan-fields {gap:8px}
+  #planning .plan-fields label {min-width:0; flex:1 1 125px}
+  #planning .matrix th, #planning .matrix td {min-width:96px}
+  #planning .matrix th:first-child {min-width:91px}
+  #planning .matrix th button {padding:8px 5px}
+  #planning .matrix-key {gap:8px; flex-wrap:wrap}
+}

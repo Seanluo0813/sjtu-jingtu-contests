@@ -113,35 +113,113 @@
     $('#statTotal').textContent=total;$('#statCategories').textContent=Object.keys(counts).length;$('#statCourses').textContent=Object.keys(courseCounts).length;
     const teams=filtered.filter(c=>c.teamFormat.includes('团队')).length; $('#statTeam').textContent=teams;
     $('#courseCloud').innerHTML=Object.entries(courseCounts).sort((a,b)=>b[1]-a[1]).map(([name,n])=>`<button class="course-word" data-course="${esc(name)}" style="--weight:${n/Math.max(...Object.values(courseCounts))}" title="${esc(name)} · ${n}项关联赛事" aria-label="${esc(name)}：${n}项关联赛事，点击筛选">${esc(name)}<sup>${n}</sup></button>`).join('') || '<p class="muted">暂无课程关联</p>';
-    cloudZoom=1;
     requestAnimationFrame(layoutCourseCloud);
   }
-  const cloudViewport=$('#courseCloudViewport'), cloudStage=$('#courseCloudStage');
-  let cloudZoom=1;
+  const cloudViewport = $('#courseCloudViewport');
+  const cloud = $('#courseCloud');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const cloudHash=text=>[...text].reduce((hash,char)=>(Math.imul(hash,31)+char.codePointAt(0))>>>0,7);
-  function updateCloudZoom(next=cloudZoom,anchor) {
-    const width=cloudViewport.clientWidth, height=cloudViewport.clientHeight;
-    const previousScale=Number(cloudStage.dataset.scale)||Math.min(1,width/700);
-    const point=anchor||{x:width/2,y:height/2};
-    const localX=(cloudViewport.scrollLeft+point.x-cloudStage.offsetWidth/2)/previousScale;
-    const localY=(cloudViewport.scrollTop+point.y-cloudStage.offsetHeight/2)/previousScale;
-    cloudZoom=Math.max(.6,Math.min(2.5,next));
-    const scale=Math.min(1,width/700)*cloudZoom;
-    cloudStage.style.width=Math.max(width,700*scale)+'px';
-    cloudStage.style.height=Math.max(height,700*scale)+'px';
-    cloudStage.dataset.scale=scale;
-    $('#courseCloud').style.transform=`translate(-50%,-50%) scale(${scale})`;
-    cloudViewport.scrollLeft=cloudStage.offsetWidth/2+localX*scale-point.x;
-    cloudViewport.scrollTop=cloudStage.offsetHeight/2+localY*scale-point.y;
+
+  let bounds = null, fitScale = 1, minScale = 1, maxScale = 1;
+  let scale = 1, inputScale = 1, targetScale = 1, velocity = 0;
+  let originX = 0, originY = 0, anchorX = 0, anchorY = 0;
+  let animation = 0, releaseTimer = 0, previousTime = 0;
+  const inset = 10;
+
+  function paintScale(next) {
+    // Keep the point under the cursor steady until a word reaches the inset.
+    const ratio = next / scale;
+    originX = clamp(anchorX - (anchorX - originX) * ratio,
+      inset - bounds.left * next, cloudViewport.clientWidth - inset - bounds.right * next);
+    originY = clamp(anchorY - (anchorY - originY) * ratio,
+      inset - bounds.top * next, cloudViewport.clientHeight - inset - bounds.bottom * next);
+    scale = next;
+    cloud.style.transform = `translate(${originX}px, ${originY}px) scale(${scale})`;
   }
-  cloudViewport.addEventListener('wheel',event=>{
-    if(!event.deltaY)return;
+
+  function fitCloud(words) {
+    cancelAnimationFrame(animation);
+    clearTimeout(releaseTimer);
+    animation = 0;
+    velocity = 0;
+    const items = words.length ? words : [...cloud.children];
+    if (!items.length) return;
+    bounds = {
+      left: Math.min(...items.map(item => item.offsetLeft)),
+      top: Math.min(...items.map(item => item.offsetTop)),
+      right: Math.max(...items.map(item => item.offsetLeft + item.offsetWidth)),
+      bottom: Math.max(...items.map(item => item.offsetTop + item.offsetHeight))
+    };
+    const width = cloudViewport.clientWidth, height = cloudViewport.clientHeight;
+    const contentW = Math.max(1, bounds.right - bounds.left);
+    const contentH = Math.max(1, bounds.bottom - bounds.top);
+    fitScale = Math.min((width - 2 * inset) / contentW, (height - 2 * inset) / contentH);
+    // Leave room at the upper resting limit for a visible stretch inside the frame.
+    scale = Math.min(1, width / 700, height / 700, fitScale * .82);
+    minScale = scale * .72;
+    maxScale = Math.min(fitScale * .93, scale * 2.25);
+    inputScale = targetScale = scale;
+    anchorX = width / 2;
+    anchorY = height / 2;
+    originX = anchorX - scale * (bounds.left + bounds.right) / 2;
+    originY = anchorY - scale * (bounds.top + bounds.bottom) / 2;
+    paintScale(scale);
+  }
+
+  function animateScale(time) {
+    const dt = Math.min((time - previousTime) / 1000, .05);
+    previousTime = time;
+    // Critically damped spring, integrated in seconds for consistent trackpad and wheel motion.
+    const stiffness = 18;
+    const distance = scale - targetScale;
+    const speed = velocity + stiffness * distance;
+    const decay = Math.exp(-stiffness * dt);
+    const next = targetScale + (distance + speed * dt) * decay;
+    velocity = (velocity - stiffness * speed * dt) * decay;
+    if (Math.abs(next - targetScale) < .0001 && Math.abs(velocity) < .001) {
+      paintScale(targetScale);
+      animation = 0;
+      return;
+    }
+    paintScale(clamp(next, minScale * .90, fitScale));
+    animation = requestAnimationFrame(animateScale);
+  }
+
+  cloudViewport.addEventListener('wheel', event => {
+    if (!event.deltaY || !bounds || !cloud.querySelector('.course-word')) return;
     event.preventDefault();
-    const rect=cloudViewport.getBoundingClientRect();
-    const unit=event.deltaMode===1?16:event.deltaMode===2?cloudViewport.clientHeight:1;
-    const delta=Math.max(-240,Math.min(240,event.deltaY*unit));
-    updateCloudZoom(cloudZoom*Math.exp(-delta*.002),{x:event.clientX-rect.left,y:event.clientY-rect.top});
-  },{passive:false});
+    const rect = cloudViewport.getBoundingClientRect();
+    anchorX = event.clientX - rect.left;
+    anchorY = event.clientY - rect.top;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
+    const delta = clamp(event.deltaY * unit, -180, 180);
+    inputScale = clamp(inputScale * Math.exp(-delta * .0007), minScale * .7, maxScale * 1.3);
+    const rest = clamp(inputScale, minScale, maxScale);
+    clearTimeout(releaseTimer);
+    if (reduceMotion.matches) {
+      cancelAnimationFrame(animation);
+      animation = 0;
+      velocity = 0;
+      inputScale = targetScale = rest;
+      paintScale(rest);
+      return;
+    }
+    // Apply resistance beyond either resting limit, then release when the wheel stops.
+    targetScale = rest + (inputScale - rest) * .22;
+    function startSpring() {
+      if (animation) return;
+      previousTime = performance.now();
+      animation = requestAnimationFrame(animateScale);
+    }
+    startSpring();
+    if (inputScale !== rest) {
+      releaseTimer = setTimeout(() => {
+        inputScale = targetScale = rest;
+        startSpring();
+      }, 150);
+    }
+  }, {passive: false});
   function layoutCourseCloud() {
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
     words.sort((a,b)=>(b.dataset.course==='程序设计')-(a.dataset.course==='程序设计'));
@@ -172,7 +250,7 @@
     }
     cloud.classList.toggle('cloud-fallback',words.length>0&&!layout);
     if(layout)layout.forEach((p,i)=>{words[i].style.left=p.x+'px';words[i].style.top=p.y+'px'});
-    updateCloudZoom();
+    fitCloud(words);
   }
   let cloudLayoutFrame;
   new ResizeObserver(()=>{

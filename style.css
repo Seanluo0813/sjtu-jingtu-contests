@@ -344,9 +344,9 @@ header nav a{color:#573a45}
 /* Horizontal course labels use collision-tested bounds within a zoomable viewport. */
 #analysis .coursebox{margin-top:0;overflow:hidden}
 #courseCloudViewport:focus-visible{outline:2px solid #c8161e;outline-offset:3px}
-#courseCloudViewport{width:100%;max-width:1000px;height:min(700px,65vw);margin:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7a7ac transparent;border-radius:12px}
-#courseCloudStage{position:relative;min-width:100%;min-height:100%}
-#courseCloud{display:block;position:absolute;width:700px;height:700px;max-width:none;padding:0;margin:0;left:50%;top:50%;transform-origin:center;background:none}
+#courseCloudViewport{width:100%;max-width:1000px;height:min(700px,65vw);margin:auto;overflow:clip;border-radius:12px}
+#courseCloudStage{position:relative;width:100%;height:100%}
+#courseCloud{display:block;position:absolute;width:700px;height:700px;max-width:none;padding:0;margin:0;left:0;top:0;transform-origin:0 0;background:none}
 .course-word{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:0;background:transparent;padding:3px 2px;min-height:0;color:color-mix(in srgb,#bd1424 calc(var(--weight)*100%),#805966);font-weight:calc(400 + var(--weight)*300);line-height:1.25;cursor:pointer;transform-origin:center}
 .course-word sup{font-size:11px;font-weight:400;color:#8b727d;align-self:flex-start;margin-top:5px}
 .course-word:hover{color:#c8161e;text-decoration:underline;text-underline-offset:6px}

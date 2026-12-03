@@ -18,14 +18,18 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 
 #contestList {
   display:grid; grid-template-rows:auto minmax(0,1fr);
-  max-height:clamp(435px,calc(63vh + 115px),765px);
-  max-height:clamp(435px,calc(63svh + 115px),765px);
+  max-height:clamp(340px,calc(100vh - var(--header-height,70px) - 12px),1120px);
+  max-height:clamp(340px,calc(100svh - var(--header-height,70px) - 12px),1120px);
 }
+.catalog-cycle-viewport .contest-item,.catalog-exchange > .catalog-traveller { padding-block:var(--catalog-row-padding,8px); }
+#contestList .category-label { margin-bottom:3px; }
+#contestList .item-title { line-height:1.55; }
+#contestList .item-meta { margin-top:3px; line-height:1.45; }
 .catalog-pinned { display:grid; padding:6px 9px; border-bottom:1px solid var(--line); }
 .catalog-pinned:empty { padding:0; border:0; }
 .catalog-pinned > .contest-item,.catalog-detail-open { grid-area:1 / 1; }
-.catalog-pinned > .contest-item { padding-inline-end:14px; }
-.catalog-pinned .category-label { min-height:23px; padding-right:82px; }
+.catalog-pinned > .contest-item { padding-block:8px; padding-inline-end:14px; }
+.catalog-pinned .category-label { min-height:33px; padding-right:82px; }
 .catalog-pinned .item-arrow,.catalog-traveller .item-arrow { display:none; }
 .catalog-detail-open {
   position:relative; z-index:4; place-self:start end; margin:9px 8px 0 0;
@@ -50,7 +54,7 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 }
 @media (pointer:coarse) {
   .catalog-detail-open { min-height:44px; padding-inline:10px; }
-  .catalog-pinned .category-label { min-height:33px; padding-right:84px; }
+  .catalog-pinned .category-label { min-height:44px; padding-right:84px; }
 }
 .catalog-cycle-viewport {
   position:relative; min-height:0;
@@ -60,17 +64,14 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 }
 .catalog-cycle-viewport::-webkit-scrollbar { display:none; }
 .catalog-copy:empty { display:none; }
-.catalog-cycle-viewport .contest-list { overflow:visible; }
+.catalog-cycle-viewport .contest-list { padding-block:3px; overflow:visible; }
 .catalog-cycle-viewport .contest-item { color:var(--ink); }
 .catalog-cycle-viewport [data-catalog-mirror-id] { cursor:pointer; }
 @media (hover:hover) {
   .catalog-cycle-viewport [data-catalog-mirror-id]:hover { border-color:var(--red); background:var(--soft); }
 }
-@media (max-width:700px) {
-  #contestList { max-height:clamp(190px,54vh,470px); max-height:clamp(190px,54svh,470px); }
-}
-@media (min-width:701px) and (max-height:500px) {
-  #contestList { max-height:min(320px,82vh); max-height:min(320px,82svh); }
+@media (max-height:500px) {
+  #contestList { --catalog-row-padding:4px; max-height:min(370px,90vh); max-height:min(370px,90svh); }
 }
 
 #contestList { position:relative; }

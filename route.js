@@ -3,6 +3,10 @@
   const sections = ['top','explore','learningMatch','calendar','analysis','courseMatrix',
     'gradeRoutes','savedContests','participation','sources'];
   const positions = new Map();
+  const returnLabels = {contestList:'返回赛事列表', learningMatch:'返回匹配结果', calendar:'返回赛程',
+    analysis:'返回课程分析', courseMatrix:'返回关联矩阵', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
+  const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
+  let detailOrigin;
   let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;
   function read(hash) {
     if (!hash || hash === '#') return {page:'top'};
@@ -37,6 +41,42 @@
   function scheduleMark() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(markSection);
   }
+  function contestControls(section, id) {
+    const value = CSS.escape(id);
+    return section.querySelectorAll(`a[href="#contest/${value}"],button[data-select="${value}"]`);
+  }
+  function catalogTop(section, offset, fallback) {
+    const viewport = section.closest('.catalog-cycle-viewport');
+    return viewport && Number.isFinite(offset) ? viewport.getBoundingClientRect().top + viewport.clientTop + offset : fallback;
+  }
+  function returnToResult(origin) {
+    const section = document.getElementById(origin.section);
+    if (!section) return;
+    if (section.id === 'contestList') window.JingtuContestList?.reveal(origin.id,origin.listOffset);
+    const category = section.querySelector('#matchCategory');
+    if (category && typeof origin.category === 'string' && category.value !== origin.category) {
+      category.value = origin.category;
+      category.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    let controls = contestControls(section, origin.id);
+    if (!controls.length && section.id === 'learningMatch') {
+      section.querySelector('.match-expand[aria-expanded="false"]')?.click();
+      controls = contestControls(section, origin.id);
+    }
+    const control = controls[origin.index] || controls[0];
+    if (!control) {
+      window.scrollTo({top:origin.scrollY,behavior:'instant'});
+      return;
+    }
+    const group = control.closest('details');
+    if (group) group.open = true;
+    control.focus({preventScroll:true});
+    const box = control.getBoundingClientRect();
+    const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+    const top = Math.max(headerBottom + 4, Math.min(origin.top, window.innerHeight - box.height));
+    const currentTop = section.id === 'contestList' ? catalogTop(section,window.JingtuContestList?.offset(origin.id),box.top) : box.top;
+    window.scrollBy({top:currentTop-top,behavior:'instant'});
+  }
   function scrollToRoute(route) {
     if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
     else {
@@ -61,14 +101,50 @@
     activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
     onNavigate(route, missing, initial, restore);
-    if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
+    const previousOrigin = detailOrigin;
+    detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
+    if (route.page === 'contest' && !detailOrigin) window.JingtuContestList?.reveal(route.id);
+    const back = document.querySelector('[data-return-contest]');
+    if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
+    if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
+    else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
     else if (activeHash || !initial) scrollToRoute(route);
     scheduleMark();
   }
-  function go(hash) {
+  function go(hash, source) {
     const same = location.hash === hash;
-    if (!same) history.pushState({atlasEntry:String(performance.timeOrigin + performance.now())},'',hash);
+    const section = hash.startsWith('#contest/') && source?.closest(sourceSections);
+    const step = {atlasEntry:String(performance.timeOrigin + performance.now())};
+    if (section) {
+      const id = decodeURIComponent(hash.slice(9));
+      step.atlasReturn = {entry,section:section.id,id,index:[...contestControls(section,id)].indexOf(source),
+        top:source.getBoundingClientRect().top,scrollY:window.scrollY};
+      if (section.id === 'contestList') {
+        const offset = window.JingtuContestList?.offset(id);
+        step.atlasReturn.listOffset = offset;
+        step.atlasReturn.top = catalogTop(section,offset,step.atlasReturn.top);
+      }
+      if (section.id === 'learningMatch') step.atlasReturn.category = section.querySelector('#matchCategory').value;
+    }
+    if (!same || (section && window.matchMedia('(max-width:700px)').matches)) history.pushState(step,'',hash);
     activate({repeat:same});
+  }
+  function backFromContest(link) {
+    if (location.hash.startsWith('#contest/') && detailOrigin) {
+      history.back();
+    } else {
+      go('#explore');
+      const id = link.dataset.returnContest;
+      const list = document.getElementById('contestList');
+      const card = contestControls(list,id)[0];
+      if (!card) return;
+      window.JingtuContestList?.reveal(id);
+      card.focus({preventScroll:true});
+      const box = card.getBoundingClientRect();
+      const top = catalogTop(list,window.JingtuContestList?.offset(id),box.top);
+      const center = (document.querySelector('header').getBoundingClientRect().bottom + window.innerHeight)/2;
+      window.scrollBy({top:top + box.height/2 - center,behavior:'instant'});
+    }
   }
   function start(lookup, navigate) {
     findContest = lookup;
@@ -83,7 +159,8 @@
       if (!link || event.button !== 0 || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (link.target && link.target !== '_self') return;
       event.preventDefault();
-      go(link.hash);
+      if (link.hasAttribute('data-return-contest')) backFromContest(link);
+      else go(link.hash,link);
     });
     activate({initial:true});
     // A webfont may change the height of sections above a deep link on first load.

@@ -1,5 +1,7 @@
 /* Keep the campus masthead compact while making the deeper tools reachable. */
 .nav-directory { position:relative; align-self:center; }
+/* Keep an open directory above the fixed comparison tray on short screens. */
+header:has(.nav-directory[open]) { z-index:31; }
 .nav-directory summary { display:flex; align-items:center; gap:.45rem; padding:10px 0; cursor:pointer; list-style:none; }
 .nav-directory summary::-webkit-details-marker { display:none; }
 .nav-directory summary::after { content:""; width:6px; height:6px; border-right:1.5px solid; border-bottom:1.5px solid; transform:translateY(-2px) rotate(45deg); }

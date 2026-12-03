@@ -196,10 +196,24 @@
 
 #courseCloudViewport {
   user-select: none;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   cursor: grab;
 }
 #courseCloudViewport.is-panning, #courseCloudViewport.is-panning .course-word { cursor: grabbing; }
 .cloud-depth-plane { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }
 
 #courseCloud .course-focus { color:var(--red-deep); font-weight:700; cursor:inherit; scale:1; }
+
+.cloud-touch-hint { display:none; }
+@media (pointer:coarse) {
+  #analysis .coursebox:has(#courseCloudViewport:not([hidden])) .cloud-touch-hint {
+    display:block; margin:-6px 0 10px; color:var(--muted); font-size:13px;
+  }
+}
+@media (max-width:700px) {
+  #analysis .coursebox { padding-inline:12px; }
+  #courseCloudViewport { height:var(--mobile-cloud-height,410px); }
+  #courseCloud { width:100%; height:100%; }
+  #courseCloud .course-word { gap:3px; min-height:26px; }
+  #courseCloud .course-word sup { font-size:10px; margin-top:3px; }
+}

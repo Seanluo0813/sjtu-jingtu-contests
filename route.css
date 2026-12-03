@@ -10,3 +10,34 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 #learningMatch,#participation { margin:clamp(28px,5vw,60px) 0; }
 #participation .participation-grid { border:1px solid var(--line); border-radius:12px; padding:24px; background:var(--paper); }
 #participation .participation-grid :is(strong,a) { color:var(--red-deep); }
+.mobile-catalog-back { display:none; }
+@media (max-width:700px) {
+  .mobile-catalog-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:-8px 0 5px; color:var(--red-deep); font-size:13px; font-weight:650; }
+  .mobile-catalog-back::before { content:""; width:7px; height:7px; margin-left:3px; border:solid currentColor; border-width:0 0 1.5px 1.5px; transform:rotate(45deg); }
+}
+
+.catalog-cycle-viewport {
+  position:relative;
+  max-height:clamp(320px,63vh,650px);
+  max-height:clamp(320px,63svh,650px);
+  overflow:auto;
+  overflow-anchor:none;
+  scrollbar-width:none;
+}
+.catalog-cycle-viewport::-webkit-scrollbar { display:none; }
+.catalog-copy:empty { display:none; }
+.catalog-cycle-viewport .contest-list { overflow:visible; }
+.catalog-cycle-viewport .contest-item { color:var(--ink); }
+.catalog-cycle-viewport [data-catalog-mirror-id] { cursor:pointer; }
+@media (hover:hover) {
+  .catalog-cycle-viewport [data-catalog-mirror-id]:hover { border-color:var(--red); background:var(--soft); }
+}
+#toggleCatalogMotion {
+  flex:none; margin-left:auto; padding:5px 8px; min-height:36px;
+  border:1px solid var(--line); border-radius:7px; color:var(--red-deep);
+  background:var(--paper); font:600 12px/1.4 var(--sans);
+}
+@media (max-width:700px) {
+  .catalog-cycle-viewport { max-height:clamp(190px,54vh,470px); max-height:clamp(190px,54svh,470px); }
+  #toggleCatalogMotion { min-height:40px; }
+}

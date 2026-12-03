@@ -40,8 +40,8 @@
   function syncControls() { for (const key of ['search','category','grade','format']) $('#' + key).value = state[key]; $('#savedOnly').checked = state.saved; }
   function clearFilters() { Object.assign(state,{course:'',search:'',category:'',grade:'',format:'',saved:false}); syncControls(); }
   const router = window.JingtuRouter;
-  function navigate(id) {
-    if (byId(id)) router.go('#contest/' + encodeURIComponent(id));
+  function navigate(id, source) {
+    if (byId(id)) router.go('#contest/' + encodeURIComponent(id), source);
   }
   function recommendedYear(c) {
     return c.suggestedStartYear || c.grades[0];
@@ -51,6 +51,7 @@
     $('#clearCourse').textContent = state.course + ' ×';
     $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
     $('#contestList').innerHTML = filtered.length ? filtered.map(c => `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    window.JingtuContestList.refresh();
   }
   let detailId, detailScope;
   function renderDetail() {
@@ -72,7 +73,7 @@
     detailScope = scope;
     if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>暂无赛事详情</h3><p>调整筛选条件后，从赛事列表打开详情。</p></div>'; return; }
     const r = c.registration;
-    $('#detail').innerHTML = `<div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
+    $('#detail').innerHTML = `<a class="mobile-catalog-back" href="#explore" data-return-contest="${esc(c.id)}">返回赛事列表</a><div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
       <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
       <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
       <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong></div></div>
@@ -424,6 +425,7 @@
   }
   const cloudViewport = $('#courseCloudViewport');
   const cloud = $('#courseCloud');
+  const narrowCloud = matchMedia('(max-width: 700px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const cloudHash=text=>[...text].reduce((hash,char)=>(Math.imul(hash,31)+char.codePointAt(0))>>>0,7);
@@ -432,6 +434,7 @@
   let scale = 1, inputScale = 1, targetScale = 1, velocity = 0;
   let originX = 0, originY = 0, anchorX = 0, anchorY = 0;
   let animation = 0, releaseTimer = 0, previousTime = 0;
+  let pinch = null;
   const inset = 10;
   let home = {x:0, y:0, scale:1};
   function paintBackdrop(width, height) {
@@ -468,6 +471,7 @@
     clearTimeout(releaseTimer);
     animation = 0;
     velocity = 0;
+    pinch = null;
     const items = words.length ? words : [...cloud.children];
     if (!items.length) return;
     // Allow the edge words to grow on hover, even at the peak of a zoom gesture.
@@ -489,7 +493,8 @@
     const centerY = focus ? focus.offsetTop + focus.offsetHeight / 2 : (bounds.top + bounds.bottom) / 2;
     const horizontalFit = (width / 2 - inset) / Math.max(centerX - bounds.left, bounds.right - centerX, 1);
     const verticalFit = (height / 2 - inset) / Math.max(centerY - bounds.top, bounds.bottom - centerY, 1);
-    scale = Math.min(1, width / 700, height / 700, fitScale * .82, horizontalFit, verticalFit);
+    const naturalScale = narrowCloud.matches ? 1 : Math.min(width / 700, height / 700);
+    scale = Math.min(1, naturalScale, fitScale * (narrowCloud.matches ? .92 : .82), horizontalFit, verticalFit);
     minScale = scale * .72;
     maxScale = Math.min(fitScale * .93, scale * 2.25);
     inputScale = targetScale = scale;
@@ -523,10 +528,23 @@
     animation = requestAnimationFrame(animateScale);
   }
 
+  function startSpring() {
+    if (animation) return;
+    previousTime = performance.now();
+    animation = requestAnimationFrame(animateScale);
+  }
+
+  function applyZoomResistance(next) {
+    inputScale = clamp(next, minScale * .7, maxScale * 1.3);
+    const rest = clamp(inputScale, minScale, maxScale);
+    targetScale = reduceMotion.matches ? rest : rest + (inputScale - rest) * .22;
+    return rest;
+  }
+
   // A short move remains a course click. Only take pointer capture once a drag starts.
   let drag = null, suppressPointerClick = false;
   cloudViewport.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || !bounds || cloudViewport.hidden) return;
+    if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0 || !bounds || cloudViewport.hidden) return;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, active:false};
     suppressPointerClick = false;
   });
@@ -565,6 +583,49 @@
     suppressPointerClick = false;
   }, true);
 
+  // Leave one finger to the browser for page scrolling and course taps. Two
+  // fingers that started on this cloud control its scale and position together.
+  function updateTouch(event) {
+    if (!bounds || cloudViewport.hidden) return;
+    const touches = Array.from(event.touches).filter(touch => cloudViewport.contains(touch.target));
+    if (touches.length < 2) {
+      if (pinch) {
+        pinch = null;
+        targetScale = inputScale = clamp(inputScale, minScale, maxScale);
+        if (reduceMotion.matches) paintScale(targetScale);
+        else if (targetScale !== scale) startSpring();
+      }
+      if (event.type === 'touchstart') suppressPointerClick = false;
+      if (suppressPointerClick && event.cancelable) event.preventDefault();
+      return;
+    }
+    suppressPointerClick = true;
+    if (event.cancelable) event.preventDefault();
+    const [a,b] = touches;
+    const rect = cloudViewport.getBoundingClientRect();
+    const x = (a.clientX + b.clientX) / 2 - rect.left;
+    const y = (a.clientY + b.clientY) / 2 - rect.top;
+    const distance = Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
+    if (pinch && a.identifier === pinch.a && b.identifier === pinch.b) {
+      originX += x - pinch.x;
+      originY += y - pinch.y;
+      anchorX = x;
+      anchorY = y;
+      applyZoomResistance(inputScale * Math.pow(distance / pinch.distance, .86));
+      paintScale(targetScale);
+    } else {
+      cancelAnimationFrame(animation);
+      clearTimeout(releaseTimer);
+      animation = 0;
+      velocity = 0;
+      inputScale = targetScale = scale;
+    }
+    pinch = {a:a.identifier, b:b.identifier, x, y, distance};
+  }
+  for (const type of ['touchstart','touchmove','touchend','touchcancel']) {
+    cloudViewport.addEventListener(type, updateTouch, {passive:false});
+  }
+
   cloudViewport.addEventListener('wheel', event => {
     if (!event.deltaY || !bounds || !cloud.querySelector('.course-word')) return;
     event.preventDefault();
@@ -573,8 +634,7 @@
     anchorY = event.clientY - rect.top;
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
     const delta = clamp(event.deltaY * unit, -180, 180);
-    inputScale = clamp(inputScale * Math.exp(-delta * .0007), minScale * .7, maxScale * 1.3);
-    const rest = clamp(inputScale, minScale, maxScale);
+    const rest = applyZoomResistance(inputScale * Math.exp(-delta * .0007));
     clearTimeout(releaseTimer);
     if (reduceMotion.matches) {
       cancelAnimationFrame(animation);
@@ -583,13 +643,6 @@
       inputScale = targetScale = rest;
       paintScale(rest);
       return;
-    }
-    // Apply resistance beyond either resting limit, then release when the wheel stops.
-    targetScale = rest + (inputScale - rest) * .22;
-    function startSpring() {
-      if (animation) return;
-      previousTime = performance.now();
-      animation = requestAnimationFrame(animateScale);
     }
     startSpring();
     if (inputScale !== rest) {
@@ -600,12 +653,72 @@
     }
   }, {passive: false});
   const courseLayouts = new Map();
+  let overviewWidth = 0, overviewHeight = 0;
+  function layoutNarrowCloud(words) {
+    const width = cloudViewport.clientWidth;
+    const usable = Math.floor((width - 2 * inset) * .84);
+    if (!words.length) {
+      cloudViewport.style.setProperty('--mobile-cloud-height','180px');
+      bounds = null;
+      return;
+    }
+    for (const word of words) {
+      const weight = Number(word.style.getPropertyValue('--weight'));
+      word.style.position = 'absolute';
+      word.style.fontSize = (14 + 10 * weight) + 'px';
+    }
+    const items = words.map(word => ({word, w:word.offsetWidth, h:word.offsetHeight}));
+    const horizontalGap = 8;
+    const rows = [];
+    // Keep the selected course in its own row. Fit the other horizontal labels
+    // into rows using their actual widths, then alternate above and below it.
+    for (const item of items.slice(1)) {
+      let row = rows.find(r => r.width + horizontalGap + item.w <= usable);
+      if (!row) {
+        row = {items:[], width:0, height:0};
+        rows.push(row);
+      }
+      row.width += (row.items.length ? horizontalGap : 0) + item.w;
+      row.height = Math.max(row.height,item.h);
+      row.items.push(item);
+    }
+    const first = items[0];
+    const placements = [{item:first, x:(width - first.w) / 2, y:-first.h / 2}];
+    let above = first.h / 2, below = above;
+    for (const [index,row] of rows.entries()) {
+      const seed = cloudHash(row.items[0].word.dataset.course);
+      const gap = 9 + seed % 4;
+      const top = above <= below;
+      const y = top ? -above - gap - row.height : below + gap;
+      if (top) above = -y; else below = y + row.height;
+      const sideInset = (width - usable) / 2;
+      let x = sideInset + (usable - row.width) * (.22 + (seed % 57) / 100);
+      const rowItems = index % 2 ? row.items.slice().reverse() : row.items;
+      for (const item of rowItems) {
+        placements.push({item, x, y:y + (row.height - item.h) / 2 + cloudHash(item.word.dataset.course) % 5 - 2});
+        x += item.w + horizontalGap;
+      }
+    }
+    const needed = Math.max(230, Math.ceil(2 * Math.max(above,below) / .84) + 2 * inset);
+    if (!state.course) {
+      overviewWidth = width;
+      overviewHeight = needed;
+    }
+    const height = Math.max(needed, overviewWidth === width ? overviewHeight : 0);
+    cloudViewport.style.setProperty('--mobile-cloud-height',height+'px');
+    for (const {item, x, y} of placements) {
+      item.word.style.left = Math.round(x)+'px';
+      item.word.style.top = Math.round(y + height / 2)+'px';
+    }
+    fitCloud(words);
+  }
   function layoutCourseCloud() {
     if (!cloudViewport.clientWidth || !cloudViewport.clientHeight) return;
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
     const centralCourse = state.course || '程序设计';
     words.sort((a,b)=>(b.dataset.course===centralCourse)-(a.dataset.course===centralCourse));
     cloud.classList.remove('cloud-fallback');
+    if (narrowCloud.matches) { layoutNarrowCloud(words); return; }
     // The same words and font metrics reuse their settled positions on return.
     const idealSizes = words.map(word=>23 + Number(word.style.getPropertyValue('--weight')) * 38);
     words.forEach((word,i)=>{
@@ -935,7 +1048,7 @@
       const b = e.target.closest('button,a');
       if (!b) return;
       if (b.dataset.planLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-        e.preventDefault(); navigate(b.dataset.planLink); return;
+        e.preventDefault(); navigate(b.dataset.planLink,b); return;
       }
       if (b.dataset.planGrade) { chosenGrade=Number(b.dataset.planGrade); updateRoutes(); return; }
       if (b.id==='clearSavedQuery') {
@@ -994,7 +1107,7 @@
     if(!b)return;
     if(b.dataset.select) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); navigate(b.dataset.select);
+      e.preventDefault(); navigate(b.dataset.select,b);
     }
     else if(b.dataset.save){const id=b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('jingtu.saved.v1',JSON.stringify([...saved]));}catch{toast('此浏览器无法保存收藏，当前页面仍可使用。');}render();}
     else if(b.dataset.compare)toggleCompare(b.dataset.compare);
@@ -1008,7 +1121,7 @@
     else if(b.dataset.course && b.closest('#courseCloud')) changeCloudFocus(b.dataset.course,b);
     else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;render();router.go('#explore');}
     else if(b.dataset.month){state.month=state.month===Number(b.dataset.month)?null:Number(b.dataset.month);renderCalendar();}
-    else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest);}
+    else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest,b);}
   });
   const directory = $('.nav-directory');
   directory.addEventListener('click', event => {
@@ -1029,7 +1142,8 @@
     const cell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
     const blob=new Blob(['\ufeff'+[cols,...rows].map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='竞途-赛事筛选.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(`已导出 ${filtered.length} 项赛事`);
   });
-  window.JingtuCourseMatch.mount($('#learningMatch'), all, navigate);
+  window.JingtuCourseMatch.mount($('#learningMatch'), all, id =>
+    navigate(id,$('#learningMatch [data-match-contest="'+CSS.escape(id)+'"]')));
   renderPlanning();
   router.start(byId, (route, missing, initial, restore) => {
     const courseView = route.page === 'analysis' ? 'cloud' : route.page === 'courseRank' ? 'bars' : analysisView;

@@ -56,7 +56,8 @@
     const selected = filtered.find(c => c.id === state.selected);
     const pinned = $('#contestList .catalog-pinned');
     const rows = $('#contestList .catalog-rows');
-    pinned.innerHTML = selected ? contestCard(selected) : '';
+    pinned.innerHTML = selected ? `${contestCard(selected)}
+      <button type="button" class="catalog-detail-open" data-catalog-detail="${esc(selected.id)}" aria-controls="detail">查看详情</button>` : '';
     rows.innerHTML = filtered.length ? filtered.filter(c => c !== selected).map(contestCard).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
     rows.parentElement.hidden = !!selected && filtered.length === 1;
     window.JingtuContestList.refresh();
@@ -1110,6 +1111,10 @@
   $('#clearCompare').addEventListener('click',()=>{state.compare=[];renderDetail();renderCompare();});
   $('#openCompare').addEventListener('click',()=>{$('#compareDialog').showModal();renderCompare();});
   $('#closeCompare').addEventListener('click',()=>$('#compareDialog').close());
+  $('#contestList').addEventListener('click', event => {
+    const button = event.target.closest('[data-catalog-detail]');
+    if (button) navigate(button.dataset.catalogDetail,button);
+  });
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-select],[data-save],[data-compare],[data-category],[data-orbit-category],[data-orbit-all],[data-course],[data-month],[data-reset],[data-calendar-contest]');
     if(!b)return;

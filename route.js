@@ -83,7 +83,7 @@
     const top = Math.max(headerBottom + 4, Math.min(origin.top, window.innerHeight - box.height));
     window.scrollBy({top:box.top-top,behavior:'instant'});
   }
-  function scrollToRoute(route) {
+  function scrollToRoute(route, behavior = 'instant') {
     if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
     else {
       const id = route.page === 'contest' ? 'detail' : route.page === 'courseRank' ? 'analysis' : route.page;
@@ -91,7 +91,7 @@
       if (section) {
         if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
         section.focus({preventScroll:true});
-        section.scrollIntoView({block:'start',behavior:'instant'});
+        section.scrollIntoView({block:'start',behavior});
       }
     }
     scheduleMark();
@@ -112,7 +112,8 @@
     const route = read(location.hash);
     activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
-    const catalogPick = route.page === 'contest' && source?.closest('#contestList');
+    const openDetails = source?.hasAttribute('data-catalog-detail');
+    const catalogPick = route.page === 'contest' && !openDetails && source?.closest('#contestList');
     const keyboardPick = catalogPick && source === document.activeElement && source.matches(':focus-visible');
     const update = () => onNavigate(route, missing, initial, restore);
     if (catalogPick && source.closest('.catalog-cycle-viewport')) {
@@ -128,14 +129,18 @@
       if (returningToCatalog) focusCatalogCard(previousOrigin.id);
       else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
       else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
-      else if (activeHash || !initial) scrollToRoute(route);
+      else if (activeHash || !initial) {
+        const smooth = openDetails && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollToRoute(route,smooth ? 'smooth' : 'instant');
+      }
     }
     scheduleMark();
   }
   function go(hash, source) {
     const same = location.hash === hash;
     const section = hash.startsWith('#contest/') && source?.closest(sourceSections);
-    if (same && section?.id === 'contestList' && source.closest('.catalog-pinned')) return;
+    const openDetails = source?.hasAttribute('data-catalog-detail');
+    if (same && !openDetails && section?.id === 'contestList' && source.closest('.catalog-pinned')) return;
     const step = {atlasEntry:String(performance.timeOrigin + performance.now())};
     if (section) {
       const id = decodeURIComponent(hash.slice(9));
@@ -143,7 +148,7 @@
         top:source.getBoundingClientRect().top,scrollY:window.scrollY};
       if (section.id === 'learningMatch') step.atlasReturn.category = section.querySelector('#matchCategory').value;
     }
-    if (!same || (section && window.matchMedia('(max-width:700px)').matches)) history.pushState(step,'',hash);
+    if (!same || openDetails || (section && window.matchMedia('(max-width:700px)').matches)) history.pushState(step,'',hash);
     activate({repeat:same,source});
   }
   function backFromContest(link) {

@@ -113,36 +113,78 @@
     $('#statTotal').textContent=total;$('#statCategories').textContent=Object.keys(counts).length;$('#statCourses').textContent=Object.keys(courseCounts).length;
     const teams=filtered.filter(c=>c.teamFormat.includes('团队')).length; $('#statTeam').textContent=teams;
     $('#courseCloud').innerHTML=Object.entries(courseCounts).sort((a,b)=>b[1]-a[1]).map(([name,n])=>`<button class="course-word" data-course="${esc(name)}" style="--weight:${n/Math.max(...Object.values(courseCounts))}" title="${esc(name)} · ${n}项关联赛事" aria-label="${esc(name)}：${n}项关联赛事，点击筛选">${esc(name)}<sup>${n}</sup></button>`).join('') || '<p class="muted">暂无课程关联</p>';
+    cloudZoom=1;
     requestAnimationFrame(layoutCourseCloud);
   }
+  const cloudViewport=$('#courseCloudViewport'), cloudStage=$('#courseCloudStage');
+  let cloudZoom=1;
+  const cloudHash=text=>[...text].reduce((hash,char)=>(Math.imul(hash,31)+char.codePointAt(0))>>>0,7);
+  function updateCloudZoom(next=cloudZoom,anchor) {
+    const width=cloudViewport.clientWidth, height=cloudViewport.clientHeight;
+    const previousScale=Number(cloudStage.dataset.scale)||Math.min(1,width/700);
+    const point=anchor||{x:width/2,y:height/2};
+    const localX=(cloudViewport.scrollLeft+point.x-cloudStage.offsetWidth/2)/previousScale;
+    const localY=(cloudViewport.scrollTop+point.y-cloudStage.offsetHeight/2)/previousScale;
+    cloudZoom=Math.max(.6,Math.min(2.5,next));
+    const scale=Math.min(1,width/700)*cloudZoom;
+    cloudStage.style.width=Math.max(width,700*scale)+'px';
+    cloudStage.style.height=Math.max(height,700*scale)+'px';
+    cloudStage.dataset.scale=scale;
+    $('#courseCloud').style.transform=`translate(-50%,-50%) scale(${scale})`;
+    cloudViewport.scrollLeft=cloudStage.offsetWidth/2+localX*scale-point.x;
+    cloudViewport.scrollTop=cloudStage.offsetHeight/2+localY*scale-point.y;
+    $('#cloudZoomReset').textContent=Math.round(cloudZoom*100)+'% · 复位';
+    $('#cloudZoomOut').disabled=cloudZoom<=.6;
+    $('#cloudZoomIn').disabled=cloudZoom>=2.5;
+  }
+  cloudViewport.addEventListener('wheel',event=>{
+    if(!event.deltaY)return;
+    event.preventDefault();
+    const rect=cloudViewport.getBoundingClientRect();
+    const unit=event.deltaMode===1?16:event.deltaMode===2?cloudViewport.clientHeight:1;
+    const delta=Math.max(-240,Math.min(240,event.deltaY*unit));
+    updateCloudZoom(cloudZoom*Math.exp(-delta*.002),{x:event.clientX-rect.left,y:event.clientY-rect.top});
+  },{passive:false});
+  $('#cloudZoomIn').addEventListener('click',()=>updateCloudZoom(cloudZoom*1.2));
+  $('#cloudZoomOut').addEventListener('click',()=>updateCloudZoom(cloudZoom/1.2));
+  $('#cloudZoomReset').addEventListener('click',()=>updateCloudZoom(1));
   function layoutCourseCloud() {
     const cloud=$('#courseCloud'), words=[...cloud.querySelectorAll('.course-word')];
-    if(!words.length)return;
     words.sort((a,b)=>(b.dataset.course==='程序设计')-(a.dataset.course==='程序设计'));
-    // Retry the entire layout at smaller sizes; never commit a colliding word.
-    for(let attempt=0;attempt<30;attempt++){
+    // Stable per-word offsets stagger horizontal labels without reshuffling on each render.
+    let layout=null;
+    for(let attempt=0;words.length&&attempt<30;attempt++){
       const placed=[];let success=true;
       for(let index=0;index<words.length;index++){
         const word=words[index],weight=Number(word.style.getPropertyValue('--weight'));
+        const seed=cloudHash(word.dataset.course);
         word.style.fontSize=((23+weight*38)*Math.pow(.95,attempt))+'px';
         word.style.position='absolute';
         const w=word.offsetWidth,h=word.offsetHeight;
+        const gap=9+seed%10;
+        const phase=(seed%360)*Math.PI/180;
+        const offsetX=index?((seed%241)-120):0,offsetY=index?((Math.floor(seed/241)%181)-90):0;
         let found=false;
-        for(let t=0;t<(index?18000:1);t++){
-          const angle=t*.17,r=index?2.6*Math.sqrt(t):0;
-          const x=350+r*Math.cos(angle)-w/2,y=350+r*Math.sin(angle)-h/2;
+        for(let t=0;t<(index?22000:1);t++){
+          const angle=phase+t*.19,r=index?2.8*Math.sqrt(t):0;
+          const x=350+offsetX+r*Math.cos(angle)-w/2,y=350+offsetY+r*Math.sin(angle)-h/2;
           if(Math.max(...[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>Math.hypot(a-350,b-350)))>338)continue;
-          if(placed.some(p=>x<p.x+p.w+7&&x+w+7>p.x&&y<p.y+p.h+7&&y+h+7>p.y))continue;
+          if(placed.some(p=>x<p.x+p.w+gap&&x+w+gap>p.x&&y<p.y+p.h+gap&&y+h+gap>p.y))continue;
           placed.push({x,y,w,h});found=true;break;
         }
         if(!found){success=false;break;}
       }
-      if(success){placed.forEach((p,i)=>{words[i].style.left=p.x+'px';words[i].style.top=p.y+'px'});break;}
+      if(success){layout=placed;break;}
     }
-    const scale=Math.min(1,cloud.parentElement.clientWidth/700);
-    cloud.style.transform=`scale(${scale})`;cloud.style.marginBottom=(700*(scale-1))+'px';
+    cloud.classList.toggle('cloud-fallback',words.length>0&&!layout);
+    if(layout)layout.forEach((p,i)=>{words[i].style.left=p.x+'px';words[i].style.top=p.y+'px'});
+    updateCloudZoom();
   }
-  window.addEventListener('resize',()=>requestAnimationFrame(layoutCourseCloud),{passive:true});
+  let cloudLayoutFrame;
+  new ResizeObserver(()=>{
+    cancelAnimationFrame(cloudLayoutFrame);
+    cloudLayoutFrame=requestAnimationFrame(layoutCourseCloud);
+  }).observe(cloudViewport);
   document.fonts?.ready.then(()=>requestAnimationFrame(layoutCourseCloud));
   function renderCompare() {
     $('#compareTray').hidden=!state.compare.length;

@@ -341,13 +341,33 @@ header nav a{color:#573a45}
 .course-cloud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}.course-bar{display:grid;grid-template-columns:130px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;background:transparent;text-align:left;color:#765563;font-size:14px}.course-bar-track{height:16px;background:#f9eee8;border-radius:4px;overflow:hidden}.course-bar-track i{display:block;height:100%;background:linear-gradient(90deg,#c8161e,#dc7b80);border-radius:4px}.course-bar:hover{color:#c8161e}.course-bar:focus-visible{outline:2px solid #c8161e;outline-offset:3px}.insights{grid-template-columns:1fr}
 @media(max-width:700px){.listpanel{position:static;height:470px}.course-cloud{grid-template-columns:1fr}.course-bar{grid-template-columns:120px minmax(0,1fr) 24px}}
 
-/* Frequency-weighted, wrapping course word cloud. */
-#courseCloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;max-width:1000px;margin:16px auto 0;padding:28px 12px}.course-word{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:6px 2px;min-height:44px;color:color-mix(in srgb,#bd1424 calc(var(--weight)*100%),#805966);font-size:calc(14px + var(--weight)*28px);font-weight:calc(400 + var(--weight)*300);line-height:1.35;cursor:pointer}.course-word sup{font-size:12px;font-weight:400;color:#8b727d;align-self:flex-start;margin-top:5px}.course-word:hover{color:#c8161e;text-decoration:underline;text-underline-offset:6px}.course-word:focus-visible{outline:2px solid #c8161e;outline-offset:4px;border-radius:4px}@media(max-width:700px){#courseCloud{gap:8px 16px;padding:16px 0}.course-word{font-size:calc(14px + var(--weight)*20px)}}
-
-#analysis .coursebox{margin-top:0;overflow:hidden}#courseCloud{display:block;position:relative;width:700px;height:700px;max-width:none;padding:0;margin:8px 0 0;transform-origin:top center;left:50%;translate:-50% 0;background:radial-gradient(circle, #fff3f0 0%,#fff9f6 65%,transparent 70%);border-radius:50%}.course-word{white-space:nowrap;min-height:0;padding:3px 2px;line-height:1.25}.course-word sup{font-size:11px}
+/* Horizontal course labels use collision-tested bounds within a zoomable viewport. */
+#analysis .coursebox{margin-top:0;overflow:hidden}
+.cloud-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+.cloud-toolbar p{margin:0;color:#80636c;font-size:14px;line-height:1.6}
+.cloud-controls{display:flex;align-items:center;gap:6px}
+.cloud-controls button{min-height:44px;min-width:44px;padding:8px 12px;border:1px solid #ecd6cb;border-radius:9px;background:#fff9f6;color:#923746;font-size:14px;cursor:pointer}
+.cloud-controls button:hover{background:#fbeee8}.cloud-controls button:disabled{opacity:.4;cursor:default}
+.cloud-controls button:focus-visible,#courseCloudViewport:focus-visible{outline:2px solid #c8161e;outline-offset:3px}
+#courseCloudViewport{width:100%;max-width:1000px;height:min(700px,65vw);margin:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7a7ac transparent;border-radius:12px}
+#courseCloudStage{position:relative;min-width:100%;min-height:100%}
+#courseCloud{display:block;position:absolute;width:700px;height:700px;max-width:none;padding:0;margin:0;left:50%;top:50%;transform-origin:center;background:none}
+.course-word{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:0;background:transparent;padding:3px 2px;min-height:0;color:color-mix(in srgb,#bd1424 calc(var(--weight)*100%),#805966);font-weight:calc(400 + var(--weight)*300);line-height:1.25;cursor:pointer;transform-origin:center}
+.course-word sup{font-size:11px;font-weight:400;color:#8b727d;align-self:flex-start;margin-top:5px}
+.course-word:hover{color:#c8161e;text-decoration:underline;text-underline-offset:6px}
+.course-word:focus-visible{outline:2px solid #c8161e;outline-offset:4px;border-radius:4px}
+#courseCloud>.muted{position:absolute;top:45%;width:100%;text-align:center}
+#courseCloud.cloud-fallback{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px}
+#courseCloud.cloud-fallback .course-word{position:static!important;transform:none!important;font-size:22px!important}
+@media(max-width:700px){#courseCloudViewport{height:calc(100vw - 84px)}.cloud-toolbar{gap:10px}.cloud-toolbar p{font-size:14px}}
 
 #calendarList .calendar-date{color:#111;font-size:16px;line-height:1.7;font-weight:500}#calendarList .calendar-date small{display:block;color:#333;font-size:14px;font-weight:400;margin-top:6px}.calendarbox .month-cell span,.calendarbox .month-cell small{font-size:14px}.calendarbox .month-cell strong{font-size:26px}.calendarbox .calendar-name strong{font-size:15px}.calendarbox .calendar-name small,.calendarbox .calendar-caption{font-size:14px}
 
 #planning{padding:30px 0}#planning .coursebox{margin:24px 0;padding:28px}#planning p{font-size:14px;color:#765563}.matrix-scroll{overflow:auto;max-height:550px}.matrix{border-collapse:collapse;font-size:14px}.matrix th,.matrix td{border:1px solid #ecd6cb;padding:8px;text-align:center;min-width:90px}.matrix th:first-child{position:sticky;left:0;background:#fff8f5;min-width:120px}.matrix button{border:0;background:transparent;color:inherit;padding:8px}.matrix thead th{min-width:125px}.matrix .linked{background:#b72a3a;color:white}.matrix .selected{box-shadow:inset 0 0 0 3px #e8a12f}.grade-tabs{display:flex;gap:12px}.grade-tabs button{padding:12px 24px}.grade-tabs [aria-pressed=true]{background:#b7192b;color:#fff}.route-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.route-cards article{padding:18px;border:1px solid #ecd6cb;border-radius:12px}.saved-row{display:flex;justify-content:space-between;gap:15px;padding:12px;border-bottom:1px solid #ecd6cb}#courseCloud{background:none}.detail-heading{position:relative}.detail-heading:before{content:'CONTEST';position:absolute;right:0;top:0;font-size:70px;font-weight:800;opacity:.035;pointer-events:none}
 
 .auto-scroll-toggle{margin:8px 12px;padding:8px;border-radius:8px;font-size:13px;background:#fff8f4;color:#8b3344}.course-word{transition:none!important}
+
+/* Keep contest headings and course labels visible while the matrix scrolls. */
+.matrix thead th{position:sticky;top:0;z-index:2;background:#fff8f5;box-shadow:inset 0 -1px #ecd6cb}
+.matrix tbody th:first-child{z-index:1}
+.matrix thead th:first-child{z-index:3}

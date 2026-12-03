@@ -1,7 +1,8 @@
 (() => {
   // Follow the previous detail view through re-renders and viewport changes.
   let previousContest = '', previousScope = '', previousWords = [], backdrop = [];
-  let sizeObserver;
+  let sizeObserver, activeLayout;
+  document.fonts?.addEventListener('loadingdone', () => activeLayout?.());
   // Each word comes from this contest. Links below a word require an exact match
   // in the same catalogue field, independent of whichever contests are on screen.
   window.mountProjectCloud = function(container, contest, catalogue, practice, source = catalogue) {
@@ -12,6 +13,7 @@
     const scope = source.map(c => c.id).sort().join('|');
     const depth = window.JingtuCloudBackdrop;
     sizeObserver?.disconnect();
+    activeLayout = null;
     if (depth && (scope !== previousScope || !previousContest)) {
       const parentCourses = [...new Set(source.flatMap(c => c.courses))];
       backdrop = depth.fromLabels(parentCourses);
@@ -60,15 +62,30 @@
       buttons.set(name,button);foreground.append(button);
     }
     container.replaceChildren(field,note);
+    if (terms.length) select(terms[0]);
     if (depth) {
       depth.mount(field, backdrop, terms);
-      const captureWords = () => {
-        if (field.isConnected && field.clientWidth) previousWords = depth.capture(field, [...buttons.values()]);
+      const layer = field.querySelector(':scope > .cloud-depth-backdrop');
+      const front = [...buttons.values()];
+      const layout = () => {
+        if (!field.isConnected || !field.clientWidth) return;
+        if (layer) {
+          const placed = depth.arrange(field, layer, front);
+          if (!placed.length && !foreground.style.paddingBlock) {
+            foreground.style.paddingBlock = '46px';
+            depth.arrange(field, layer, front);
+          }
+        }
+        previousWords = depth.capture(field, front);
       };
-      captureWords();
-      sizeObserver = new ResizeObserver(captureWords);
+      activeLayout = layout;
+      layout();
+      document.fonts?.ready.then(() => {
+        if (activeLayout === layout) layout();
+      });
+      sizeObserver = new ResizeObserver(layout);
       sizeObserver.observe(field);
+      sizeObserver.observe(foreground);
     }
-    if (terms.length) select(terms[0]);
   };
 })();

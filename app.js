@@ -48,16 +48,20 @@
   }
   let catalogPage = 0, previousResults = '';
   const catalogPageSize = 9;
-  function renderList() {
+  function renderList(revealSelection = false) {
     const resultIds = filtered.map(c => c.id).join('|');
     if (previousResults !== resultIds) catalogPage = 0;
     previousResults = resultIds;
+    if (revealSelection) {
+      const index = filtered.findIndex(c => c.id === state.selected);
+      if (index >= 0) catalogPage = Math.floor(index / catalogPageSize);
+    }
     const pages = Math.ceil(filtered.length / catalogPageSize);
     const start = catalogPage * catalogPageSize;
     $('#activeCourse').hidden = !state.course;
     $('#clearCourse').textContent = state.course + ' ×';
     $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
-    $('#contestList').innerHTML = filtered.length ? filtered.slice(start, start + catalogPageSize).map(c => `<a class="contest-item" href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    $('#contestList').innerHTML = filtered.length ? filtered.slice(start, start + catalogPageSize).map(c => `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
     $('#catalogPager').hidden = pages <= 1;
     $('#catalogPage').textContent = (catalogPage + 1) + ' / ' + pages;
     for (const button of $('#catalogPager').querySelectorAll('button')) {
@@ -73,9 +77,24 @@
     first?.focus({preventScroll:true});
     $('#resultStatus').scrollIntoView({block:'start',behavior:'instant'});
   });
+  let detailId, detailScope;
   function renderDetail() {
-    if (router.page !== 'contest') return;
     const c = byId(state.selected);
+    const scope = filtered.map(row => row.id).join('|');
+    if (c && detailId === c.id) {
+      const save = $('#detail [data-save]'), compare = $('#detail [data-compare]');
+      const isSaved = saved.has(c.id), inCompare = state.compare.includes(c.id);
+      save.setAttribute('aria-pressed',String(isSaved));
+      save.classList.toggle('is-saved',isSaved);
+      save.textContent = isSaved ? '★ 已收藏' : '☆ 收藏';
+      compare.setAttribute('aria-pressed',String(inCompare));
+      compare.textContent = inCompare ? '已加入对比 ✓' : '＋ 加入对比';
+      if (detailScope !== scope) window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
+      detailScope = scope;
+      return;
+    }
+    detailId = c?.id;
+    detailScope = scope;
     if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>等待一个新的方向</h3><p>调整筛选条件，继续寻找适合你的竞赛。</p></div>'; return; }
     const r = c.registration;
     $('#detail').innerHTML = `<div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
@@ -223,15 +242,77 @@
         const depth = Math.min(1, 2 * radius * spread);
         const word = document.createElement('span');
         word.textContent = item.label;
-        word.style.left = (50 + dx * spread * 100) + '%';
-        word.style.top = (50 + dy * spread * 100) + '%';
-        word.style.fontSize = `clamp(9px, ${item.font}cqw, 54px)`;
+        word.dataset.anchorX = .5 + dx * spread;
+        word.dataset.anchorY = .5 + dy * spread;
+        word.style.fontSize = `clamp(9px, ${item.font}cqw, var(--depth-font-limit, 54px))`;
         word.style.fontWeight = item.weight;
         word.style.filter = `blur(${(.7 + 2.4 * depth * depth).toFixed(2)}px)`;
         layer.append(word);
       }
       surface.classList.add('cloud-depth-surface');
       surface.prepend(layer);
+    },
+    arrange(surface, layer, foreground) {
+      if (!layer || !surface.clientWidth) return [];
+      const frame = layer.getBoundingClientRect();
+      if (!frame.width || !frame.height) return [];
+      const {width, height} = frame;
+      const occupied = Array.from(foreground, button => {
+        const box = button.getBoundingClientRect();
+        // Include the count, the hover expansion, and space for the blurred lettering.
+        const padX = box.width * .025 + 4, padY = box.height * .025 + 4;
+        return {left:box.left - frame.left - padX, top:box.top - frame.top - padY,
+          right:box.right - frame.left + padX, bottom:box.bottom - frame.top + padY};
+      });
+      const spans = [...layer.querySelectorAll('span')];
+      for (const word of spans) word.hidden = false;
+      const sizes = spans.map(word => ({word, width:word.offsetWidth, height:word.offsetHeight}));
+      sizes.sort((a,b) => b.height - a.height || b.width - a.width);
+      const placed = [];
+      const step = Math.max(4, Math.min(16, Math.round(Math.min(width,height) / 45)));
+      for (const item of sizes) {
+        const {word} = item;
+        const halfW = item.width / 2 + 4, halfH = item.height / 2 + 3;
+        const targetX = Number(word.dataset.anchorX) * width;
+        const targetY = Number(word.dataset.anchorY) * height;
+        let best = null, bestCost = Infinity;
+        function consider(x, y, visible) {
+          const distance = Math.hypot(2*x/width - 1, 2*y/height - 1);
+          if (visible && distance > .91) return;
+          const edgePenalty = Math.max(0, distance - .65) * Math.min(width,height) * .4;
+          const cost = (x-targetX)**2 + (y-targetY)**2 + edgePenalty**2;
+          if (cost >= bestCost) return;
+          const left = x-halfW, top = y-halfH, right = x+halfW, bottom = y+halfH;
+          if (occupied.some(box => left < box.right && right > box.left && top < box.bottom && bottom > box.top)) return;
+          best = {x,y,left,top,right,bottom};
+          bestCost = cost;
+        }
+        // Pick the nearest free space to the word's old position; prefer the visible ellipse.
+        if (targetX >= halfW && targetX <= width-halfW && targetY >= halfH && targetY <= height-halfH) {
+          consider(targetX,targetY,true);
+        }
+        if (bestCost !== 0) {
+          for (let y = halfH; y <= height-halfH; y += step) {
+            for (let x = halfW; x <= width-halfW; x += step) consider(x,y,true);
+          }
+        }
+        // The movable cloud has space beyond the mask. Those words can re-enter on zoom-out.
+        if (!best && layer.firstElementChild?.classList.contains('cloud-depth-plane')) {
+          for (let y = -height/2; y <= height*1.5; y += step*2) {
+            for (let x = -width/2; x <= width*1.5; x += step*2) consider(x,y,false);
+          }
+        }
+        word.hidden = !best;
+        if (!best) continue;
+        occupied.push(best);
+        const x = best.x / width, y = best.y / height;
+        word.style.left = x * 100 + '%';
+        word.style.top = y * 100 + '%';
+        word.style.filter = `blur(${(.7 + 2.4 * Math.min(1, Math.hypot(2*x-1,2*y-1))**2).toFixed(2)}px)`;
+        placed.push({word,x,y});
+      }
+      layer.dataset.arranged = '';
+      return placed;
     }
   };
   let rootCloudKey = '', rootCloudSnapshot = [];
@@ -272,12 +353,9 @@
     if (mask) {
       const plane = document.createElement('div');
       plane.className = 'cloud-depth-plane';
-      const words = [...mask.children].map(word => ({
-        word, x:parseFloat(word.style.left)/100, y:parseFloat(word.style.top)/100
-      }));
       plane.append(...mask.children);
       mask.append(plane);
-      movingBackdrop = {mask, plane, words};
+      movingBackdrop = {mask, plane, words:[]};
     }
   }
 
@@ -360,9 +438,8 @@
     $('#statCategories').textContent = Object.keys(counts).length;
     $('#statCourses').textContent = Object.keys(courseCounts).length;
     $('#statTeam').textContent = filtered.filter(c => c.teamFormat.includes('团队')).length;
-    if (!['analysis','courseRank'].includes(router.page)) return;
     setupCourseViews();
-    chooseCourseView(router.page === 'courseRank' ? 'bars' : 'cloud');
+    chooseCourseView(analysisView);
     const entries = Object.entries(courseCounts).sort((a,b) => b[1] - a[1]);
     const peak = entries[0]?.[1] || 1;
     const noCourses = '<p class="muted">暂无课程关联</p>';
@@ -455,6 +532,9 @@
     originY = anchorY - scale * (bounds.top + bounds.bottom) / 2;
     home = {x:originX, y:originY, scale};
     paintScale(scale);
+    if (movingBackdrop) {
+      movingBackdrop.words = cloudBackdrop.arrange(cloudViewport, movingBackdrop.mask, items);
+    }
   }
 
   function animateScale(time) {
@@ -692,20 +772,33 @@
     ];
     $('#compareTable').innerHTML = `${courseComparison(cs)}<div class="compare-rows" role="region" aria-label="并排对比表" tabindex="0"><table><caption class="sr-only">所选赛事的报名、赛制、课程与备赛难点</caption><thead><tr><th scope="col">对比维度</th>${cs.map(c => `<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,fn]) => `<tr><th scope="row">${label}</th>${cs.map(c => `<td>${fn(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
-  function render() {
+  function rememberBrowseState() {
+    const {course,search,category,grade,format,saved} = state;
+    history.replaceState({...history.state,atlasContest:state.selected,
+      atlasFilters:{course,search,category,grade,format,saved}},'');
+  }
+  let lastFilters, lastAnalysis, lastSaved, lastCalendar;
+  function render({selection} = {}) {
     document.querySelectorAll('[data-orbit-category]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.orbitCategory === state.category));
     });
-    filtered=all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
-    const filters = [state.category, state.course, state.grade && grades([Number(state.grade)]), state.format,
-      state.search && '搜索「'+state.search+'」', state.saved && '仅看收藏'].filter(Boolean);
-    $('#routeFilter').hidden = !filters.length || !['top','calendar','analysis','courseRank','sources'].includes(router.page);
-    $('#routeFilterSummary').textContent = '当前筛选 · ' + filters.join(' / ') + ' · ' + filtered.length + ' 项赛事';
-    if (router.page === 'explore') renderList();
-    if (router.page === 'contest') renderDetail();
-    if (router.page === 'calendar') renderCalendar();
-    if (router.page === 'savedContests') updateSaved();
-    renderAnalysis();
+    filtered = all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
+    const filterKey = JSON.stringify([state.search,state.category,state.course,state.grade,state.format,state.saved]);
+    const ids = filtered.map(c=>c.id).join('|');
+    if (selection) state.selected = selection;
+    else if ((lastFilters !== filterKey || state.saved) && !filtered.some(c=>c.id===state.selected)) state.selected = filtered[0]?.id;
+    if (location.hash.startsWith('#contest/') && !selection && '#contest/'+state.selected !== location.hash) {
+      router.replaceAnchor('#explore');
+    }
+    rememberBrowseState();
+    renderList(Boolean(selection || lastFilters !== filterKey));
+    lastFilters = filterKey;
+    renderDetail();
+    if (ids !== lastCalendar) { lastCalendar = ids; renderCalendar(); }
+    const analysisKey = JSON.stringify([filterKey,ids,analysisView]);
+    if (analysisKey !== lastAnalysis) { lastAnalysis = analysisKey; renderAnalysis(); }
+    const savedKey = [...saved].join('|');
+    if (savedKey !== lastSaved) { lastSaved = savedKey; updateSaved(); }
     renderCompare();
   }
   const matrixCourses = ['程序设计','数据结构','算法设计','计算机组成','操作系统','计算机网络','数据库','软件工程','人工智能','机器学习','信息安全','嵌入式系统'];
@@ -905,10 +998,10 @@
       clearFilters();
       state.category = b.dataset.category || b.dataset.orbitCategory || '';
       syncControls();
-      if (router.page === 'explore') render(); else router.go('#explore');
+      render(); router.go('#explore');
     }
     else if(b.dataset.course && b.closest('#courseCloud')) chooseCloudCourse(b.dataset.course);
-    else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;router.go('#explore');}
+    else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;render();router.go('#explore');}
     else if(b.dataset.month){state.month=state.month===Number(b.dataset.month)?null:Number(b.dataset.month);renderCalendar();}
     else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest);}
   });
@@ -933,9 +1026,18 @@
   });
   window.JingtuCourseMatch.mount($('#learningMatch'), all, navigate);
   renderPlanning();
-  router.start(byId, (route, missing) => {
-    if (route.page === 'contest') state.selected = route.id;
-    render();
-    if (missing) toast('此链接暂不可用，已打开赛事目录。');
+  router.start(byId, (route, missing, initial, restore) => {
+    const courseView = route.page === 'analysis' ? 'cloud' : route.page === 'courseRank' ? 'bars' : analysisView;
+    const changedView = courseView !== analysisView;
+    analysisView = courseView;
+    if ((restore || initial) && history.state?.atlasFilters) {
+      Object.assign(state,history.state.atlasFilters);
+      syncControls();
+    }
+    const selection = route.id || ((restore || initial) && history.state?.atlasContest);
+    if (route.id && !match(byId(route.id))) clearFilters();
+    if (initial || restore || selection || changedView) render({selection});
+    else rememberBrowseState();
+    if (missing) toast('此链接暂不可用，已定位到赛事目录。');
   });
 })();

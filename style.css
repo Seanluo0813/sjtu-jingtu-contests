@@ -203,7 +203,6 @@ select{min-height:46px;max-width:100%;min-width:0;padding:10px 28px 10px 13px;bo
 .sources{--watermark-size:clamp(480px,60vw,720px);min-height:clamp(392px,calc(42vw + 32px),542px);position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:62px;padding:43px 46px;margin-bottom:48px;border-radius:19px;background:linear-gradient(125deg,#581521,#851b2a 55%,#aa2431);color:white;box-shadow:0 15px 35px #8f111816;overflow:hidden}
 .sources>div{position:relative;z-index:1}
 .source-watermark{position:absolute;z-index:0;left:auto;right:0;top:-18%;width:var(--watermark-size);max-width:none;height:auto;filter:brightness(0) invert(1);transform:translateX(33.333333%);opacity:.09;-webkit-mask-image:linear-gradient(105deg,transparent 3%,#0003 28%,#0009 52%,#000 78%);mask-image:linear-gradient(105deg,transparent 3%,#0003 28%,#0009 52%,#000 78%);pointer-events:none;user-select:none}
-.sources::before{content:"";position:absolute;left:24%;top:-140px;z-index:-1;width:480px;height:480px;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 0 65px #ffffff03;pointer-events:none}
 .sources .eyebrow{color:#eab0b4}.sources h2{font-size:29px;line-height:1.55}.sources p{margin:17px 0 0;color:#e0b5bd;font-size:12px;line-height:1.9}
 .sources .primary{margin-top:24px;border-color:#ffffff45;background:#ffffff12;color:white;box-shadow:none;font-size:12px;gap:18px}
 .source-card{padding:23px 25px;border:1px solid #ffffff2b;border-radius:12px;background:#ffffff06;min-width:0}

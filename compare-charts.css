@@ -190,19 +190,9 @@
   line-height: 1.15;
   color: #865968;
 }
+.cloud-depth-backdrop:not([data-arranged]) { visibility:hidden; }
+.project-terms { --depth-font-limit:clamp(11px,4.7cqw,24px); }
 #courseCloudViewport.cloud-depth-surface > #courseCloudStage { z-index: 1; }
-#courseCloudViewport.cloud-depth-surface .course-word { isolation: isolate; }
-#courseCloudViewport.cloud-depth-surface .course-word::before {
-  content: "";
-  position: absolute;
-  inset: -2px -4px;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 35%;
-  background: rgb(255 255 255 / .94);
-  filter: blur(4px);
-}
-
 
 #courseCloudViewport {
   user-select: none;

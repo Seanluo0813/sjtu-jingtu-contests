@@ -1,6 +1,6 @@
 .preparation-guide {
-  margin: 22px 0; border: 1px solid #cddcd7; border-radius: 12px;
-  background: linear-gradient(115deg, #f0f7f4, #fbfcf9 72%); color: #213f3b;
+  margin: 22px 0; border: 1px solid var(--line); border-radius: 12px;
+  background: linear-gradient(115deg, var(--soft), var(--paper) 72%); color: var(--ink);
 }
 .preparation-guide summary {
   display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer;
@@ -8,30 +8,30 @@
 }
 .preparation-guide summary::-webkit-details-marker {display:none}
 .preparation-guide summary::after {
-  content:""; width:7px; height:7px; flex:0 0 auto; border: solid #417267;
+  content:""; width:7px; height:7px; flex:0 0 auto; border: solid #803347;
   border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 2px 4px 0;
 }
 .preparation-guide[open] summary::after {transform:rotate(225deg);margin-bottom:-4px}
 .prep-guide-title {flex:1; min-width:0; display:grid; gap:4px}
 .prep-guide-title strong {font-size:16px;line-height:1.55}
-.prep-guide-title > span {font-size:14px;color:#405852;line-height:1.65}
+.prep-guide-title > span {font-size:14px;color:var(--muted);line-height:1.65}
 .prep-guide-progress {
-  background: #e4eee8; border-radius:6px; color:#345d50; padding:3px 9px;
+  background: #f8e6e4; border-radius:6px; color:#803347; padding:3px 9px;
   font:600 13px/1.6 ui-monospace, monospace; white-space:nowrap; font-variant-numeric:tabular-nums;
 }
-.prep-complete .prep-guide-progress {background:#285a4f;color:white}
+.prep-complete .prep-guide-progress {background:var(--red-deep);color:white}
 .prep-guide-body {padding:0 18px 14px}
-.prep-guide-body .prep-guide-note {font-size:13px;color:#556960;margin:0 0 9px}
+.prep-guide-body .prep-guide-note {font-size:13px;color:var(--muted);margin:0 0 9px}
 .prep-guide-steps {list-style:none;margin:0;padding:0;display:grid;gap:0}
-.prep-guide-steps li {border-top:1px solid #d5e1db}
+.prep-guide-steps li {border-top:1px solid var(--line)}
 .prep-guide-steps label {display:flex;gap:11px;align-items:flex-start;padding:11px 0;cursor:pointer}
-.prep-guide-steps input {width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:#2b6558}
+.prep-guide-steps input {width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:var(--red)}
 .prep-step-text {display:grid;gap:4px;min-width:0}
 .prep-step-title {display:flex;align-items:baseline;gap:9px}
-.prep-step-title small {font-size:12px;color:#335d54;white-space:nowrap}
+.prep-step-title small {font-size:12px;color:#803347;white-space:nowrap}
 .prep-step-title strong {font-size:15px;line-height:1.55}
-.prep-step-instruction {font-size:14px;line-height:1.7;color:#425752}
-.preparation-guide :is(summary,input):focus-visible {outline:2px solid #236a62;outline-offset:3px}
+.prep-step-instruction {font-size:14px;line-height:1.7;color:var(--muted)}
+.preparation-guide :is(summary,input):focus-visible {outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:500px){
   .preparation-guide summary {padding:13px;gap:8px}
   .prep-guide-body {padding:0 13px 11px}

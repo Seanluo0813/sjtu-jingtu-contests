@@ -1,93 +1,106 @@
 (() => {
   'use strict';
-  const names = {
-    top: '首页', explore: '赛事目录', contest: '赛事详情', calendar: '报名与赛程',
-    analysis: '课程云图', courseRank: '课程柱图', learningMatch: '多课程匹配',
-    courseMatrix: '课程关联矩阵', gradeRoutes: '年级路线', savedContests: '我的收藏',
-    participation: '参赛与获奖案例', sources: '资料与导出'
-  };
-  let active, onView, contestById;
+  const sections = ['top','explore','learningMatch','calendar','analysis','courseMatrix',
+    'gradeRoutes','savedContests','participation','sources'];
   const positions = new Map();
-  let entry = '';
-  const newEntry = () => String(performance.timeOrigin + performance.now());
+  let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;
   function read(hash) {
     if (!hash || hash === '#') return {page:'top'};
     if (hash.startsWith('#contest/')) {
-      let id;
-      try { id = decodeURIComponent(hash.slice(9)); } catch { return null; }
-      return contestById(id) ? {page:'contest', id} : null;
+      try {
+        const id = decodeURIComponent(hash.slice(9));
+        return findContest(id) ? {page:'contest', id} : null;
+      } catch { return null; }
     }
     const key = hash.slice(1);
     if (key === 'planning') return {page:'courseMatrix'};
-    return Object.hasOwn(names,key) && key !== 'contest' ? {page:key} : null;
+    return sections.includes(key) || ['courseRank','detail'].includes(key) ? {page:key} : null;
   }
-  function activate(restore = false, initial = false) {
-    if (active && location.hash === active.hash && history.state?.atlasEntry === entry) return;
+  function markSection() {
+    scrollFrame = 0;
+    const header = document.querySelector('header');
+    const top = header.getBoundingClientRect().bottom + 35;
+    let key = 'top';
+    for (const name of sections.slice(1)) {
+      const element = document.getElementById(name);
+      if (element && element.getBoundingClientRect().top <= top) key = name;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) key = 'sources';
+    if (key === currentSection) return;
+    currentSection = key;
+    for (const link of header.querySelectorAll('a[href^="#"]')) {
+      const target = link.hash.slice(1);
+      if (target === key) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+      link.classList.toggle('route-parent', link.matches('header nav > a') && target === 'analysis' && ['courseMatrix','learningMatch'].includes(key));
+    }
+  }
+  function scheduleMark() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(markSection);
+  }
+  function scrollToRoute(route) {
+    if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
+    else {
+      const id = route.page === 'contest' ? 'detail' : route.page === 'courseRank' ? 'analysis' : route.page;
+      const section = document.getElementById(id);
+      if (section) {
+        if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        section.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    scheduleMark();
+  }
+  function activate({restore=false, initial=false, repeat=false} = {}) {
+    if (!repeat && !initial && location.hash === activeHash && history.state?.atlasEntry === entry) return;
     const missing = !read(location.hash);
-    if (missing) history.replaceState(history.state, '', '#explore');
+    if (missing) history.replaceState(history.state,'','#explore');
     const route = read(location.hash);
-    if (active) positions.set(entry, window.scrollY);
-    const current = history.state || {};
-    entry = current.atlasEntry || newEntry();
-    if (!current.atlasEntry) history.replaceState({...current, atlasEntry:entry}, '');
-    active = {...route, hash:location.hash};
-    const page = route.page;
-    const group = page === 'courseRank' ? 'analysis' : page;
-    document.body.dataset.page = page;
-    for (const el of document.querySelectorAll('[data-route]')) {
-      el.hidden = !el.dataset.route.split(' ').includes(group);
-    }
-    const planning = document.getElementById('planning');
-    planning.hidden = !['courseMatrix', 'gradeRoutes', 'savedContests'].includes(page);
-    for (const panel of planning.children) panel.hidden = panel.id !== page;
-    const name = page === 'contest' ? contestById(route.id).name : names[page];
-    document.title = page === 'top' ? '竞途 · 本科生竞赛导航' : name + ' · 竞途';
-    document.getElementById('routeCurrent').textContent = page === 'contest' ? names.contest : name;
-    document.getElementById('routeCatalog').hidden = page !== 'contest';
-    document.getElementById('routeCourseLinks').hidden = !['analysis','courseRank','courseMatrix','learningMatch'].includes(page);
-    for (const link of document.querySelectorAll('header a[href^="#"], #routeCourseLinks a')) {
-      // The directory identifies the exact tool. The main nav also shows its parent section.
-      const key = link.hash.slice(1);
-      const exact = key === page || (link.closest('#routeCourseLinks') && key === 'analysis' && page === 'courseRank');
-      if (exact) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
-      link.classList.toggle('route-parent', link.matches('header nav > a') && (
-        (key === 'explore' && page === 'contest') ||
-        (key === 'analysis' && ['courseRank','courseMatrix','learningMatch'].includes(page))));
-    }
-    const back = document.getElementById('routeBack');
-    const origin = read(current.atlasFrom || '#explore');
-    back.hidden = page !== 'contest' || !origin;
-    if (!back.hidden) {
-      back.href = current.atlasFrom || '#explore';
-      back.textContent = '← 返回' + (origin.page === 'contest' ? '上项赛事' : names[origin.page]);
-    }
+    if (entry) positions.set(entry,window.scrollY);
+    entry = history.state?.atlasEntry || String(performance.timeOrigin + performance.now());
+    if (!history.state?.atlasEntry) history.replaceState({...history.state,atlasEntry:entry},'');
+    activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
-    onView(active, missing);
-    const target = document.getElementById('mainView');
-    const y = restore ? positions.get(entry) || 0 : 0;
-    if (!initial) target.focus({preventScroll:true});
-    window.scrollTo({top:y, behavior:'instant'});
+    onNavigate(route, missing, initial, restore);
+    if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
+    else if (activeHash || !initial) scrollToRoute(route);
+    scheduleMark();
   }
   function go(hash) {
-    if (location.hash === hash && active) return;
-    history.pushState({atlasEntry:newEntry(), atlasFrom:location.hash || '#top'}, '', hash);
-    activate();
+    const same = location.hash === hash;
+    if (!same) history.pushState({atlasEntry:String(performance.timeOrigin + performance.now())},'',hash);
+    activate({repeat:same});
   }
-  function start(findContest, callback) {
-    contestById = findContest;
-    onView = callback;
+  function start(lookup, navigate) {
+    findContest = lookup;
+    onNavigate = navigate;
     history.scrollRestoration = 'manual';
-    window.addEventListener('popstate', () => activate(true));
-    window.addEventListener('hashchange', () => activate(true));
-    document.addEventListener('click', event => {
+    window.addEventListener('popstate', () => activate({restore:true}));
+    window.addEventListener('hashchange', () => activate({restore:true}));
+    window.addEventListener('scroll',scheduleMark,{passive:true});
+    window.addEventListener('resize',scheduleMark);
+    document.addEventListener('click',event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.button !== 0 || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (link.target && link.target !== '_self') return;
       event.preventDefault();
-      if (link.id === 'routeBack' && history.state?.atlasFrom) history.back();
-      else go(link.hash);
+      go(link.hash);
     });
-    activate(false, true);
+    activate({initial:true});
+    // A webfont may change the height of sections above a deep link on first load.
+    if (activeHash && document.fonts) {
+      const startHash = activeHash;
+      let interacted = false;
+      const events = ['pointerdown','wheel','keydown','touchstart'];
+      const interrupt = () => { interacted = true; };
+      for (const type of events) window.addEventListener(type,interrupt,{passive:true});
+      document.fonts.ready.then(() => {
+        for (const type of events) window.removeEventListener(type,interrupt);
+        if (!interacted && location.hash === startHash) scrollToRoute(read(startHash));
+      });
+    }
   }
-  window.JingtuRouter = {go, start, get page() { return active?.page; }};
+  window.JingtuRouter = {go,start,replaceAnchor(hash) {
+    history.replaceState(history.state,'',hash);
+    activeHash = hash;
+  }};
 })();

@@ -62,10 +62,9 @@
     rows.parentElement.hidden = !!selected && filtered.length === 1;
     window.JingtuContestList.refresh();
   }
-  let detailId, detailScope;
+  let detailId;
   function renderDetail() {
     const c = byId(state.selected);
-    const scope = filtered.map(row => row.id).join('|');
     if (c && detailId === c.id) {
       const save = $('#detail [data-save]'), compare = $('#detail [data-compare]');
       const isSaved = saved.has(c.id), inCompare = state.compare.includes(c.id);
@@ -74,21 +73,20 @@
       save.textContent = isSaved ? '★ 已收藏' : '☆ 收藏';
       compare.setAttribute('aria-pressed',String(inCompare));
       compare.textContent = inCompare ? '已加入对比 ✓' : '＋ 加入对比';
-      if (detailScope !== scope) window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
-      detailScope = scope;
       return;
     }
     detailId = c?.id;
-    detailScope = scope;
     if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>暂无赛事详情</h3><p>调整筛选条件后，从赛事列表打开详情。</p></div>'; return; }
     const r = c.registration;
     $('#detail').innerHTML = `<a class="mobile-catalog-back" href="#explore" data-return-contest="${esc(c.id)}">返回赛事列表</a><div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
       <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
       <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
       <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong></div></div>
-      <section class="detail-section"><div class="detail-section-head"><h3>赛事检索关键词</h3><span>选词后搜索相关内容</span></div><div id="projectCloud"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
+      <section class="detail-section contest-coverage"><div class="detail-section-head"><h3>相关赛事信息</h3><span title="同一平台按已核对作品的播放量、阅读量或赞同数选取">各平台高热内容 · ${esc(data.meta.socialChecked)}</span></div><div id="contestMedia"></div></section>
+      <section class="detail-section"><div id="contestCourses"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
       <section class="detail-section evidence-section"><h3>赛事资料</h3>${r.note ? `<p class="detail-note">${esc(r.note)}</p>` : ''}<div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
-    window.mountProjectCloud($('#projectCloud'), c, all, coursePractice, filtered);
+    window.JingtuContestInfo.renderMedia($('#contestMedia'),c);
+    window.JingtuContestInfo.mountCourses($('#contestCourses'),c,all,coursePractice);
     window.JingtuPreparation.mount($('#detail'), c);
     window.JingtuResources?.mount(document.querySelector('#detail'), c);
   }
@@ -436,6 +434,7 @@
   const cloud = $('#courseCloud');
   const narrowCloud = matchMedia('(max-width: 700px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const courseLens = window.JingtuCourseLens.create(cloudViewport,reduceMotion);
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const cloudHash=text=>[...text].reduce((hash,char)=>(Math.imul(hash,31)+char.codePointAt(0))>>>0,7);
 
@@ -444,12 +443,13 @@
   let originX = 0, originY = 0, anchorX = 0, anchorY = 0;
   let animation = 0, releaseTimer = 0, previousTime = 0;
   let pinch = null;
+  let pullX = 0, pullY = 0, stretchX = 0, stretchY = 0, panReturn = 0;
   const inset = 10;
   let home = {x:0, y:0, scale:1};
   function paintBackdrop(width, height) {
     if (!movingBackdrop || !width || !height) return;
     const factor = scale / home.scale;
-    const x = originX - home.x * factor, y = originY - home.y * factor;
+    const x = originX + stretchX - home.x * factor, y = originY + stretchY - home.y * factor;
     const {mask, plane, words} = movingBackdrop;
     // Move only the words. The fading mask stays fixed to the visible frame.
     plane.style.transform = `translate(${x}px,${y}px) scale(${factor})`;
@@ -462,23 +462,64 @@
     }
   }
 
-  function paintScale(next) {
-    // Keep the point under the cursor steady until a word reaches the inset.
+  // Reserve part of the free margin for pulling against an edge; the hard
+  // boundary includes each word's hover size and always stays inside the frame.
+  function panAxis(value, low, high, centered, previousPull, stretch, pulling) {
+    const reserve = Math.min(17,Math.max(0,(high-low)*.16));
+    const center = clamp(centered,low,high);
+    const softLow = Math.min(low+reserve,center), softHigh = Math.max(high-reserve,center);
+    const desired = value + (pulling ? previousPull : 0);
+    const origin = clamp(desired,softLow,softHigh);
+    const roomLow = origin-low+inset-2, roomHigh = high-origin+inset-2;
+    if (!pulling) return {origin,pull:0,stretch:clamp(stretch,-roomLow,roomHigh)};
+    const room = desired<origin ? roomLow : roomHigh;
+    const pull = clamp(desired-origin,-room*6,room*6);
+    return {origin,pull,stretch:Math.sign(pull)*room*(1-Math.exp(-.46*Math.abs(pull)/Math.max(1,room)))};
+  }
+
+  function paintScale(next, dx=0, dy=0, pulling=false) {
+    const width=cloudViewport.clientWidth,height=cloudViewport.clientHeight;
+    if (!bounds || !width || !height) return;
     const ratio = next / scale;
-    originX = clamp(anchorX - (anchorX - originX) * ratio,
-      inset - bounds.left * next, cloudViewport.clientWidth - inset - bounds.right * next);
-    originY = clamp(anchorY - (anchorY - originY) * ratio,
-      inset - bounds.top * next, cloudViewport.clientHeight - inset - bounds.bottom * next);
+    const factor=next/home.scale;
+    const px=panAxis(anchorX-(anchorX-originX-dx)*ratio,inset-bounds.left*next,width-inset-bounds.right*next,
+      width/2-(width/2-home.x)*factor,pullX,stretchX,pulling);
+    const py=panAxis(anchorY-(anchorY-originY-dy)*ratio,inset-bounds.top*next,height-inset-bounds.bottom*next,
+      height/2-(height/2-home.y)*factor,pullY,stretchY,pulling);
+    originX=px.origin; originY=py.origin; stretchX=px.stretch; stretchY=py.stretch;
+    if (pulling) {pullX=px.pull;pullY=py.pull;}
     scale = next;
-    cloud.style.transform = `translate(${originX}px, ${originY}px) scale(${scale})`;
-    paintBackdrop(cloudViewport.clientWidth, cloudViewport.clientHeight);
+    const ox=originX+stretchX,oy=originY+stretchY;
+    cloud.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+    paintBackdrop(width,height);
+    courseLens.paint({width,height,scale,home,limit:maxScale,ox,oy});
+  }
+
+  function beginPan() {
+    cancelAnimationFrame(panReturn);panReturn=0;
+    pullX=stretchX/.46;pullY=stretchY/.46;
+  }
+  function releasePan() {
+    cancelAnimationFrame(panReturn);panReturn=0;pullX=0;pullY=0;
+    if (!stretchX && !stretchY) return;
+    const sx=stretchX,sy=stretchY,start=performance.now();
+    function settle(now) {
+      const t=(now-start)/1000;
+      const remaining=reduceMotion.matches||t>.53 ? 0 : (1+9*t)*Math.exp(-15*t)*Math.cos(12*t);
+      stretchX=sx*remaining;stretchY=sy*remaining;paintScale(scale);
+      panReturn=remaining ? requestAnimationFrame(settle) : 0;
+    }
+    settle(start);
   }
 
   function fitCloud(words) {
     if (!cloudViewport.clientWidth || !cloudViewport.clientHeight) return;
     cancelAnimationFrame(animation);
+    cancelAnimationFrame(panReturn);
     clearTimeout(releaseTimer);
     animation = 0;
+    panReturn=0;pullX=0;pullY=0;stretchX=0;stretchY=0;
+    courseLens.reset();
     velocity = 0;
     pinch = null;
     const items = words.length ? words : [...cloud.children];
@@ -516,9 +557,15 @@
     if (movingBackdrop) {
       movingBackdrop.words = cloudBackdrop.arrange(cloudViewport, movingBackdrop.mask, items);
     }
+    courseLens.measure(words,movingBackdrop?.words||[],hoverScale);
+    courseLens.aim(width/2,height/2,true);
   }
 
   function animateScale(time) {
+    if (!bounds || !cloudViewport.clientWidth) {
+      animation=0;
+      return;
+    }
     const dt = Math.min((time - previousTime) / 1000, .05);
     previousTime = time;
     // Critically damped spring, integrated in seconds for consistent trackpad and wheel motion.
@@ -558,23 +605,27 @@
     suppressPointerClick = false;
   });
   cloudViewport.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') {
+      const rect=cloudViewport.getBoundingClientRect();
+      courseLens.aim(event.clientX-rect.left,event.clientY-rect.top);
+    }
     if (!drag || drag.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.active) {
       if (Math.hypot(dx,dy) < 5) return;
       drag.active = true;
+      beginPan();
       cloudViewport.setPointerCapture(event.pointerId);
       cloudViewport.classList.add('is-panning');
     }
-    originX += dx;
-    originY += dy;
     drag.x = event.clientX;
     drag.y = event.clientY;
-    paintScale(scale);
+    paintScale(scale,dx,dy,true);
   });
   function endDrag(event) {
     if (!drag || drag.id !== event.pointerId) return;
     suppressPointerClick = drag.active;
+    if (drag.active) releasePan();
     drag = null;
     cloudViewport.classList.remove('is-panning');
   }
@@ -600,6 +651,7 @@
     if (touches.length < 2) {
       if (pinch) {
         pinch = null;
+        releasePan();
         targetScale = inputScale = clamp(inputScale, minScale, maxScale);
         if (reduceMotion.matches) paintScale(targetScale);
         else if (targetScale !== scale) startSpring();
@@ -614,19 +666,19 @@
     const rect = cloudViewport.getBoundingClientRect();
     const x = (a.clientX + b.clientX) / 2 - rect.left;
     const y = (a.clientY + b.clientY) / 2 - rect.top;
+    courseLens.aim(x,y,true);
     const distance = Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
     if (pinch && a.identifier === pinch.a && b.identifier === pinch.b) {
-      originX += x - pinch.x;
-      originY += y - pinch.y;
       anchorX = x;
       anchorY = y;
       applyZoomResistance(inputScale * Math.pow(distance / pinch.distance, .86));
-      paintScale(targetScale);
+      paintScale(targetScale,x-pinch.x,y-pinch.y,true);
     } else {
       cancelAnimationFrame(animation);
       clearTimeout(releaseTimer);
       animation = 0;
       velocity = 0;
+      beginPan();
       inputScale = targetScale = scale;
     }
     pinch = {a:a.identifier, b:b.identifier, x, y, distance};
@@ -641,6 +693,7 @@
     const rect = cloudViewport.getBoundingClientRect();
     anchorX = event.clientX - rect.left;
     anchorY = event.clientY - rect.top;
+    courseLens.aim(anchorX,anchorY,true);
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
     const delta = clamp(event.deltaY * unit, -180, 180);
     const rest = applyZoomResistance(inputScale * Math.exp(-delta * .0007));
@@ -669,6 +722,7 @@
     if (!words.length) {
       cloudViewport.style.setProperty('--mobile-cloud-height','180px');
       bounds = null;
+      courseLens.reset();
       return;
     }
     for (const word of words) {

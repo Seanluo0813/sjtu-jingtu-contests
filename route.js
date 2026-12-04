@@ -69,11 +69,7 @@
       category.value = origin.category;
       category.dispatchEvent(new Event('change',{bubbles:true}));
     }
-    let controls = contestControls(section, origin.id);
-    if (!controls.length && section.id === 'learningMatch') {
-      section.querySelector('.match-expand[aria-expanded="false"]')?.click();
-      controls = contestControls(section, origin.id);
-    }
+    const controls = contestControls(section, origin.id);
     const control = controls[origin.index] || controls[0];
     if (!control) {
       window.scrollTo({top:origin.scrollY,behavior:'instant'});

@@ -195,10 +195,21 @@
 #courseCloudViewport.cloud-depth-surface > #courseCloudStage { z-index: 1; }
 
 #courseCloudViewport {
+  position:relative;
+  isolation:isolate;
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
 }
+#courseCloudViewport::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  opacity:var(--lens-glow,0);
+  background:radial-gradient(circle var(--lens-radius,180px) at var(--lens-x,50%) var(--lens-y,50%),
+    rgb(178 51 48 / 10%),rgb(234 153 122 / 5%) 52%,transparent 92%);
+}
+#courseCloud .course-word { transform:scale(var(--lens-scale,1)); }
+#courseCloud.cloud-fallback .course-word { transform:scale(var(--lens-scale,1))!important; }
+.cloud-depth-plane > span { transform:translate(-50%,-50%) scale(var(--lens-scale,1)); }
 #courseCloudViewport.is-panning, #courseCloudViewport.is-panning .course-word { cursor: grabbing; }
 .cloud-depth-plane { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }
 

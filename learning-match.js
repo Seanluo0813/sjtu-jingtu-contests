@@ -22,34 +22,54 @@
     };
 
     panel.innerHTML = `
-      <div class="match-intro"><h2>我的课程匹配</h2><p>勾选学过的课程，查看适合的赛事和可以补学的课程。</p></div>
+      <div class="match-intro"><h2>我的课程匹配</h2></div>
       <div class="match-layout"><div class="match-input">
         <h3>已学课程</h3>
         <label class="match-search"><span class="sr-only">查找已学课程</span><input type="search" placeholder="查找课程" autocomplete="off"></label>
         <div class="match-options" aria-label="课程选项" role="group"></div>
-        <button class="match-more" type="button" aria-expanded="false">展开全部课程</button>
-        <div class="match-selected"><h4>已选 <span></span></h4><button class="match-clear" type="button">清空选择</button><div class="match-tags"></div></div>
+        <div class="match-selected"><h4>已选中 <span></span></h4><button class="match-clear" type="button">清空选择</button><div class="match-tags"></div></div>
       </div><div class="match-output">
         <div class="match-output-head"><h3>赛事匹配结果</h3><select id="matchCategory" aria-label="匹配结果的竞赛方向"><option value="">全部方向</option></select></div>
         <p class="match-status" role="status"></p><div class="match-ranked"></div>
       </div></div>`;
-    const options = find('.match-options'), query = find('input'), more = find('.match-more');
+    const options = find('.match-options'), query = find('input');
     const select = find('select'), chips = find('.match-tags'), results = find('.match-ranked');
     for (const category of new Set(contests.map(c => c.category))) select.add(new Option(category, category));
-    let expanded = false, showAllMatches = false;
+
+    const layout = find('.match-layout'), header = document.querySelector('header');
+    let stickyTop, arrivalTop, fittedTop, fitFrame;
+    function fitCoursePanel() {
+      fitFrame = 0;
+      const top = Math.ceil(Math.max(stickyTop,Math.min(arrivalTop,layout.getBoundingClientRect().top)));
+      if (top !== fittedTop) {
+        fittedTop = top;
+        panel.style.setProperty('--match-visible-top',top+'px');
+      }
+    }
+    function measureCoursePanel() {
+      stickyTop = header.getBoundingClientRect().bottom + 10;
+      const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || stickyTop;
+      arrivalTop = anchorInset + layout.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      fitCoursePanel();
+    }
+    const panelObserver = new ResizeObserver(measureCoursePanel);
+    panelObserver.observe(header); panelObserver.observe(find('.match-intro'));
+    window.addEventListener('resize',measureCoursePanel);
+    window.addEventListener('scroll',()=>{
+      if (!fitFrame) fitFrame = requestAnimationFrame(fitCoursePanel);
+    },{passive:true});
+    measureCoursePanel();
 
     function courseOptions() {
       const search = query.value.trim().toLocaleLowerCase();
-      const names = courses.filter(name => name.toLocaleLowerCase().includes(search));
+      const matched = courses.filter(name => name.toLocaleLowerCase().includes(search));
+      const names = matched.filter(name => !selected.has(name));
       options.replaceChildren();
-      for (const name of search || expanded ? names : names.slice(0,8)) {
+      for (const name of names) {
         const button = node('button',name); button.type = 'button'; button.dataset.courseToggle = name;
-        button.setAttribute('aria-pressed',String(selected.has(name))); options.append(button);
+        options.append(button);
       }
-      if (!names.length) options.append(node('p','没有找到这门课，试试缩短关键词。'));
-      more.hidden = Boolean(search) || courses.length<=8;
-      more.textContent = expanded ? '收起课程' : '展开全部 '+courses.length+' 门课程';
-      more.setAttribute('aria-expanded',String(expanded));
+      if (!names.length) options.append(node('p',matched.length ? (search ? '匹配的课程均已选中。' : '全部课程均已选中。') : '没有找到这门课，试试缩短关键词。'));
     }
     function selectionSummary() {
       find('.match-selected h4 span').textContent = selected.size+' 门';
@@ -84,7 +104,7 @@
         for (const group of [['程序设计','数据结构','算法设计'],['线性代数','概率统计','Python程序设计'],['数字逻辑','计算机组成','嵌入式系统']]) {
           if (!group.every(name=>counts.has(name))) continue;
           const button=node('button',group.join(' + ')); button.type='button';
-          button.addEventListener('click',()=>{for(const name of group)selected.add(name);changed();options.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});
+          button.addEventListener('click',event=>{for(const name of group)selected.add(name);changed();focusInputControl(chips.firstElementChild,event.detail===0);});
           presets.append(button);
         }
         results.append(presets);return;
@@ -97,30 +117,39 @@
       find('.match-status').textContent = ranking.length
         ? `匹配 ${ranking.length} 项，按已学课程占该赛事关联课程的比例排序。`
         : '这个方向没有匹配赛事，试试换个方向或再选一门课。';
-      for (const row of ranking.slice(0,showAllMatches?ranking.length:3)) results.append(resultCard(row));
-      if (ranking.length>3) {
-        const button=node('button',showAllMatches?'收起其余赛事':`再看 ${ranking.length-3} 项赛事`,'match-expand');
-        button.type='button';button.setAttribute('aria-expanded',String(showAllMatches));
-        button.addEventListener('click',()=>{showAllMatches=!showAllMatches;renderResults();const target=showAllMatches?results.querySelectorAll('article a')[3]:results.querySelector('.match-expand');target?.focus();});results.append(button);
-      }
+      for (const row of ranking) results.append(resultCard(row));
     }
     function changed() {
       try { localStorage.setItem(storageKey,JSON.stringify([...selected])); } catch {}
-      showAllMatches=false;courseOptions();selectionSummary();renderResults();
+      courseOptions();selectionSummary();renderResults();
+    }
+    function focusInputControl(control,keyboard) {
+      control.focus({preventScroll:true});
+      if (!keyboard) return;
+      const input = find('.match-input'), panelBox = input.getBoundingClientRect();
+      const box = control.getBoundingClientRect();
+      if (box.top < panelBox.top+4) input.scrollTop += box.top-panelBox.top-4;
+      else if (box.bottom > panelBox.bottom-4) input.scrollTop += box.bottom-panelBox.bottom+4;
+    }
+    function focusRemaining(container,index,fallback,keyboard) {
+      const buttons=container.querySelectorAll('button');
+      focusInputControl(buttons[Math.min(index,buttons.length-1)] || fallback,keyboard);
     }
     options.addEventListener('click',event=>{
-      const name=event.target.closest('button')?.dataset.courseToggle;if (!name) return;
-      if (selected.has(name)) selected.delete(name);else selected.add(name);
-      changed();[...options.querySelectorAll('button')].find(b=>b.dataset.courseToggle===name)?.focus({preventScroll:true});
+      const button=event.target.closest('[data-course-toggle]');if (!button) return;
+      const index=[...options.children].indexOf(button);
+      selected.add(button.dataset.courseToggle);changed();
+      const keyboard = event.detail===0;
+      focusRemaining(options,index,keyboard ? query : chips.lastElementChild,keyboard);
     });
     chips.addEventListener('click',event=>{
-      const name=event.target.closest('button')?.dataset.removeCourse;if(!name) return;
-      selected.delete(name);changed();(chips.querySelector('button') || query).focus({preventScroll:true});
+      const button=event.target.closest('[data-remove-course]');if(!button) return;
+      const index=[...chips.children].indexOf(button);
+      selected.delete(button.dataset.removeCourse);changed();focusRemaining(chips,index,query,event.detail===0);
     });
-    more.addEventListener('click',()=>{expanded=!expanded;courseOptions();});
-    find('.match-clear').addEventListener('click',()=>{selected.clear();changed();query.focus({preventScroll:true});});
+    find('.match-clear').addEventListener('click',event=>{selected.clear();changed();focusInputControl(query,event.detail===0);});
     query.addEventListener('input',courseOptions);
-    select.addEventListener('change',()=>{showAllMatches=false;renderResults();});
+    select.addEventListener('change',renderResults);
     results.addEventListener('click',event=>{
       const link=event.target.closest('[data-match-contest]');
       if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {

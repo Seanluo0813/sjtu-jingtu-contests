@@ -47,21 +47,31 @@
     list.append(...items.slice(0,3).map(card));
     container.replaceChildren(list);
     if (items.length <= 3) return;
+    const disclosure = nodes('details',null,'media-disclosure');
+    const expand = nodes('summary','展开其余 ' + (items.length - 3) + ' 条','media-toggle');
     const more = nodes('div',null,'media-card-list');
-    more.id = 'more-media-' + contest.id;
-    more.hidden = true;
     more.append(...items.slice(3).map(card));
-    const label = '展开其余 ' + (items.length - 3) + ' 条';
-    const toggle = nodes('button',label,'media-toggle');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-controls',more.id);
-    toggle.setAttribute('aria-expanded','false');
-    toggle.addEventListener('click',() => {
-      more.hidden = !more.hidden;
-      toggle.setAttribute('aria-expanded',String(!more.hidden));
-      toggle.textContent = more.hidden ? label : '收起';
+    const collapse = nodes('a','收起','media-toggle media-fold');
+    collapse.href = '#' + container.id;
+    let closedTop;
+    expand.addEventListener('click',event => {
+      event.preventDefault();
+      closedTop = expand.getBoundingClientRect().top;
+      disclosure.open = true;
+      more.firstElementChild.focus({preventScroll:true});
+      more.firstElementChild.scrollIntoView({block:'nearest',behavior:'instant'});
     });
-    container.append(toggle,more);
+    collapse.addEventListener('click',event => {
+      event.preventDefault();
+      disclosure.open = false;
+      expand.focus({preventScroll:true});
+      const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+      const rect = expand.getBoundingClientRect();
+      const top = Math.max(headerBottom + 8,Math.min(closedTop ?? rect.top,innerHeight - rect.height - 8));
+      window.scrollBy({top:rect.top-top,behavior:'instant'});
+    });
+    disclosure.append(expand,more,collapse);
+    container.append(disclosure);
   }
 
   function mountCourses(container, contest, catalogue, practice) {

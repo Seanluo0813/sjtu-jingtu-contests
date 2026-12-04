@@ -23,20 +23,21 @@
 
     panel.innerHTML = `
       <div class="match-intro"><h2>我的课程匹配</h2></div>
-      <div class="match-layout"><div class="match-input">
-        <h3>已学课程</h3>
+      <div class="match-layout"><section class="match-input" aria-labelledby="matchInputTitle">
+        <h3 id="matchInputTitle">已学课程</h3>
         <label class="match-search"><span class="sr-only">查找已学课程</span><input type="search" placeholder="查找课程" autocomplete="off"></label>
         <div class="match-options" aria-label="课程选项" role="group"></div>
         <div class="match-selected"><h4>已选中 <span></span></h4><button class="match-clear" type="button">清空选择</button><div class="match-tags"></div></div>
-      </div><div class="match-output">
-        <div class="match-output-head"><h3>赛事匹配结果</h3><select id="matchCategory" aria-label="匹配结果的竞赛方向"><option value="">全部方向</option></select></div>
+      </section><section class="match-output" aria-labelledby="matchOutputTitle">
+        <div class="match-output-head"><h3 id="matchOutputTitle">赛事匹配结果</h3><select id="matchCategory" aria-label="匹配结果的竞赛方向"><option value="">全部方向</option></select></div>
         <p class="match-status" role="status"></p><div class="match-ranked"></div>
-      </div></div>`;
+      </section></div>`;
     const options = find('.match-options'), query = find('input');
     const select = find('select'), chips = find('.match-tags'), results = find('.match-ranked');
     for (const category of new Set(contests.map(c => c.category))) select.add(new Option(category, category));
 
     const layout = find('.match-layout'), header = document.querySelector('header');
+    const inputPanel = find('.match-input'), outputPanel = find('.match-output');
     let stickyTop, arrivalTop, fittedTop, fitFrame;
     function fitCoursePanel() {
       fitFrame = 0;
@@ -47,13 +48,18 @@
       }
     }
     function measureCoursePanel() {
-      stickyTop = header.getBoundingClientRect().bottom + 10;
+      const gap = parseFloat(getComputedStyle(panel).getPropertyValue('--match-gutter')) || 16;
+      stickyTop = header.getBoundingClientRect().bottom + gap;
       const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || stickyTop;
       arrivalTop = anchorInset + layout.getBoundingClientRect().top - panel.getBoundingClientRect().top;
       fitCoursePanel();
     }
     const panelObserver = new ResizeObserver(measureCoursePanel);
     panelObserver.observe(header); panelObserver.observe(find('.match-intro'));
+    const resultObserver = new ResizeObserver(()=>{
+      inputPanel.style.setProperty('--match-results-height',outputPanel.offsetHeight+'px');
+    });
+    resultObserver.observe(outputPanel);
     window.addEventListener('resize',measureCoursePanel);
     window.addEventListener('scroll',()=>{
       if (!fitFrame) fitFrame = requestAnimationFrame(fitCoursePanel);
@@ -126,10 +132,12 @@
     function focusInputControl(control,keyboard) {
       control.focus({preventScroll:true});
       if (!keyboard) return;
-      const input = find('.match-input'), panelBox = input.getBoundingClientRect();
-      const box = control.getBoundingClientRect();
-      if (box.top < panelBox.top+4) input.scrollTop += box.top-panelBox.top-4;
-      else if (box.bottom > panelBox.bottom-4) input.scrollTop += box.bottom-panelBox.bottom+4;
+      for (const scroller of [control.closest('.match-options,.match-tags'),inputPanel]) {
+        if (!scroller || scroller.scrollHeight<=scroller.clientHeight) continue;
+        const panelBox = scroller.getBoundingClientRect(), box = control.getBoundingClientRect();
+        if (box.top < panelBox.top+4) scroller.scrollTop += box.top-panelBox.top-4;
+        else if (box.bottom > panelBox.bottom-4) scroller.scrollTop += box.bottom-panelBox.bottom+4;
+      }
     }
     function focusRemaining(container,index,fallback,keyboard) {
       const buttons=container.querySelectorAll('button');

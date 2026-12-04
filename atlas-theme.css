@@ -59,3 +59,21 @@ header nav {font-size:14px;gap:clamp(16px,2.5vw,38px);}
   .stats strong {font-size:26px;}
   .stats span {margin-top:1px;font-size:12px;}
 }
+
+.stats .stat-value { display:inline-flex; align-items:center; gap:8px; }
+.stats .stat-icon { width:21px; height:21px; color:var(--red-deep); flex:none; }
+.calendar-scale-note {
+  display:flex; align-items:center; gap:8px; margin:0 0 12px;
+  color:var(--muted); font-size:13px; font-weight:600;
+}
+.calendar-scale-note::before {
+  content:""; width:36px; height:7px; border-radius:4px;
+  background:linear-gradient(90deg,hsl(347 49% 45%),hsl(347 49% 26%));
+}
+.calendarbox .month-cell.has-records { background:var(--month-fill); border-color:var(--month-fill); }
+.calendarbox .month-cell.has-records :is(span,strong,small) { color:#fffaf7; }
+.calendarbox .month-cell.active { outline:2px solid var(--red-deep); outline-offset:2px; }
+.calendarbox .month-cell:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+.school-resource-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 20px; }
+.school-resource-links a { display:inline-flex; align-items:center; gap:5px; color:var(--red-deep); font-weight:650; }
+.school-resource-links img { width:13px; height:13px; }

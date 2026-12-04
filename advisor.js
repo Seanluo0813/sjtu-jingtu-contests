@@ -1,46 +1,216 @@
-(()=>{'use strict';
-const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A=(url,label)=>`<a href="${E(url)}" target="_blank" rel="noopener">${E(label)}</a>`;
-const db=window.SJTU_EVIDENCE;let all=[],selectedCourses=new Set(),goals=new Set(),experience='新手';
-const colors=['#b61c36','#277f87','#aa6b13'];
-const jobs={算法编程:['算法研发、软件开发','算法题解、复杂度分析、可复现代码与团队复盘'],数据智能:['数据分析、机器学习工程','数据处理流程、模型评估、可复现实验与分析报告'],硬件系统:['嵌入式、机器人、控制与硬件研发','系统设计、联调记录、测试报告与演示视频'],工程开发:['软件工程、系统研发、产品开发','可运行项目、接口文档、测试覆盖与项目协作记录'],网络安全:['安全工程、安全研究','合规的漏洞复现、攻防分析与安全报告']};
-const row=c=>db.contests[c.id]||{};
-function dateToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
-function timeline(c,compact=false){
- const r=c.registration,x=row(c),stages=[...(x.stages?.some(s=>s.kind==='registration')?[]:[{kind:'registration',label:'报名期',start:r.start,end:r.end,source:c.evidence[0]?.url}]),...(x.stages||[])];
- for(const [kind,label]of [['submission','作品提交'],['defense','答辩期']])if(!stages.some(s=>s.kind===kind))stages.push({kind,label});
- const dates=stages.flatMap(s=>[s.start,s.end]).filter(Boolean).sort();const today=dateToday();
- const low=dates[0]||'2026-01-01',high=dates.at(-1)||'2026-12-31';const span=Math.max(86400000,Date.parse(high)-Date.parse(low));
- const pct=d=>Math.max(0,Math.min(100,(Date.parse(d)-Date.parse(low))/span*100));
- const phase=today<low?'早于已知日程':today>high?'晚于已知日程':stages.filter(s=>s.start&&s.end&&today>=s.start&&today<=s.end).map(s=>s.label).join('、')||'已知阶段之间';
- return `<div class="event-timeline ${compact?'compact':''}"><div class="timeline-caption">${compact?'赛程':'赛程时间轴'} · ${E(r.edition)}<small>上海时间 ${today}</small></div><div class="timeline-track"><span class="today-marker" style="left:${pct(today)}%" title="今天 ${today}：${phase}">↓</span>${stages.filter(s=>s.start||s.end).map(s=>{const a=pct(s.start||s.end),b=pct(s.end||s.start);return `<span class="stage-bar ${s.kind}" style="left:${a}%;width:${Math.max(1,b-a)}%" title="${E(s.label)}：${E(s.start||'起日见通知')} — ${E(s.end||'截止见通知')}"></span>`}).join('')}</div><div class="timeline-scale"><span>${low}</span><span>${high}</span></div><p class="timeline-phase">↓ ${phase}${dates.length?'':' · 日期见赛事通知'}</p><div class="stage-legend">${stages.map(s=>`<span><i class="${s.kind}"></i>${E(s.label)}：${s.notApplicable?'本赛道无此环节':s.start||s.end?E((s.start||'起日见通知')+' — '+(s.end||'截止见通知')):'日期见赛事通知'}</span>`).join('')}</div>${compact?'':stages.filter(s=>s.source).map(s=>A(s.source,s.label+'来源')).join(' · ')}<small>${E(r.scope||'')}；缺少边界的阶段仅标记已知日期，箭头不代表可报名。</small></div>`;
-}
-function keywords(c){
- const corpus=[c.name,c.summary,c.eligibility,c.deliveryMode,...c.courseRelation.map(x=>x.course+' '+x.use)].join(' ');
- const candidates=new Set([...c.courses,'算法','编程','设计','系统','数据','模型','团队','开发','软件','硬件','机器人','创新','分析','控制','网络','安全','实现','作品','测试','优化','论文','智能','工程','应用']);
- return [...candidates].map(word=>({word,n:corpus.split(word).length-1})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,20);
-}
-function difficulty(c){const d=row(c).difficulty||{};const rate=d.rate;
- const score=rate?rate.value<=.01?5:rate.value<=.05?4:rate.value<=.15?3:rate.value<=.3?2:1:null;
- return {score,html:`<h3>获奖难度 · 证据评估</h3><div class="evidence-grid"><div><b>${score?score+' / 5':'暂不计算综合分'}</b><p>${rate?`${E(rate.label)}：${(rate.value*100).toFixed(2)}%（${E(rate.numerator)} / ${E(rate.denominator)}，${E(rate.year)}）`:'缺少同届同赛道的获奖数与参赛总数，不能计算获奖率。'}</p>${rate?A(rate.source,'获奖率来源'):''}</div><div><b>交大历年表现</b><p>${E(d.school||'本次资料中暂无可用的校内获奖人数统计；不以奖项数推算人数。')}</p>${d.schoolSource?A(d.schoolSource,'校内成绩来源'):''}</div><div><b>筛选层级</b><p>${E(d.layers||'按所选赛道章程查看选拔流程。')}</p>${d.source?A(d.source,'赛制来源'):A(c.officialUrl,'赛事官网')}</div></div>${(d.quotas||[]).length?`<h4>章程名额与晋级参考（不等于实际获奖率）</h4>${d.quotas.map(q=>`<p>${E(q.label)}：${(q.rate*100).toFixed(1)}% · ${E(q.caveat)}</p>`).join('')}`:''}<p class="method-note">评分仅描述所列奖项的历史稀缺度：获奖率 ≤1% / ≤5% / ≤15% / ≤30% / >30% 对应 5 / 4 / 3 / 2 / 1。校内成绩与选拔层级单独展示，不把学校优势换算为个人获奖概率。</p>`};
-}
-function detail(c){const x=row(c),career=jobs[c.category]||jobs.工程开发,kw=keywords(c),max=kw[0]?.n||1;
- return `<section class="detail-section advisor-section"><h3>交大参赛指南</h3><div class="evidence-grid"><article><h4>校内渠道与培训</h4>${(x.channels||[]).map(ch=>`<p>${A(ch.url,ch.name)}<br><small>${E(ch.note||'')}</small></p>`).join('')||`<p>${A(db.generalChannel,'交大计算机学院科创赛事平台')} · ${A('https://si.sjtu.edu.cn/home','学生创新中心社团与工程资源')}</p><p>先在校内平台检索赛事名称，联系所在学院教学办确认组织方式。本条为校内通用入口，尚未对应到本赛事专门培训班。</p>`}</article><article><h4>推免政策 · 适用范围</h4><p>校级2027届科技创新特长生政策要求奖项等级、团队排序、第一参赛单位及审核答辩等条件；获奖不自动获得推免资格。</p>${A(db.schoolPolicy,'交大校级2027届审核通知')}<p>计算机学院2027届另有院内竞赛加分目录，须核对附件中的赛事、奖级和分值。其他学院不能直接套用。</p>${A(db.collegePolicy,'计算机学院2027届办法与附件')}<p class="method-note">${E(x.policyNote||'本赛事具体赛道与奖项是否适用，需由所在学院按届次确认。')}</p></article><article><h4>就业方向与作品积累</h4><p>${E(career[0])}</p><p>建议沉淀：${E(career[1])}。</p><small>根据赛事任务作出的能力建议，不代表招聘优待、录用或薪酬承诺。</small></article></div></section><section class="detail-section">${difficulty(c).html}</section><section class="detail-section">${timeline(c)}</section><section class="detail-section"><h3>赛事关键词 · 文本词频</h3><p class="method-note">统计本页赛事介绍、参赛要求和课程用途中的词语出现次数；不是社媒评价或口碑统计。</p><div class="contest-keywords">${kw.map(k=>`<span style="font-size:${14+22*k.n/max}px" title="出现 ${k.n} 次">${E(k.word)}<sup>${k.n}</sup></span>`).join('')}</div></section>`;
-}
-function axes(c){const counts=c.courses.length;return [Math.min(5,counts),c.category==='算法编程'?5:c.category==='数据智能'?4:c.category==='网络安全'?4:2,['硬件系统','工程开发'].includes(c.category)?5:c.category==='数据智能'?3:2,c.teamFormat.includes('团队')?4:1,difficulty(c).score];}
-function radar(cs){const labels=['课程广度','算法侧重','工程侧重','团队协作','获奖稀缺度'],cx=240,cy=215,R=140;
- const pt=(i,v)=>[cx+R*v/5*Math.cos(-Math.PI/2+i*2*Math.PI/5),cy+R*v/5*Math.sin(-Math.PI/2+i*2*Math.PI/5)];
- const points=v=>labels.map((_,i)=>pt(i,v).join(',')).join(' ');
- return `<section class="radar-panel"><h3>赛事能力雷达</h3><svg viewBox="0 0 480 430" role="img" aria-label="赛事雷达对比：课程、算法、工程、团队与获奖稀缺度">${[1,2,3,4,5].map(v=>`<polygon points="${points(v)}" fill="none" stroke="#ead5d0"/>`).join('')}${labels.map((l,i)=>{const [x,y]=pt(i,6);return `<line x1="${cx}" y1="${cy}" x2="${pt(i,5)[0]}" y2="${pt(i,5)[1]}" stroke="#ead5d0"/><text x="${x}" y="${y}" text-anchor="middle" font-size="14" fill="#55303c">${l}</text>`}).join('')}${cs.map((c,k)=>{const v=axes(c);return v.map((n,i)=>n===null?'':`<circle cx="${pt(i,n)[0]}" cy="${pt(i,n)[1]}" r="4" fill="${colors[k]}"/>${v[(i+1)%5]!==null?`<line x1="${pt(i,n)[0]}" y1="${pt(i,n)[1]}" x2="${pt((i+1)%5,v[(i+1)%5])[0]}" y2="${pt((i+1)%5,v[(i+1)%5])[1]}" stroke="${colors[k]}" stroke-width="2.5"/>`:''}`).join('')}).join('')}</svg><div class="radar-legend">${cs.map((c,i)=>`<span style="color:${colors[i]}">● ${E(c.name)}</span>`).join('')}</div><p class="method-note">1–5分。课程广度=min(关联课程数,5)；算法/工程侧重按方向映射，团队按参赛形式映射，均为导航指标。获奖稀缺度仅在有同届分母时计算；缺失处留空，不画作0分。数字越大不代表越适合个人。</p><details><summary>查看雷达数据与计算口径</summary><table><thead><tr><th>赛事</th>${labels.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${cs.map(c=>`<tr><th>${E(c.name)}</th>${axes(c).map(v=>`<td>${v??'暂无同口径数据'}</td>`).join('')}</tr>`).join('')}</tbody></table><p>算法侧重：算法5、数据/安全4、其他2；工程侧重：硬件/工程5、数据3、其他2；团队形式4、个人形式1。不是官方难度评级。</p></details></section>`;
-}
-function init(contests){all=contests;const match=document.createElement('section');match.id='personalMatch';document.querySelector('#explore').before(match);renderMatch();const stats=document.createElement('section');stats.id='nationalResults';document.querySelector('#analysis').after(stats);renderStats();}
-function renderMatch(){const box=document.querySelector('#personalMatch'),courses=[...new Set(all.flatMap(c=>c.courses))];box.innerHTML=`<div class="coursebox"><p class="eyebrow">FOR SJTU / 我的课程匹配</p><h2>把所学，变成下一场挑战。</h2><fieldset><legend>已学课程（可多选）</legend><div class="choice-chips">${courses.map(c=>`<button data-choice-course="${E(c)}" aria-pressed="${selectedCourses.has(c)}">${E(c)}</button>`).join('')}</div></fieldset><fieldset><legend>我希望获得</legend><div class="choice-chips">${['保研加分','就业作品集','算法提升','硬件实践','团队协作'].map(g=>`<button data-choice-goal="${g}" aria-pressed="${goals.has(g)}">${g}</button>`).join('')}</div></fieldset><fieldset><legend>参赛经验</legend><div class="choice-chips">${['新手','有课程项目','有参赛经验'].map(e=>`<button data-choice-exp="${e}" aria-pressed="${experience===e}">${e}</button>`).join('')}</div></fieldset><p class="method-note">匹配依据：课程覆盖60、目标关联25、经验适配15；未选可评分目标时按75分满分归一化。属于规则推荐，不预测获奖。“保研加分”只提示核对政策，不认定具体奖项一定加分。</p><div class="match-results"></div></div>`;
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.choiceCourse){const v=b.dataset.choiceCourse;selectedCourses.has(v)?selectedCourses.delete(v):selectedCourses.add(v)}else if(b.dataset.choiceGoal){const v=b.dataset.choiceGoal;goals.has(v)?goals.delete(v):goals.add(v)}else experience=b.dataset.choiceExp;renderMatch()});
- const scored=all.map(c=>{const hits=c.courses.filter(s=>selectedCourses.has(s)),coverage=hits.length/Math.max(1,c.courses.length);const objective=[...goals].filter(g=>g!=='保研加分').map(g=>g==='就业作品集'?Number(['工程开发','数据智能','硬件系统'].includes(c.category)):g==='算法提升'?Number(c.category==='算法编程'):g==='硬件实践'?Number(c.category==='硬件系统'):Number(c.teamFormat.includes('团队')));const fit=experience==='新手'?Number(/蓝桥|天梯|计算机设计|数学建模/.test(c.name)):experience==='有课程项目'?Number(['工程开发','数据智能','硬件系统'].includes(c.category)):1;return {c,hits,score:Math.round((coverage*60+(objective.length?objective.reduce((a,b)=>a+b,0)/objective.length:0)*25+fit*15)/(objective.length?100:75)*100)}}).sort((a,b)=>b.score-a.score);
- box.querySelector('.match-results').innerHTML=`<h3>${selectedCourses.size?'匹配结果':'先选课程，或从新手路线开始'}</h3>${goals.has('保研加分')?`<p class="policy-callout">交大推免资格须结合学院、毕业届次、奖级与团队排序核对。${A(db.schoolPolicy,'查看校级政策')} · ${A(db.collegePolicy,'计算机学院政策示例')}</p>`:''}<div class="route-cards">${scored.slice(0,6).map(({c,hits,score})=>`<article><b>${score} / 100 匹配分</b><h4><a href="#contest/${c.id}">${E(c.name)}</a></h4><p>已覆盖：${hits.length?E(hits.join('、')):'尚未选择相关课程'}</p><p>建议补齐：${E(c.courses.filter(x=>!selectedCourses.has(x)).slice(0,3).join('、'))||'已覆盖当前关联课程'}</p><button data-compare="${c.id}">加入 / 移出对比</button></article>`).join('')}</div>`;
-}
-function renderStats(){const box=document.querySelector('#nationalResults'),records=db.awards||[];const years=[...new Set(records.map(r=>r.year))].sort((a,b)=>b-a);let year=Number(box.dataset.year)||years.slice().sort((a,b)=>records.filter(r=>r.year===b).length-records.filter(r=>r.year===a).length)[0];box.dataset.year=year;const entries=records.filter(r=>r.year===year),max=Math.max(1,...entries.map(r=>r.count)),N=entries.length;
- const paths=entries.map((r,i)=>{if(r.count===0)return '';const a=i*2*Math.PI/N-Math.PI/2,b=(i+1)*2*Math.PI/N-Math.PI/2-.04,R=170*Math.sqrt(r.count/max);const x=t=>250+R*Math.cos(t),y=t=>220+R*Math.sin(t);return `<path d="M250 220 L${x(a)} ${y(a)} A${R} ${R} 0 ${b-a>Math.PI?1:0} 1 ${x(b)} ${y(b)} Z" fill="${['#9c1d36','#c3596a','#a36d3a','#397e83','#76588a','#c7918d'][i%6]}" tabindex="0"><title>${E(r.name)}：${r.count} ${E(r.unit)}；${E(r.scope)}</title></path>`}).join('');
- box.innerHTML=`<div class="coursebox"><p class="eyebrow">SJTU / 全国赛事成绩观察</p><h2>交大历年成绩 · 南丁格尔图</h2><p>覆盖 ${new Set(records.map(r=>r.contestId)).size} 项赛事，${records.length} 条来源记录；当前 ${year||'—'} 年 ${N} 项。按同年、公开报道中的国家级奖项数对比，不代表全校完整获奖总量或获奖率。</p><label>统计年份 <select id="awardYear">${years.map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('')}</select></label><div class="rose-layout"><svg viewBox="0 0 500 440" role="img" aria-label="交大国家级竞赛获奖项目数南丁格尔图：等角扇区面积对应数量">${paths}<circle cx="250" cy="220" r="28" fill="#fff8f4"/><text x="250" y="226" text-anchor="middle" fill="#7b2940">${N}项</text></svg><div>${entries.map((r,i)=>`<article class="award-row"><h4><span style="color:${['#9c1d36','#c3596a','#a36d3a','#397e83','#76588a','#c7918d'][i%6]}">●</span> ${E(r.name)} · ${r.count} ${E(r.unit)}</h4><p>${E(r.scope)}</p><small>${E(r.breakdown)}</small><p>${A(r.source,'交大成绩报道')}</p></article>`).join('')}</div></div><p class="method-note">等角扇区，半径按数量的平方根缩放，面积表示奖项数。团队奖按项目计，不换算获奖人数；不同比赛奖级与参赛规模不同，不能据此判断性价比。</p></div>`;box.querySelector('#awardYear').onchange=e=>{box.dataset.year=e.target.value;renderStats()};}
-window.JingtuAdvisor={init,detail,timeline,radar,axes,keywords,difficulty,dateToday};
+(() => {
+  'use strict';
+
+  const db = window.SJTU_EVIDENCE;
+  const colors = ['#9d273e','#39757c','#a36924','#775880','#9b6659','#556d88'];
+  const career = {
+    算法编程: ['算法研发、软件开发', '题解、复杂度分析和可复现的代码'],
+    数据智能: ['数据分析、机器学习工程', '数据处理流程、模型评估和实验报告'],
+    硬件系统: ['嵌入式、机器人和控制工程', '系统设计、联调记录、测试报告和演示视频'],
+    工程开发: ['软件工程、系统研发和产品开发', '可运行的项目、接口文档和协作记录'],
+    网络安全: ['安全工程与安全研究', '安全评估报告、系统加固记录和风险分析']
+  };
+  const evidence = c => db.contests[c.id] || {};
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function link(url, label) {
+    return /^https?:\/\//i.test(url || '')
+      ? `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>` : escape(label);
+  }
+  function percentage(rate) {
+    return new Intl.NumberFormat('zh-CN',{style:'percent',maximumFractionDigits:2}).format(rate);
+  }
+  function dateToday() {
+    return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  }
+  function range(s) {
+    if (s.notApplicable) return '本赛道无此环节';
+    if (s.start && s.end) return s.start === s.end ? s.start : s.start+' 至 '+s.end;
+    if (s.start) return s.start+' 起';
+    if (s.end) return s.end+' 截止';
+    return '日期以赛事通知为准';
+  }
+  function schedule(c) {
+    const r = c.registration;
+    const sourceOf = s => s.sourceUrl || c.evidence.find(e=>s.sourceIds?.includes(e.id))?.url;
+    const stages = (evidence(c).stages || []).map(s=>({...s}));
+    function add(stage) {
+      const duplicate = stages.find(s=>(s.kind === stage.kind || (stage.kind==='competition' && ['competition','final','defense'].includes(s.kind)))
+        && (s.start===stage.start && s.end===stage.end || s.end && s.end===stage.end && (!s.start || !stage.start)));
+      if (duplicate) {
+        if (!duplicate.start && stage.start) duplicate.start=stage.start;
+        if (!duplicate.source) duplicate.source=stage.source;
+      } else stages.push(stage);
+    }
+    if (r.start || r.end || !stages.some(s=>s.kind==='registration')) {
+      add({kind:'registration',label:'报名',start:r.start,end:r.end,source:sourceOf(r)});
+    }
+    for (const window of r.additionalWindows || []) {
+      add({kind:'registration',label:window.label || '补充报名',start:window.start,end:window.end,source:sourceOf(window)});
+    }
+    for (const date of c.competitionDates || []) {
+      add({kind:'competition',label:date.label || '比赛',start:date.start,end:date.end,source:date.sourceUrl});
+    }
+    const dated = stages.filter(s=>s.start || s.end).sort((a,b)=>(a.start||a.end).localeCompare(b.start||b.end));
+    return [...dated,...stages.filter(s=>!s.start && !s.end)];
+  }
+  function timeline(c) {
+    const stages=schedule(c), dates=stages.flatMap(s=>[s.start,s.end]).filter(Boolean).sort();
+    const low=dates[0], high=dates.at(-1), today=dateToday();
+    const fraction = d => high===low ? 50 : (Date.parse(d)-Date.parse(low))/(Date.parse(high)-Date.parse(low))*100;
+    const inRange = low && today>=low && today<=high;
+    const track = low ? `<div class="timeline-track" aria-hidden="true">${inRange?`<i class="advisor-today" style="left:${fraction(today)}%" title="今天"></i>`:''}
+      ${stages.filter(s=>s.start||s.end).map(s=>{
+        const begin=fraction(s.start||s.end), end=fraction(s.end||s.start);
+        return `<span class="advisor-track-row"><i class="advisor-stage ${escape(s.kind)}" style="left:${begin}%;width:${end-begin}%" title="${escape(s.label+' '+range(s))}"></i></span>`;
+      }).join('')}</div><div class="timeline-scale"><span>${escape(low)}</span><span>${low!==high?escape(high):''}</span></div>` : '';
+    return `<section class="detail-section event-timeline"><h3>赛程时间轴</h3><p class="advisor-note">${escape(c.registration.edition)} · 上海时间 ${today}</p>${track}
+      <ul class="advisor-stage-list">${stages.map(s=>`<li><span class="advisor-stage-dot ${escape(s.kind)}"></span><strong>${escape(s.label)}</strong><span>${escape(range(s))}</span>${s.source?link(s.source,'日程来源'):''}</li>`).join('')}</ul></section>`;
+  }
+  function awardScore(c) {
+    const r=evidence(c).difficulty?.rate;
+    if (!r || !Number.isFinite(r.numerator) || !(r.denominator>0) || r.numerator>r.denominator || r.numerator<0) return null;
+    const rate = r.numerator/r.denominator;
+    return rate <= .01 ? 5 : rate <= .05 ? 4 : rate <= .15 ? 3 : rate <= .30 ? 2 : 1;
+  }
+  function awardEvidence(c) {
+    const d=evidence(c).difficulty;
+    if (!d) return '';
+    const score=awardScore(c), r=d.rate;
+    const records=[];
+    if (r && score!==null) records.push(`<article><h4>${escape(r.year)} 年获奖比例</h4><b>${percentage(r.numerator/r.denominator)}</b>
+      <p>${escape(r.label)}，${r.numerator.toLocaleString('zh-CN')} / ${r.denominator.toLocaleString('zh-CN')} ${escape(r.unit)}。</p>${link(r.numeratorSource || r.source,'查看获奖统计')}${r.denominatorSource?' · '+link(r.denominatorSource,'参赛队数来源'):''}
+      ${(d.previousRates || []).map(q=>`<p>${escape(q.year)} 年 · ${link(q.numeratorSource || q.source,percentage(q.numerator/q.denominator))}${q.denominatorSource?' · '+link(q.denominatorSource,'参赛统计'):''}</p>`).join('')}</article>`);
+    if (d.layers || d.quotas?.length) records.push(`<article><h4>选拔流程与章程名额</h4><p>${escape(d.layers)}</p>
+      ${(d.quotas||[]).map(q=>`<p>${escape(q.label)} · ${percentage(q.rate)} · ${escape(q.unit)}</p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
+    if (d.school) records.push(`<article><h4>交大历年参赛记录</h4><p>${escape(d.school)}</p>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
+    return records.length ? `<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : '';
+  }
+  function keywords(c) {
+    const text=[c.name,c.summary,c.eligibility,c.deliveryMode,...(c.courseRelation||[]).map(r=>r.course+' '+r.use)].join(' ');
+    const vocabulary=new Set([...c.courses,'算法','编程','设计','系统','数据','模型','团队','开发','软件','硬件','机器人','创新','分析','控制','网络','安全','实现','作品','测试','优化','论文','智能','工程','应用']);
+    return [...vocabulary].map(word=>({word,n:text.split(word).length-1})).filter(k=>k.n).sort((a,b)=>b.n-a.n).slice(0,20);
+  }
+  function detail(c) {
+    const x=evidence(c), [job,work]=career[c.category], words=keywords(c);
+    const channels=x.channels?.length ? x.channels.map(ch=>`<p>${link(ch.url,ch.name)}<br><small>${escape(ch.note)}</small></p>`).join('')
+      : `<p>${link(db.generalChannel,'交大计算机学院科创赛事平台')} · ${link('https://si.sjtu.edu.cn/home','学生创新中心')}</p>`;
+    return timeline(c)+`<section class="detail-section advisor-section"><h3>交大参赛指南</h3><div class="advisor-grid">
+      <article><h4>${x.channels?.length?'校内渠道与培训':'校内咨询入口'}</h4>${channels}</article>
+      <article><h4>2027 届推免政策</h4><p>按毕业届次、奖项等级、团队排序和第一参赛单位核对适用条件。</p>
+        ${link(db.schoolPolicy,'科技创新特长生审核通知')} · ${link(db.collegePolicy,'计算机学院办法及附件')}
+        ${x.policyNote?`<p>${escape(x.policyNote)}</p>`:''}</article>
+      <article><h4>作品积累与就业方向</h4><p>${escape(job)}</p><p>可准备${escape(work)}。</p></article></div></section>`+
+      awardEvidence(c)+`<section class="detail-section advisor-section"><h3>赛事资料词频</h3><p class="advisor-note">统计本赛事简介、参赛要求和课程用途中出现的词语，数字为出现次数。</p><div class="contest-keywords">${words.map(k=>
+        `<span style="--word-size:${14+9*k.n/words[0].n}px">${escape(k.word)}<sup>${k.n}</sup></span>`).join('')}</div></section>`;
+  }
+
+  const radarLabels=['课程广度','算法侧重','工程侧重','团队协作','获奖稀缺度'];
+  function axes(c) {
+    return [Math.min(5,c.courses.length), c.category==='算法编程'?5:['数据智能','网络安全'].includes(c.category)?4:2,
+      ['硬件系统','工程开发'].includes(c.category)?5:c.category==='数据智能'?3:2,c.teamFormat.includes('团队')?4:1,awardScore(c)];
+  }
+  function radar(contests) {
+    const center=[200,153], radius=102;
+    const point=(i,v)=>{const a=i*Math.PI*2/5-Math.PI/2; return [center[0]+radius*v/5*Math.cos(a),center[1]+radius*v/5*Math.sin(a)];};
+    const grid=[1,2,3,4,5].map(v=>`<polygon points="${radarLabels.map((_,i)=>point(i,v).join(',')).join(' ')}"/>`).join('');
+    const labels=radarLabels.map((s,i)=>{
+      const [x,y]=point(i,6.4), [a,b]=point(i,5);
+      return `<line x1="200" y1="153" x2="${a}" y2="${b}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+    }).join('');
+    const rows=contests.map((c,i)=>({c,v:axes(c),color:colors[i]}));
+    const lines=rows.map(({v,color})=>v.map((n,i)=>{
+      if (n===null) return '';
+      const [x,y]=point(i,n), next=(i+1)%5;
+      let line='';
+      if (v[next]!==null) {
+        const [a,b]=point(next,v[next]);
+        line=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${color}" stroke-width="2.3"/>`;
+      }
+      return line+`<circle cx="${x}" cy="${y}" r="3.8" fill="${color}"/>`;
+    }).join('')).join('');
+    return `<section class="radar-panel"><h3>赛事能力雷达</h3><svg viewBox="0 0 400 290" role="img" aria-label="五项指标对比，分值见下方数据表"><g class="advisor-radar-grid">${grid}${labels}</g>${lines}</svg>
+      <div class="radar-legend">${rows.map(({c,color})=>`<span><i style="background:${color}"></i>${escape(c.name)}</span>`).join('')}</div>
+      <details><summary>查看雷达数据与计算方法</summary><div class="advisor-table-wrap"><table><thead><tr><th scope="col">赛事</th>${radarLabels.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(({c,v})=>`<tr><th scope="row">${escape(c.name)}</th>${v.map(n=>`<td>${n??'资料不足'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="advisor-note">课程广度按关联课程门数计，最高 5 分。算法侧重按算法方向 5 分、数据和安全方向 4 分、其余 2 分计算。工程侧重按工程和硬件方向 5 分、数据方向 3 分、其余 2 分计算。团队赛 4 分，个人赛 1 分。</p>
+      <p class="advisor-note">获奖稀缺度按有统计的同届奖项比例划分。比例 ≤1%、≤5%、≤15%、≤30% 和更高时依次记 5、4、3、2、1 分。缺少同口径数据时图中留空。</p></details></section>`;
+  }
+
+  function mountAwards(host) {
+    const records=db.awards||[], years=[...new Set(records.map(r=>r.year))].sort((a,b)=>b-a);
+    host.innerHTML=`<h3>交大历年全国竞赛成绩</h3><p class="advisor-note">收录 ${records.length} 条公开记录，按年份查看赛事、赛道及团队。</p>
+      <label class="advisor-year">统计年份 <select id="awardYear">${years.map(y=>`<option>${y}</option>`).join('')}</select></label><div class="rose-layout"></div>`;
+    const select=host.querySelector('select'), chart=host.querySelector('.rose-layout');
+    const catalogIds=new Set(window.CONTEST_DATA.contests.map(c=>c.id));
+    function draw() {
+      const items=records.filter(r=>r.year===Number(select.value));
+      if (!items.length) {chart.textContent='该年度暂无公开记录。';return;}
+      const size=items.length,max=Math.max(1,...items.map(r=>r.count));
+      const sectors=items.map((r,i)=>{
+        if (!r.count) return '';
+        const a=i*2*Math.PI/size-Math.PI/2, b=(i+1)*2*Math.PI/size-Math.PI/2-.02, radius=104*Math.sqrt(r.count/max);
+        const pt=t=>[122+radius*Math.cos(t),122+radius*Math.sin(t)].join(',');
+        return `<path d="M122,122 L${pt(a)} A${radius},${radius} 0 ${b-a>Math.PI?1:0} 1 ${pt(b)} Z" fill="${colors[i%colors.length]}"><title>${escape(r.name)} · ${r.count} ${escape(r.unit)}</title></path>`;
+      }).join('');
+      chart.innerHTML=`<figure><svg viewBox="0 0 244 244" role="img" aria-label="${select.value}年各项赛事的获奖数量，详见文字列表">${sectors}</svg><figcaption>扇区面积表示报道中的奖项数</figcaption></figure>
+        <div>${items.map((r,i)=>`<article class="award-row"><h4><i style="background:${colors[i%colors.length]}"></i>${escape(r.name)} · ${r.count} ${escape(r.unit)}</h4><p>${escape(r.scope)}</p><small>${escape(r.breakdown)}</small> · ${link(r.source,'查看公开来源')}
+          ${r.linkToCatalog && catalogIds.has(r.contestId)?` · <a href="#contest/${encodeURIComponent(r.contestId)}">查看 2026 届赛事</a>`:''}</article>`).join('')}</div>`;
+    }
+    select.addEventListener('change',draw);draw();
+    window.JingtuSelects?.refresh();
+  }
+
+  const goalLabels=['保研加分','就业作品集','算法提升','硬件实践','团队协作'];
+  const experienceLabels=['新手','有课程项目','有参赛经验'];
+  function mountPreferences(host,onChange) {
+    const key='jingtu.match.preferences.v1';
+    let saved={};
+    try { saved=JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
+    const goals=new Set(goalLabels.filter(g=>Array.isArray(saved.goals) && saved.goals.includes(g)));
+    let experience=experienceLabels.includes(saved.experience) ? saved.experience : '';
+    function group(legend,values,attr) {
+      return `<fieldset><legend>${legend}</legend><div>${values.map(v=>`<button type="button" data-choice-${attr}="${v}">${v}</button>`).join('')}</div></fieldset>`;
+    }
+    host.innerHTML=group('参赛目标',goalLabels,'goal')+group('参赛经验',experienceLabels,'exp')+
+      `<p class="advisor-policy" hidden>推免条件以毕业届次和所在学院为准。 ${link(db.schoolPolicy,'2027 届校级通知')} · ${link(db.collegePolicy,'计算机学院办法')}</p>
+      <small class="advisor-score-method" hidden>推荐分按已选条件加权。课程覆盖占 60 份、目标契合占 25 份、经验适配占 15 份；仅计入已填写项。推免目标提供政策入口。</small>`;
+    const scoredGoals=()=>[...goals].filter(g=>g!=='保研加分');
+    const active=()=>Boolean(experience || scoredGoals().length);
+    function update() {
+      for (const button of host.querySelectorAll('button')) {
+        const {choiceGoal,choiceExp}=button.dataset;
+        button.setAttribute('aria-pressed',String(choiceGoal?goals.has(choiceGoal):experience===choiceExp));
+      }
+      host.querySelector('.advisor-policy').hidden=!goals.has('保研加分');
+      host.querySelector('.advisor-score-method').hidden=!active();
+    }
+    host.addEventListener('click',event=>{
+      const button=event.target.closest('button');
+      if (!button) return;
+      const {choiceGoal,choiceExp}=button.dataset;
+      if (choiceGoal) { if (goals.has(choiceGoal)) goals.delete(choiceGoal); else goals.add(choiceGoal); }
+      else if (choiceExp) experience=experience===choiceExp?'':choiceExp;
+      try {localStorage.setItem(key,JSON.stringify({goals:[...goals],experience}));} catch {}
+      update();onChange();
+    });
+    function score(c,hits,total,usesCourses) {
+      const targets=scoredGoals(), projects=['数据智能','硬件系统','工程开发'].includes(c.category);
+      const fits={'就业作品集':projects,'算法提升':c.category==='算法编程','硬件实践':c.category==='硬件系统','团队协作':c.teamFormat.includes('团队')};
+      const goalFit=targets.length?targets.filter(g=>fits[g]).length/targets.length:0;
+      const expFit=experience==='新手'?/蓝桥|天梯|计算机设计|数学建模/.test(c.name):experience==='有课程项目'?projects:experience==='有参赛经验';
+      const weight=(usesCourses?60:0)+(targets.length?25:0)+(experience?15:0);
+      return weight ? Math.round(100*((usesCourses && total?hits/total*60:0)+goalFit*25+Number(expFit)*15)/weight) : 0;
+    }
+    update();
+    return {active,score};
+  }
+  function syncCompare(ids) {
+    for (const b of document.querySelectorAll('[data-advisor-compare]')) {
+      const added=ids.includes(b.dataset.compare);
+      b.textContent=added?'移出对比':'加入对比';
+      b.setAttribute('aria-pressed',String(added));
+    }
+  }
+  window.JingtuAdvisor={detail,timeline,radar,mountAwards,mountPreferences,syncCompare};
 })();

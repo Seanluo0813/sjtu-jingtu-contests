@@ -2,7 +2,7 @@
   'use strict';
   const storageKey = 'jingtu.match.courses.v1';
 
-  function mount(panel, contests, openContest) {
+  function mount(panel, contests, openContest, isCompared=()=>false) {
     const counts = new Map();
     for (const contest of contests) {
       for (const course of new Set(contest.courses)) counts.set(course, (counts.get(course) || 0) + 1);
@@ -30,12 +30,13 @@
         <div class="match-selected"><h4>已选中 <span></span></h4><button class="match-clear" type="button">清空选择</button><div class="match-tags"></div></div>
       </section><section class="match-output" aria-labelledby="matchOutputTitle">
         <div class="match-output-head"><h3 id="matchOutputTitle">赛事匹配结果</h3><select id="matchCategory" aria-label="匹配结果的竞赛方向"><option value="">全部方向</option></select></div>
-        <p class="match-status" role="status"></p><div class="match-ranked"></div>
+        <div class="advisor-preferences"></div><p class="match-status" role="status"></p><div class="match-ranked"></div>
       </section></div>`;
     const options = find('.match-options'), query = find('input');
     const select = find('select'), chips = find('.match-tags'), results = find('.match-ranked');
     for (const category of new Set(contests.map(c => c.category))) select.add(new Option(category, category));
 
+    const preferences = window.JingtuAdvisor.mountPreferences(find('.advisor-preferences'), renderResults);
     const layout = find('.match-layout'), inputPanel = find('.match-input');
     function measureEntryTop() {
       const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
@@ -78,9 +79,16 @@
       top.append(title,score);
       const meter = node('div',null,'match-meter'); meter.setAttribute('aria-hidden','true');
       const fill = node('i'); fill.style.width=(100*row.hits.length/row.total)+'%';meter.append(fill);
-      const covered = node('p');covered.append(node('b','已覆盖'),document.createTextNode(row.hits.join('、')));
+      const covered = node('p');covered.append(node('b','已覆盖'),document.createTextNode(row.hits.join('、') || '尚未选择关联课程'));
       const next = node('p');next.append(node('b',row.missing.length?'可补充':'下一步'),document.createTextNode(row.missing.length ? row.missing.join('、') : '打开详情，从第一项练习开始。'));
-      card.append(top,meter,covered,next);
+      const foot = node('div',null,'advisor-result-foot');
+      if (row.recommendation !== null) foot.append(node('span','推荐分 '+row.recommendation+' / 100','advisor-score'));
+      const compared=isCompared(row.contest.id);
+      const button=node('button',compared?'移出对比':'加入对比');
+      button.type='button';button.dataset.compare=row.contest.id;button.dataset.advisorCompare='';
+      button.setAttribute('aria-pressed',String(compared));
+      foot.append(button);
+      card.append(top,meter,covered,next,foot);
       return card;
     }
     function renderResults() {
@@ -94,17 +102,23 @@
           button.addEventListener('click',event=>{for(const name of group)selected.add(name);changed();focusInputControl(chips.firstElementChild,event.detail===0);});
           presets.append(button);
         }
-        results.append(presets);return;
+        results.append(presets);
+        if (!preferences.active()) return;
       }
+      const usePreferences=preferences.active();
       const ranking = contests.filter(c=>!select.value || c.category===select.value).map(contest=>{
-        const related=[...new Set(contest.courses)];
-        return {contest,total:related.length,hits:related.filter(n=>selected.has(n)),missing:related.filter(n=>!selected.has(n))};
-      }).filter(row=>row.hits.length).sort((a,b)=>
-        b.hits.length/b.total - a.hits.length/a.total || b.hits.length-a.hits.length || a.contest.name.localeCompare(b.contest.name,'zh-CN'));
-      find('.match-status').textContent = ranking.length
-        ? `匹配 ${ranking.length} 项，按已学课程占该赛事关联课程的比例排序。`
+        const related=[...new Set(contest.courses)], hits=related.filter(n=>selected.has(n));
+        const recommendation=usePreferences?preferences.score(contest,hits.length,related.length,selected.size>0):null;
+        return {contest,total:related.length,hits,missing:related.filter(n=>!selected.has(n)),recommendation};
+      }).filter(row=>selected.size ? row.hits.length : row.recommendation>0).sort((a,b)=>
+        (b.recommendation ?? 0)-(a.recommendation ?? 0) || b.hits.length/b.total-a.hits.length/a.total ||
+        b.hits.length-a.hits.length || a.contest.name.localeCompare(b.contest.name,'zh-CN'));
+      const shown=selected.size?ranking:ranking.slice(0,6);
+      find('.match-status').textContent = shown.length
+        ? (usePreferences ? `按已选条件推荐 ${shown.length} 项赛事，按推荐分排序。`
+          : `匹配 ${shown.length} 项，按已学课程占该赛事关联课程的比例排序。`)
         : '这个方向没有匹配赛事，试试换个方向或再选一门课。';
-      for (const row of ranking) results.append(resultCard(row));
+      for (const row of shown) results.append(resultCard(row));
     }
     function changed() {
       try { localStorage.setItem(storageKey,JSON.stringify([...selected])); } catch {}

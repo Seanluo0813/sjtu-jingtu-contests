@@ -1,2 +1,57 @@
-#personalMatch,#nationalResults{padding:32px 0}.advisor-section h4{margin:0 0 10px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.evidence-grid>article,.evidence-grid>div{padding:18px;background:#fff8f4;border:1px solid #ecd9d1;border-radius:12px}.detail .evidence-grid p{font-size:14px;line-height:1.75}.advisor-section a,.event-timeline a{font-size:14px;color:#9a263d;text-decoration:underline;text-underline-offset:3px}.method-note{font-size:13px!important;line-height:1.7;color:#7d6670}.event-timeline{padding:16px 0;font-size:13px;min-width:0}.timeline-caption{font-weight:600;line-height:1.6}.timeline-caption small{display:block;font-weight:400}.timeline-track{position:relative;height:32px;margin:22px 8px 8px;background:#f1e6e2;border-radius:5px}.stage-bar{position:absolute;top:14px;height:7px;border-radius:3px;min-width:3px}.registration{background:#a32c46}.submission{background:#26848a}.defense{background:#b67b19}.today-marker{position:absolute;top:-24px;transform:translateX(-50%);font-size:24px;color:#2b2026;z-index:1}.timeline-scale{display:flex;justify-content:space-between;font-size:12px;gap:8px}.stage-legend{display:grid;gap:7px;margin:12px 0}.stage-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}.timeline-phase{font-size:12px!important}.event-timeline>small{display:block;line-height:1.6;margin-top:8px}.compact .timeline-caption{font-size:12px}.compact .stage-legend{font-size:12px}.compact .timeline-track{height:25px}.contest-keywords{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:15px 20px;padding:22px;background:#fff8f4;border-radius:12px}.contest-keywords span{color:#9d2a41;font-weight:600;line-height:1.5}.contest-keywords sup{font-size:11px;margin-left:4px;font-weight:400}.radar-panel{max-width:800px;margin:0 auto 25px}.radar-panel svg{display:block;width:min(100%,500px);margin:auto}.radar-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.radar-panel details{margin-top:15px}.radar-panel table{font-size:13px;min-width:620px}.radar-panel details{overflow:auto}.choice-chips{display:flex;flex-wrap:wrap;gap:9px}.choice-chips button{padding:9px 13px;border:1px solid #dec3bc;border-radius:20px;background:#fffbf8;font-size:14px;color:#733747}.choice-chips button[aria-pressed=true]{background:#8c243b;color:#fff;border-color:#8c243b}#personalMatch fieldset{border:0;padding:12px 0;margin:0}#personalMatch legend{font-size:16px;font-weight:600;padding-top:16px}.match-results{margin-top:25px}.match-results article{background:#fffaf6}.match-results h4{font-size:16px;margin:12px 0}.match-results button{padding:10px;border-radius:8px}.policy-callout{padding:12px;border-left:3px solid #a93246;background:#fff4ed}.rose-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:20px}.rose-layout svg{width:100%;align-self:start}.rose-layout svg path:focus{stroke:#111;stroke-width:2;outline:none}.award-row{border-bottom:1px solid #ebd6cf;padding:12px 0}.award-row h4{margin:0;font-size:16px}.award-row p{margin:8px 0;font-size:14px}.award-row small{font-size:13px}#awardYear{padding:10px;border:1px solid #dec3bc;background:#fff;border-radius:8px}#nationalResults h2,#personalMatch h2{font-size:28px}#nationalResults .coursebox,#personalMatch .coursebox{padding:28px}@media(max-width:700px){.rose-layout{grid-template-columns:1fr}.evidence-grid{grid-template-columns:1fr}#personalMatch .coursebox,#nationalResults .coursebox{padding:20px}.choice-chips{gap:7px}.choice-chips button{font-size:13px}.radar-panel svg{min-width:280px}}
-.timeline-track,.compact .timeline-track{height:58px}.stage-bar.registration{top:8px}.stage-bar.submission{top:21px}.stage-bar.defense{top:34px}.stage-bar.final,.stage-bar.competition,.stage-bar.milestone{top:47px;background:#6a5b89}.stage-legend .final,.stage-legend .competition,.stage-legend .milestone{background:#6a5b89}
+.advisor-section h4,.award-row h4 { margin:0 0 7px; color:var(--ink); font-size:15px; }
+.advisor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:12px; }
+.advisor-grid article { padding:14px; background:#fff8f4; border:1px solid var(--line); border-radius:10px; }
+.detail .advisor-grid p,.advisor-grid p,.award-row p { margin:6px 0; font-size:14px; line-height:1.65; }
+.advisor-section a,.event-timeline a,#advisorAwards a,.advisor-policy a { color:var(--red-deep); text-decoration:underline; text-underline-offset:3px; }
+.advisor-note,.advisor-policy,.advisor-score-method { color:var(--muted); font-size:13px; line-height:1.65; }
+.advisor-note { margin:4px 0 10px; }
+.event-timeline { min-width:0; }
+.timeline-track { position:relative; display:grid; gap:4px; margin:14px 8px 4px; }
+.advisor-track-row { position:relative; display:block; height:7px; border-radius:4px; background:#f5ebe7; }
+.advisor-stage { position:absolute; inset-block:0; min-width:4px; max-width:100%; border-radius:4px; }
+.advisor-stage-dot { display:inline-block; width:9px; height:9px; flex:none; border-radius:3px; }
+:is(.advisor-stage,.advisor-stage-dot) { background:#665684; }
+:is(.advisor-stage,.advisor-stage-dot).registration { background:#9c3047; }
+:is(.advisor-stage,.advisor-stage-dot).submission { background:#337a79; }
+:is(.advisor-stage,.advisor-stage-dot).defense { background:#a66f24; }
+.advisor-today { position:absolute; top:0; bottom:0; border-left:2px dashed var(--ink); z-index:1; }
+.timeline-scale { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+.advisor-stage-list { padding:0; list-style:none; }
+.advisor-stage-list li { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 10px; margin:7px 0; font-size:14px; }
+.contest-keywords { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; }
+.contest-keywords span { color:var(--red-deep); font-size:var(--word-size); font-weight:700; }
+.contest-keywords sup { margin-left:2px; font-size:11px; }
+.radar-panel { min-width:0; margin:0 0 24px; }
+.radar-panel h3 { margin:0; }
+.radar-panel svg { display:block; width:min(100%,420px); margin:0 auto; }
+.advisor-radar-grid :is(line,polygon) { stroke:#d9c5be; fill:none; }
+.advisor-radar-grid text { fill:var(--ink); font-size:13px; font-weight:600; }
+.radar-legend { display:flex; flex-wrap:wrap; gap:7px 18px; }
+.radar-legend span,.award-row h4 { overflow-wrap:anywhere; }
+.radar-legend i,.award-row h4 i { display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; }
+.radar-panel details { margin-top:9px; font-size:14px; }
+.radar-panel summary { cursor:pointer; color:var(--red-deep); }
+.advisor-table-wrap { overflow-x:auto; }
+.radar-panel .advisor-table-wrap table { min-width:420px; font-size:13px; }
+.advisor-preferences { margin:14px 0 10px; padding:12px 0; border-block:1px solid var(--line); }
+.advisor-preferences fieldset { min-width:0; border:0; margin:0; padding:0; }
+.advisor-preferences fieldset+fieldset { margin-top:10px; }
+.advisor-preferences legend { padding:0; margin-bottom:4px; font-size:14px; font-weight:700; }
+.advisor-preferences fieldset div { display:flex; flex-wrap:wrap; gap:5px 7px; }
+.advisor-preferences button,.match-result [data-advisor-compare] { padding:5px 9px; border:1px solid var(--line); border-radius:6px; background:#fffcfa; color:var(--red-deep); font-size:13px; }
+.advisor-preferences button[aria-pressed=true],.match-result [data-advisor-compare][aria-pressed=true] { background:var(--red-deep); border-color:var(--red-deep); color:white; }
+.advisor-score-method { display:block; margin-top:8px; }
+.advisor-policy { margin:10px 0 0; }
+.match-result .advisor-result-foot { margin-top:6px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.advisor-score { font-size:13px; font-weight:700; color:var(--red-deep); }
+.advisor-year { display:flex; flex-wrap:wrap; align-items:center; gap:9px; font-size:14px; font-weight:600; }
+.rose-layout { display:grid; grid-template-columns:minmax(145px, .65fr) minmax(0,1.35fr); gap:24px; margin-top:12px; }
+.rose-layout figure { align-self:start; text-align:center; margin:0; }
+.rose-layout svg { display:block; width:min(100%,240px); margin:auto; }
+.rose-layout figcaption,.award-row small { color:var(--muted); font-size:13px; }
+.award-row { padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
+@media(max-width:700px) {
+  .rose-layout { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .rose-layout svg { max-width:185px; }
+  .advisor-preferences button,.match-result [data-advisor-compare] { min-height:36px; }
+}

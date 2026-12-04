@@ -3,12 +3,12 @@
   const titles = {
     top:'首页', explore:'赛事目录', learningMatch:'多课程匹配', calendar:'报名与赛程',
     analysis:'课程与赛事', gradeRoutes:'年级路线', savedContests:'我的收藏与对比',
-    participation:'全国竞赛成绩发布', sources:'资料来源与导出'
+    participation:'全国竞赛成绩发布', sjtuGuide:'交大参赛参考', sources:'资料来源与导出'
   };
   const owner = {contest:'explore', detail:'explore', courseRank:'analysis', courseMatrix:'analysis'};
   const positions = new Map();
   const returnLabels = {contestList:'返回赛事列表', learningMatch:'返回匹配结果', calendar:'返回赛程',
-    analysis:'返回课程与赛事', courseMatrix:'返回关联图', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
+    analysis:'返回课程与赛事', courseMatrix:'返回关联图', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏', sjtuGuide:'返回交大参赛参考'};
   const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
   let detailOrigin;
   let activeHash, entry, findContest, onNavigate, activePage;
@@ -21,6 +21,8 @@
       } catch { return null; }
     }
     const key = hash.slice(1);
+    if (key === 'personalMatch') return {page:'learningMatch'};
+    if (key === 'nationalResults') return {page:'sjtuGuide'};
     if (key === 'planning') return {page:'courseMatrix'};
     return Object.hasOwn(titles,key) || ['courseRank','courseMatrix','detail'].includes(key) ? {page:key} : null;
   }

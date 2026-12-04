@@ -58,11 +58,11 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 }
 .catalog-cycle-viewport {
   position:relative; min-height:0;
-  overflow:auto;
+  overflow-x:hidden; overflow-y:auto;
   overflow-anchor:none;
   scrollbar-width:none;
 }
-.catalog-cycle-viewport::-webkit-scrollbar { display:none; }
+.catalog-cycle-viewport::-webkit-scrollbar { display:none; width:0; height:0; }
 .catalog-copy:empty { display:none; }
 .catalog-cycle-viewport .contest-list { padding-block:3px; overflow:visible; }
 .catalog-cycle-viewport .contest-item { color:var(--ink); }
@@ -70,8 +70,25 @@ header .directory-menu a[aria-current="location"] { color:var(--red-deep); backg
 @media (hover:hover) {
   .catalog-cycle-viewport [data-catalog-mirror-id]:hover { border-color:var(--red); background:var(--soft); }
 }
+@media (min-width:701px) {
+  .workspace { grid-template-columns:clamp(220px,26%,352px) minmax(0,1fr); }
+  .workspace .listpanel {
+    --catalog-top:calc(var(--header-height,70px) + 8px);
+    position:sticky; top:var(--catalog-top); align-self:start;
+    max-height:calc(100vh - var(--catalog-top) - 8px);
+    max-height:calc(100dvh - var(--catalog-top) - 8px);
+  }
+  .listpanel .listroot { padding-block:11px; }
+  .listpanel #contestList { flex:0 1 auto; min-height:0; max-height:none; --catalog-row-padding:6px; }
+}
+@media (min-width:701px) and (hover:hover) and (pointer:fine) {
+  .catalog-cycle-viewport { overflow-y:hidden; }
+}
 @media (max-height:500px) {
-  #contestList { --catalog-row-padding:4px; max-height:min(370px,90vh); max-height:min(370px,90svh); }
+  .listpanel #contestList { --catalog-row-padding:4px; }
+}
+@media (max-width:700px) and (max-height:500px) {
+  #contestList { max-height:min(370px,90vh); max-height:min(370px,90svh); }
 }
 
 #contestList { position:relative; }

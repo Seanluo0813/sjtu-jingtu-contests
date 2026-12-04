@@ -13,7 +13,7 @@
   list.after(after);
   let period = 0, signature = '', pinnedId = '', ring = [];
   let exchanging = false, motion = null;
-  let visible = false, hovered = false, touching = false, wakeTimer = 0, frame = 0;
+  let visible = false, touching = false, heldPointer = null, wakeTimer = 0, frame = 0;
 
   function stop() {
     clearTimeout(wakeTimer);
@@ -21,10 +21,11 @@
     frame = 0;
   }
   function mayPlay() {
-    return period && visible && !motion && !exchanging && !reduced.matches && !hovered && !touching &&
-      !viewport.contains(document.activeElement) && !document.hidden && !dialog.open;
+    const focus = document.activeElement;
+    return period && visible && !motion && !exchanging && !reduced.matches && heldPointer === null && !touching &&
+      !(viewport.contains(focus) && focus.matches(':focus-visible')) && !document.hidden && !dialog.open;
   }
-  function playAfter(delay = 1600) {
+  function playAfter(delay = 180) {
     stop();
     if (!mayPlay()) return;
     wakeTimer = setTimeout(() => {
@@ -58,10 +59,12 @@
   }
   function wrap() {
     if (!period) return;
-    const y = viewport.scrollTop;
-    if (y < period - .5 || y >= 2 * period - .5) {
-      const shift = Math.floor((y + .5) / period) - 1;
-      viewport.scrollTop = y - shift * period;
+    // Scroll positions may be rounded even when the matching card bands have fractional heights.
+    const first = Math.round(period);
+    const span = Math.round(2 * period) - first;
+    const offset = viewport.scrollTop - first;
+    if (offset < 0 || offset >= span) {
+      viewport.scrollTop = first + ((offset % span) + span) % span;
     }
   }
   function measure(top) {
@@ -245,22 +248,35 @@
     const id = mirror.dataset.catalogMirrorId;
     window.JingtuRouter.go('#contest/' + encodeURIComponent(id),mirror);
   });
-  viewport.addEventListener('pointerenter', e => {
-    if (e.pointerType !== 'touch') { hovered = true; stop(); }
+  viewport.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || !e.isPrimary || e.button !== 0) return;
+    heldPointer = e.pointerId;
+    stop();
   });
-  viewport.addEventListener('pointerleave', e => {
-    if (e.pointerType !== 'touch') { hovered = false; playAfter(); }
-  });
+  function releasePointer(e) {
+    if (heldPointer !== e.pointerId) return;
+    heldPointer = null;
+    playAfter();
+  }
+  window.addEventListener('pointerup',releasePointer,true);
+  window.addEventListener('pointercancel',releasePointer,true);
   viewport.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
   function releaseTouch(e) {
     touching = e.touches.length > 0;
-    if (!touching) playAfter(4200);
+    if (!touching) playAfter(1100);
   }
   viewport.addEventListener('touchend',releaseTouch,{passive:true});
   viewport.addEventListener('touchcancel',releaseTouch,{passive:true});
-  viewport.addEventListener('wheel',() => playAfter(4200),{passive:true});
-  viewport.addEventListener('focusin',stop);
-  viewport.addEventListener('focusout',() => queueMicrotask(() => playAfter(2500)));
+  viewport.addEventListener('wheel',() => {
+    if (getComputedStyle(viewport).overflowY === 'auto') playAfter(1100);
+  },{passive:true});
+  viewport.addEventListener('focusin',() => playAfter());
+  viewport.addEventListener('focusout',() => queueMicrotask(() => playAfter()));
+  window.addEventListener('blur',() => {
+    if (heldPointer === null && !touching) return;
+    heldPointer = null; touching = false;
+    playAfter();
+  });
   reduced.addEventListener('change', () => playAfter());
   document.addEventListener('visibilitychange', () => playAfter());
   document.addEventListener('close',() => playAfter(),true);

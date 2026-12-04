@@ -45,7 +45,7 @@
     const value = CSS.escape(id);
     return section.querySelectorAll(`a[href="#contest/${value}"],button[data-select="${value}"]`);
   }
-  function focusCatalogCard(id) {
+  function focusCatalogCard(id, previousScroll) {
     const list = document.getElementById('contestList');
     const card = contestControls(list,id)[0];
     if (card) card.focus({preventScroll:true});
@@ -54,6 +54,10 @@
       list.focus({preventScroll:true});
     }
     const panel = list.closest('.listpanel') || list;
+    if (Number.isFinite(previousScroll) && getComputedStyle(panel).position === 'sticky') {
+      window.scrollTo({top:previousScroll,behavior:'instant'});
+      return;
+    }
     const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
     window.scrollBy({top:panel.getBoundingClientRect().top-headerBottom-12,behavior:'instant'});
   }
@@ -126,7 +130,7 @@
     const back = document.querySelector('[data-return-contest]');
     if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
     if (!catalogPick) {
-      if (returningToCatalog) focusCatalogCard(previousOrigin.id);
+      if (returningToCatalog) focusCatalogCard(previousOrigin.id,previousOrigin.scrollY);
       else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
       else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
       else if (activeHash || !initial) {

@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const controls = new WeakMap();
+  const selectIds = ['category', 'grade', 'format', 'calendarYear'];
+  const controls = new Map();
   let openControl = null;
 
   function close(control, restoreFocus = false) {
@@ -35,8 +36,6 @@
     const viewportTop = viewport ? viewport.offsetTop : 0;
     const viewportHeight = viewport ? viewport.height : window.innerHeight;
     const viewportBottom = viewportTop + viewportHeight;
-    const viewportLeft = viewport?.offsetLeft || 0;
-    const viewportWidth = viewport?.width || document.documentElement.clientWidth;
     const triggerRect = control.trigger.getBoundingClientRect();
     const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
     const above = Math.max(0, triggerRect.top - Math.max(viewportTop, headerBottom) - 12);
@@ -45,13 +44,6 @@
     const flip = below < desiredHeight && above > below;
     control.wrapper.classList.toggle('flip-up', flip);
     control.menu.style.maxHeight = `${Math.floor(Math.min(320, viewportHeight * .5, flip ? above : below))}px`;
-    const availableWidth = Math.max(0, viewportWidth - 16);
-    control.menu.style.minWidth = Math.min(availableWidth, Math.max(168, triggerRect.width)) + 'px';
-    control.menu.style.maxWidth = Math.min(availableWidth, Math.max(300, triggerRect.width)) + 'px';
-    const width = control.menu.getBoundingClientRect().width;
-    const anchoredLeft = control.wrapper.closest('.match-output-head, .sectionhead') ? triggerRect.right - width : triggerRect.left;
-    const left = Math.max(viewportLeft + 8, Math.min(anchoredLeft, viewportLeft + viewportWidth - width - 8));
-    control.menu.style.left = (left - control.wrapper.getBoundingClientRect().left) + 'px';
   }
 
   function open(control, edge) {
@@ -83,7 +75,7 @@
 
   function refreshControl(control) {
     const {native, trigger, value, menu, wrapper} = control;
-    const label = native.getAttribute('aria-label') || control.label;
+    const label = native.getAttribute('aria-label') || native.labels?.[0]?.textContent.trim() || native.id;
     const options = Array.from(native.options);
     const signature = JSON.stringify(options.map(option => [
       option.value, option.label, option.disabled || option.parentElement?.disabled || false, option.hidden
@@ -130,16 +122,12 @@
   }
 
   function enhance(native) {
-    const labels = [...native.labels];
-    const label = labels.map(item => item.textContent.trim()).join(' ') || native.id;
     const wrapper = document.createElement('div');
     wrapper.className = 'custom-select';
     wrapper.dataset.selectId = native.id;
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'select-trigger';
-    trigger.id = native.id + '-trigger';
-    for (const item of labels) item.htmlFor = trigger.id;
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-expanded', 'false');
     const value = document.createElement('span');
@@ -174,8 +162,8 @@
     native.tabIndex = -1;
     native.setAttribute('aria-hidden', 'true');
 
-    const control = {native, wrapper, trigger, value, menu, label, items: [], signature: null};
-    controls.set(native, control);
+    const control = {native, wrapper, trigger, value, menu, items: [], signature: null};
+    controls.set(native.id, control);
     refreshControl(control);
     trigger.addEventListener('click', () => openControl === control ? close(control, true) : open(control));
     trigger.addEventListener('keydown', event => {
@@ -213,9 +201,10 @@
   }
 
   function refresh() {
-    if (openControl && !openControl.wrapper.isConnected) close(openControl);
-    document.querySelectorAll('select[id]').forEach(native => {
-      const control = controls.get(native);
+    selectIds.forEach(id => {
+      const native = document.getElementById(id);
+      if (!native) return;
+      const control = controls.get(id);
       if (control) refreshControl(control);
       else enhance(native);
     });

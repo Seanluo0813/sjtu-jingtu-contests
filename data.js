@@ -37,8 +37,7 @@ window.CONTEST_DATA = {
       2023,
       2024,
       2025
-    ],
-    "socialChecked": "2026-12-04"
+    ]
   },
   "contests": [
     {
@@ -50,7 +49,7 @@ window.CONTEST_DATA = {
       "category": "算法编程",
       "summary": "三人协作的限时程序设计比赛，通过编程解决算法题，重点运用数据结构、算法设计与团队分工。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -94,8 +93,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-10-18",
         "status": "partial",
-        "windowText": "武汉站报名截止 2026-10-18 23:59",
-        "note": "武汉站由学校按获配名额报名。其他赛站单独安排。",
+        "windowText": "武汉站：2026-10-18 23:59 截止；起日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "icpc-2026"
@@ -115,14 +114,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -131,186 +130,7 @@ window.CONTEST_DATA = {
           "icpc-2026"
         ],
         "scope": "武汉站，非所有赛站统一日程"
-      },
-      "competitionDates": [
-        {
-          "start": "2026-10-31",
-          "end": "2026-11-01",
-          "label": "第51届亚洲区域赛 · 武汉站",
-          "sourceUrl": "https://icpc.pku.edu.cn/docs/2026-09/bb7392b3bfde45dda21e1975945e63bf.pdf"
-        }
-      ],
-      "suggestedStartYear": 2,
-      "gradeReason": "掌握数据结构后，与两位队友做一次限时模拟。",
-      "searchKeywords": [
-        {
-          "term": "ICPC 武汉站 滚榜",
-          "exampleUrl": "https://www.bilibili.com/video/BV1Dbx46tErV/",
-          "exampleTitle": "2026ICPC武汉区域赛银牌滚榜"
-        },
-        {
-          "term": "ICPC 东亚区总决赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1DaFwzuEyq/",
-          "exampleTitle": "正式赛｜「华为杯」第 50 届 ICPC 国际大学生程序设计竞赛东亚区总决赛"
-        },
-        {
-          "term": "ICPC World Finals",
-          "exampleUrl": "https://www.bilibili.com/video/BV15BaHzUEMk/",
-          "exampleTitle": "WF全球所有队伍一览【2025 ICPC World Finals Baku直播切片】"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "2026icpc深圳邀请赛金牌区部分滚榜",
-          "url": "https://www.bilibili.com/video/BV1pCDkBDEYS/",
-          "platform": "哔哩哔哩",
-          "author": "Zheng_iii",
-          "metric": "播放",
-          "count": 381909,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/e15c9c676a33f3d0b98d5d541c7b1082dfe69219.jpg"
-        },
-        {
-          "title": "算法竞赛从了解入坑到快速放弃指南",
-          "url": "https://zhuanlan.zhihu.com/p/29598587",
-          "platform": "知乎",
-          "author": "某科学的CVER",
-          "metric": "赞同",
-          "count": 393,
-          "coverIndex": 1,
-          "imageSource": "https://picx.zhimg.com/v2-708236809dd4cff0930e170382a63973_r.jpg?source=172ae18b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "AI编程已全面碾压人类！2026ICPC亚洲区域赛（西安）",
-          "url": "https://www.bilibili.com/video/BV18unP6LE3q/",
-          "platform": "哔哩哔哩",
-          "author": "小葵花-家里150只KataGo",
-          "metric": "播放",
-          "count": 217315,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/af69542a83aaf2a16f1cf2ee6b95ae8ce909febc.jpg"
-        },
-        {
-          "title": "你的ACM生涯有没有经历过一段很低谷的时候？",
-          "url": "https://www.zhihu.com/question/358217269/answer/914423858",
-          "platform": "知乎",
-          "author": "小羊",
-          "metric": "赞同",
-          "count": 380,
-          "coverIndex": 3,
-          "imageSource": "https://picx.zhimg.com/50/v2-393d01967fe94f8341e75130f0d9abd4_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "编程零基础到 ACM-ICPC 世界总决赛总快要多久？",
-          "url": "https://www.bilibili.com/video/BV1ZZ4SehEBM/",
-          "platform": "哔哩哔哩",
-          "author": "NotOnlySuccess",
-          "metric": "播放",
-          "count": 79300,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/de7f5adde0f7eb571fe07cad2debf1bd0b1d2878.jpg"
-        },
-        {
-          "title": "在 2022 年，学习算法竞赛 for OI / ICPC",
-          "url": "https://zhuanlan.zhihu.com/p/586866182",
-          "platform": "知乎",
-          "author": "ftiasch",
-          "metric": "赞同",
-          "count": 249,
-          "coverIndex": 5,
-          "imageSource": "https://pica.zhimg.com/v2-aa8d3c28985301adea13ec94763c0e4e_r.jpg?source=172ae18b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "【全程中文解说】ACM ICPC World Finals 2018 国际大学生程序设计竞赛全球总决赛",
-          "url": "https://www.bilibili.com/video/BV1Bt411Z7Vj/",
-          "platform": "哔哩哔哩",
-          "author": "爱合奏的CMY",
-          "metric": "播放",
-          "count": 61681,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/avsas_i181015ws15sc7s9cygmi72v4r89pk40_0016.jpg"
-        },
-        {
-          "title": "如何评价ACM ICPC World Final 2018？",
-          "url": "https://www.zhihu.com/question/67045378/answer/370906710",
-          "platform": "知乎",
-          "author": "燕园飞雪",
-          "metric": "赞同",
-          "count": 71,
-          "coverIndex": 7,
-          "imageSource": "https://pic1.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "嘉心糖开箱ICPC亚洲区域赛奖牌",
-          "url": "https://www.bilibili.com/video/BV1sQ4y1i7qc/",
-          "platform": "哔哩哔哩",
-          "author": "机房冒火",
-          "metric": "播放",
-          "count": 47177,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/8044b8343f874f33b9956b2e03ac3362c8d4cf1c.jpg"
-        },
-        {
-          "title": "如何评价ACM ICPC World Final 2018？",
-          "url": "https://www.zhihu.com/question/67045378/answer/370445073",
-          "platform": "知乎",
-          "author": "黄文瀚",
-          "metric": "赞同",
-          "count": 57,
-          "coverIndex": 9,
-          "imageSource": "https://pic1.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【中文解说-现场直播完整版】2019-ACM国际大学生程序设计竞赛-全球总决赛（2019 ACM/ICPC World Finals）",
-          "url": "https://www.bilibili.com/video/BV1Nb41137e4/",
-          "platform": "哔哩哔哩",
-          "author": "我不是domeya君",
-          "metric": "播放",
-          "count": 44050,
-          "coverIndex": 10,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f2b04b3a2715081691a44324b09910c6aada5f40.jpg"
-        },
-        {
-          "title": "获得ACM ICPC Regional银牌是一种什么样的体验？",
-          "url": "https://www.zhihu.com/question/26804170/answer/34086964",
-          "platform": "知乎",
-          "author": "李冠一",
-          "metric": "赞同",
-          "count": 44,
-          "coverIndex": 11,
-          "imageSource": "https://picx.zhimg.com/50/0c4623374de0f5e2a86ebd250e52ba74_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2024上海icpc金牌滚榜实录",
-          "url": "https://www.bilibili.com/video/BV1eg4y1m7jH/",
-          "platform": "哔哩哔哩",
-          "author": "fieldchaser",
-          "metric": "播放",
-          "count": 36884,
-          "coverIndex": 12,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/da826cc24e99724c54144072103a8aeb9a78fc4a.jpg"
-        },
-        {
-          "title": "获得ACM ICPC Regional银牌是一种什么样的体验？",
-          "url": "https://www.zhihu.com/question/26804170/answer/34097455",
-          "platform": "知乎",
-          "author": "kid177",
-          "metric": "赞同",
-          "count": 42,
-          "coverIndex": 13,
-          "imageSource": "https://pic1.zhimg.com/50/cf949eef6_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "ICPC WF 2023 滚榜颁奖   PKU夺冠！",
-          "url": "https://www.bilibili.com/video/BV18Z421e7Rm/",
-          "platform": "哔哩哔哩",
-          "author": "TownYan",
-          "metric": "播放",
-          "count": 34972,
-          "coverIndex": 14,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0e24ef6f7527e915d48697c2eaf7288154502071.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "cumcm",
@@ -321,7 +141,7 @@ window.CONTEST_DATA = {
       "category": "数据智能",
       "summary": "将实际问题转化为数学模型，用编程、数据分析和数值计算求解，并用论文解释假设、方法与结果。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -370,8 +190,8 @@ window.CONTEST_DATA = {
         "start": "2026-05-01",
         "end": "2026-09-07",
         "status": "complete",
-        "windowText": "2026-05-01 09:00 至 2026-09-07 20:00",
-        "note": "学校先取得报名账号，再组织同校学生组队。",
+        "windowText": "2026-05-01 09:00 至 09-07 20:00；学校需先取得账号",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "cumcm-readable-2026",
@@ -392,7 +212,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         },
         {
           "id": "cumcm-eligible-2026",
@@ -405,14 +225,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -422,131 +242,7 @@ window.CONTEST_DATA = {
           "cumcm-eligible-2026"
         ],
         "scope": "本科组"
-      },
-      "competitionDates": [
-        {
-          "start": "2026-09-10",
-          "end": "2026-09-13",
-          "label": "全国赛 · 9月10日18:00至13日20:00",
-          "sourceUrl": "https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf"
-        }
-      ],
-      "suggestedStartYear": 1,
-      "gradeReason": "先复现一份往届模型，再和队友分工完成程序与报告。",
-      "searchKeywords": [
-        {
-          "term": "数学建模国赛 赛题讲评",
-          "exampleUrl": "https://www.bilibili.com/video/BV1QW4y1n7wt/",
-          "exampleTitle": "赛题讲评：2012D 机器人避障问题讲评"
-        },
-        {
-          "term": "全国大学生数学建模竞赛 优秀论文",
-          "exampleUrl": "https://www.bilibili.com/video/BV1AU4y1v7SE/",
-          "exampleTitle": "国赛必看！全国大学生数学建模竞赛历年优秀论文精讲"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "数学建模清风——论文写作方法教程（国赛和美赛）",
-          "url": "https://www.bilibili.com/video/BV1Na411w7c2/",
-          "platform": "哔哩哔哩",
-          "author": "数学建模学习交流",
-          "metric": "播放",
-          "count": 1531679,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/79b6c7e551b464f6004b1ac11b771077257b6e0a.jpg"
-        },
-        {
-          "title": "数学建模建模过程中的各种数学符号怎么打出来？",
-          "url": "https://www.zhihu.com/question/418534783/answer/2496949195",
-          "platform": "知乎",
-          "author": "离衡",
-          "metric": "赞同",
-          "count": 43,
-          "coverIndex": 1,
-          "imageSource": "https://pic1.zhimg.com/v2-37a0ba5fbff630e26247196e380d6590_l.jpg?source=57bf9c9b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "国赛参赛指南！2024年高教社杯全国大学生数学建模竞赛",
-          "url": "https://blog.csdn.net/jianmozhongge/article/details/141362987",
-          "platform": "CSDN",
-          "author": "2026美赛数学建模",
-          "metric": "阅读",
-          "count": 12485,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/default.jpg!1"
-        },
-        {
-          "title": "【数学建模模型算法速成】数模竞赛喂饭级（Matlab+Python）自学教程！数学建模国赛美赛模型、算法、编程必看",
-          "url": "https://www.bilibili.com/video/BV1NRtBzMETm/",
-          "platform": "哔哩哔哩",
-          "author": "数模加油站",
-          "metric": "播放",
-          "count": 1175393,
-          "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/18a339ff9d5b8dcfd3796a9d6fd23ff5ca3ffa44.jpg"
-        },
-        {
-          "title": "历年的数学建模国赛论文在哪里下载？",
-          "url": "https://www.zhihu.com/question/465598033/answer/1945754618",
-          "platform": "知乎",
-          "author": "我有一个创业梦",
-          "metric": "赞同",
-          "count": 32,
-          "coverIndex": 4,
-          "imageSource": "https://picx.zhimg.com/v2-6f692b35d12c3a8f9f880fe0c18122e0_l.jpg?source=57bf9c9b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "2022数学建模国赛三天参赛全记录vlog",
-          "url": "https://www.bilibili.com/video/BV1tG4y1B7Ji/",
-          "platform": "哔哩哔哩",
-          "author": "茉莉雨sunny",
-          "metric": "播放",
-          "count": 381066,
-          "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/9a1eb7cba69884683a8b292bd55dc197bd9e55e1.jpg"
-        },
-        {
-          "title": "数学建模：优秀论文，学习笔记、常用算法",
-          "url": "https://zhuanlan.zhihu.com/p/403158622",
-          "platform": "知乎",
-          "author": "我有一个创业梦",
-          "metric": "赞同",
-          "count": 30,
-          "coverIndex": 6,
-          "imageSource": "https://pic1.zhimg.com/v2-6f692b35d12c3a8f9f880fe0c18122e0_l.jpg?source=57bf9c9b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "国赛必看！2026数学建模国赛零基础获奖速成！国赛全流程讲解，国赛入门、算法模型、写作排版、AI工具、获奖技巧等一站式教学，超多干货！零基础也能理清备赛逻辑！",
-          "url": "https://www.bilibili.com/video/BV1bE7G68Err/",
-          "platform": "哔哩哔哩",
-          "author": "数学建模老哥",
-          "metric": "播放",
-          "count": 372418,
-          "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b4ceb407e367da3593c4b55af1091e2f9c8d246f.jpg"
-        },
-        {
-          "title": "【2022数学建模国赛】四天全过程记录（b题）",
-          "url": "https://www.bilibili.com/video/BV1iG411A7Zw/",
-          "platform": "哔哩哔哩",
-          "author": "笑点滴的姜鸽",
-          "metric": "播放",
-          "count": 303984,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a1a5c432e691bdf4afb7fc5b6a2cd0b79d507b7f.jpg"
-        },
-        {
-          "title": "【数模国赛必看干货】三天速成数学建模国赛国奖全攻略（建模手/编程手/论文手三天学习计划）！！！！",
-          "url": "https://www.bilibili.com/video/BV14M4m1y77t/",
-          "platform": "哔哩哔哩",
-          "author": "数模加油站",
-          "metric": "播放",
-          "count": 242739,
-          "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/3b212283e2f16901c0ae8f0eee4aca24a8376b94.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "nuedc",
@@ -557,7 +253,7 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "2026年设置专题竞赛；计算机专业可关注嵌入式人工智能方向，将算法部署到软硬件系统中验证。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -566,7 +262,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "高校学生经赛区初赛选拔、邀请参加专题复赛；具体组别资格按专题章程。",
       "teamFormat": "团队",
-      "teamSize": "组队人数见各专题章程",
+      "teamSize": "按专题规则；统一人数未核实",
       "deliveryMode": "初赛选拔＋邀请复赛",
       "courses": [
         "数字逻辑",
@@ -607,8 +303,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "2026 年举办嵌入式人工智能、模拟电子系统、信息科技前沿专题竞赛。各专题分别选拔。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "2026为专题竞赛，不套用奇数年全国综合赛的报名日期或赛制。",
         "months": [],
         "sourceIds": [
           "nuedc-2026"
@@ -628,14 +324,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -644,113 +340,7 @@ window.CONTEST_DATA = {
           "nuedc-2026"
         ],
         "scope": "嵌入式人工智能、模拟电子系统、信息科技前沿专题"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "学过数字电路后，尝试在限定时间内完成测量与联调。",
-      "searchKeywords": [
-        {
-          "term": "英特尔杯 嵌入式AI专题赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1UW4y1q7wx/",
-          "exampleTitle": "2022年全国大学生电子设计竞赛英特尔杯嵌入式系统设计专题邀请赛参赛作品"
-        },
-        {
-          "term": "TI杯 模拟电子系统设计专题赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1RbSXYqEAb/",
-          "exampleTitle": "极限40小时，披荆斩棘！2024年 TI 杯模拟电子系统设计专题赛助梦想起航"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "极限40小时，披荆斩棘！2024年 TI 杯模拟电子系统设计专题赛助梦想起航",
-          "url": "https://www.bilibili.com/video/BV1RbSXYqEAb/",
-          "platform": "哔哩哔哩",
-          "author": "德州仪器",
-          "metric": "播放",
-          "count": 407063,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/dc663ddbb3697d02f094885d24f8787ea0e05a90.jpg"
-        },
-        {
-          "title": "【2020年“TI杯”模拟电子系统设计专题邀请赛回顾——D题：目标跟踪系统（全国二等奖）】",
-          "url": "https://blog.csdn.net/qq_44897194/article/details/108772168",
-          "platform": "CSDN",
-          "author": "默默无闻小菜鸡",
-          "metric": "阅读",
-          "count": 17978,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/3d07aed4b86f4322a788ab5f665a1bd0_qq_44897194.jpg!1"
-        },
-        {
-          "title": "【全国大学生电子设计竞赛 】2022 年TI 杯模拟电子系统设计邀请赛",
-          "url": "https://www.bilibili.com/video/BV1St4y1J78r/",
-          "platform": "哔哩哔哩",
-          "author": "央木-",
-          "metric": "播放",
-          "count": 15008,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d597aa1e1e56b90f0f92d59d9f4781d3487f9c2a.jpg"
-        },
-        {
-          "title": "2022年全国大学生电子设计竞赛—TI杯模拟电子系统设计专题邀请赛X题",
-          "url": "https://blog.csdn.net/weixin_53877178/article/details/126445901",
-          "platform": "CSDN",
-          "author": "演员的必备修养",
-          "metric": "阅读",
-          "count": 12764,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/cead43a8ec6b486bb670af8d8535f7a9_weixin_53877178.jpg!1"
-        },
-        {
-          "title": "开源：李萨如（Lissajous）图形演示装置（X 题），2022电赛2022年全国大学生电子设计竞赛— TI杯模拟电子系统设计专题邀请赛 电赛培训 利萨如图形",
-          "url": "https://www.bilibili.com/video/BV1oG411G7Hq/",
-          "platform": "哔哩哔哩",
-          "author": "唐老师讲电赛",
-          "metric": "播放",
-          "count": 7286,
-          "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/74b7576debb7c6c639f79fc7228f8de9212be3aa.jpg"
-        },
-        {
-          "title": "2026全国大学生电子设计竞赛·TI杯模拟电子系统设计专题赛完美收官！",
-          "url": "https://www.bilibili.com/video/BV16C4b6SEpH/",
-          "platform": "哔哩哔哩",
-          "author": "德州仪器",
-          "metric": "播放",
-          "count": 5277,
-          "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/a0e85e79430c8f3ecbc4c84482cbcf3d24ef39e9.jpg"
-        },
-        {
-          "title": "2022年TI杯全国大学生电子设计竞赛模拟电子系统设计专题邀请赛完美收官",
-          "url": "https://www.bilibili.com/video/BV1a84y157gU/",
-          "platform": "哔哩哔哩",
-          "author": "全国大学生电赛培训网",
-          "metric": "播放",
-          "count": 4719,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f1e5604020aff8775f44089894d896a2a25a362b.jpg"
-        },
-        {
-          "title": "2024年TI电赛赛题解析 | 全国大学生电子设计竞赛赛区赛及模拟电子系统设计专题赛(TI杯) 赛题解析与技术交流研讨会 | 视频转载至电赛论坛仅限学习用途",
-          "url": "https://www.bilibili.com/video/BV1TE2MYdEut/",
-          "platform": "哔哩哔哩",
-          "author": "无名创新",
-          "metric": "播放",
-          "count": 3751,
-          "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f3d94f3f8426e61190629e51ee774fc60d9c665c.jpg"
-        },
-        {
-          "title": "2022年全国大学生电子设计竞赛英特尔杯嵌入式系统设计专题邀请赛参赛作品",
-          "url": "https://www.bilibili.com/video/BV1UW4y1q7wx/",
-          "platform": "哔哩哔哩",
-          "author": "风之徐",
-          "metric": "播放",
-          "count": 3259,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/be2cf1ab9e15f166b8aeaf3500538b8a4a264d4e.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "smartcar",
@@ -761,7 +351,7 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "编写感知、决策与控制程序，让智能小车自主完成赛道任务，适合练习嵌入式开发和计算机视觉。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -804,8 +394,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-06-20",
         "status": "partial",
-        "windowText": "官网报名截止 2026-06-20",
-        "note": "沈阳工业大学参赛队还须同步完成校内报名，由指导教师审核。",
+        "windowText": "通知列示官网报名截至2026-06-20；起日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "smartcar-2026"
@@ -825,14 +415,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -841,131 +431,7 @@ window.CONTEST_DATA = {
           "smartcar-2026"
         ],
         "scope": "竞速赛；学校通知所列赛道"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "从传感器读数与闭环控制入手，逐步调试整车。",
-      "competitionDates": [
-        {
-          "start": "2026-08-21",
-          "end": "2026-08-23",
-          "label": "主赛道全国总决赛 · 安徽大学",
-          "sourceUrl": "https://www.ahu.edu.cn/2026/0903/c15129a399674/page.htm"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "智能车竞赛 疯狂电路组",
-          "exampleUrl": "https://www.bilibili.com/video/BV1c297BWEzb/",
-          "exampleTitle": "【摄像头&光电管·闪电鼠N车模】21届全国大学生智能车竞赛---疯狂电路组方案验证"
-        },
-        {
-          "term": "智能车竞赛 Robotaxi",
-          "exampleUrl": "https://www.bilibili.com/video/BV1yLLU6nEpm/",
-          "exampleTitle": "2026全国大学生智能车竞赛-创意赛（智慧城市Robotaxi挑战赛）演示视频"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "大学生智能车竞赛-为什么总有人比赛磕头？？",
-          "url": "https://www.bilibili.com/video/BV1Gz421i78P/",
-          "platform": "哔哩哔哩",
-          "author": "全国中小学生科创指南",
-          "metric": "播放",
-          "count": 1163460,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/0b31aae2b888b7c8b70672e1504b5951cc467a99.jpg"
-        },
-        {
-          "title": "如何评价恩智浦杯（原飞思卡尔杯）全国大学生智能车竞赛？",
-          "url": "https://www.zhihu.com/question/340268585/answer/786671341",
-          "platform": "知乎",
-          "author": "知行合一",
-          "metric": "赞同",
-          "count": 7,
-          "coverIndex": 1,
-          "imageSource": "https://pica.zhimg.com/50/v2-abd0fb2bfde13d3a0ed0f84c64de1207_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "第二十一届全国大学生智能汽车竞赛比赛规则",
-          "url": "https://blog.csdn.net/zhuoqingjoking97298/article/details/154598625",
-          "platform": "CSDN",
-          "author": "卓晴",
-          "metric": "阅读",
-          "count": 469193,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/708f806461cb4ec8b379f1a6c9d1ee35_zhuoqingjoking97298.jpg!1"
-        },
-        {
-          "title": "智能车竞赛上大学生磕头是什么操作 看完这个视频你就明白了",
-          "url": "https://www.bilibili.com/video/BV1JD2zYNEkB/",
-          "platform": "哔哩哔哩",
-          "author": "大滑稽游戏解说",
-          "metric": "播放",
-          "count": 524992,
-          "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/f74dd31088ed754074ca961819da1c97eb4a24b8.jpg"
-        },
-        {
-          "title": "第二十届全国大学生智能汽车竞赛 视觉组比赛细则",
-          "url": "https://blog.csdn.net/zhuoqingjoking97298/article/details/143926993",
-          "platform": "CSDN",
-          "author": "卓晴",
-          "metric": "阅读",
-          "count": 44575,
-          "coverIndex": 4,
-          "imageSource": "https://profile-avatar.csdnimg.cn/708f806461cb4ec8b379f1a6c9d1ee35_zhuoqingjoking97298.jpg!1"
-        },
-        {
-          "title": "全国冠军！快到模糊！第十六届智能车某冠军车珍贵影像史料（第一视角）",
-          "url": "https://www.bilibili.com/video/BV1sR4y1F7NZ/",
-          "platform": "哔哩哔哩",
-          "author": "莫匹i",
-          "metric": "播放",
-          "count": 418834,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/60fb7b77269dceb523a86ec2bdd67abb43179f89.jpg"
-        },
-        {
-          "title": "全国大学生智能车山东赛区电磁组第一名",
-          "url": "https://www.bilibili.com/video/BV16zeReeEAE/",
-          "platform": "哔哩哔哩",
-          "author": "拾三夜",
-          "metric": "播放",
-          "count": 360828,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/575b69f61b6e05790be548e46729dbc913d29419.jpg"
-        },
-        {
-          "title": "大学生智能车竞赛PK现场 “哇”声一片，果然好厉害。",
-          "url": "https://www.bilibili.com/video/BV1jN411e7iU/",
-          "platform": "哔哩哔哩",
-          "author": "中国青年报",
-          "metric": "播放",
-          "count": 239599,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/ee450faa58fc4ee3da7011fa5324dce7dee627de.jpg"
-        },
-        {
-          "title": "直击现场！哈工大学子在第十九届全国大学生智能汽车竞赛中获7项全国一等奖，一等奖数量并列全国高校第一。",
-          "url": "https://www.bilibili.com/video/BV1TWs7eUEjZ/",
-          "platform": "哔哩哔哩",
-          "author": "哈尔滨工业大学",
-          "metric": "播放",
-          "count": 172019,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/bec4d7f53735acf7e389dc275c13b11623d4e582.jpg"
-        },
-        {
-          "title": "【高能时刻】冠军队伍跑多快？翻车多生猛？第十四届全国大学生“恩智浦杯” 智能汽车竞赛总决赛",
-          "url": "https://www.bilibili.com/video/BV1dJ41137gM/",
-          "platform": "哔哩哔哩",
-          "author": "达尔闻",
-          "metric": "播放",
-          "count": 28532,
-          "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/99aedb7149351af7156a7c63f84aef5b93e9b97e.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "robomaster",
@@ -976,16 +442,16 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "高校团队开发并调试对抗机器人，计算机专业主要参与视觉识别、通信、控制软件和自主决策。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
         4
       ],
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
-      "eligibility": "高校战队须通过组委会的技术考核。",
+      "eligibility": "高校战队，经组委会技术考核；本页不采用官网当前2027赛季资格。",
       "teamFormat": "团队",
-      "teamSize": "高校战队",
+      "teamSize": "高校战队；当届人数上限未核实",
       "deliveryMode": "技术考核与机器人对抗",
       "courses": [
         "嵌入式系统",
@@ -1024,8 +490,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "2026 赛季的完整形态考核通知列有战队技术考核要求。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "已核到2026完整形态考核通知；2026报名起止日、人数细则未核实，不移植2027规则。",
         "months": [],
         "sourceIds": [
           "robomaster-2026"
@@ -1045,14 +511,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -1061,121 +527,7 @@ window.CONTEST_DATA = {
           "robomaster-2026"
         ],
         "scope": "RMUC 2026"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "适合已有单模块经验后，进入战队参与软硬件联调。",
-      "competitionDates": [
-        {
-          "start": "2026-05-29",
-          "end": "2026-06-02",
-          "label": "超级对抗赛北部区域赛 · 沈阳",
-          "sourceUrl": "https://neunews.neu.edu.cn/info/1002/976971.htm"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "RMUC 区域赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1viLj62Ecu/",
-          "exampleTitle": "南部第82场 全国赛名额争夺 南华大学2:1深圳技术大学 | RMUC2026区域赛"
-        },
-        {
-          "term": "RoboMaster 超级对抗赛 总决赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1nmMB6PECa/",
-          "exampleTitle": "全国赛 第十八场 哈尔滨工业大学（深圳）南工骁鹰战队 VS 西安交通大学 笃行战队 RoboMaster 2026 超级对抗赛 全国总决赛"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第18场 浙江大学 Hello World 战队 vs 上海工程技术大学 木鸢Birdiebot 战队 RoboMaster 2024 超级对抗赛 东部赛区",
-          "url": "https://www.bilibili.com/video/BV14f421m7ea/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 458999,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0f79c19bd88414ea30955080f43aef699900d5cc.png"
-        },
-        {
-          "title": "Robomaster机甲大师赛的奖状含金量高吗？",
-          "url": "https://www.zhihu.com/question/341808333/answer/3245929537",
-          "platform": "知乎",
-          "author": "追光几何",
-          "metric": "赞同",
-          "count": 110,
-          "coverIndex": 1,
-          "imageSource": "https://pica.zhimg.com/v2-32fabb85065dd74bc877573a79a395c9_l.jpg?source=57bf9c9b&consumer=ZHI_MENG"
-        },
-        {
-          "title": "开学想进robomaster战队，规则笔记",
-          "url": "https://blog.csdn.net/2401_84444731/article/details/150347111",
-          "platform": "CSDN",
-          "author": "没头脑的男大",
-          "metric": "阅读",
-          "count": 1876,
-          "coverIndex": 2,
-          "imageSource": "https://i-avatar.csdnimg.cn/4f0f52df1fe74ea89b290cbb9113e0e3_2401_84444731.jpg!1"
-        },
-        {
-          "title": "第67场 上海交通大学 交龙 战队 vs  广东工业大学 DynamicX 战队 RoboMaster 2024 超级对抗赛 东部赛区",
-          "url": "https://www.bilibili.com/video/BV1Vn4y1o7fS/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 455512,
-          "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/b227ecb13b10d3ad73d32cdac3a7324b907c0f66.jpg"
-        },
-        {
-          "title": "01Robomaster超级对抗赛规则",
-          "url": "https://blog.csdn.net/2401_86475221/article/details/150101120",
-          "platform": "CSDN",
-          "author": "逢考必过@k",
-          "metric": "阅读",
-          "count": 1379,
-          "coverIndex": 4,
-          "imageSource": "https://i-avatar.csdnimg.cn/5334113ad57e4902a8b613c81e7e6d55_2401_86475221.jpg!1"
-        },
-        {
-          "title": "第17场 山东理工大学 齐奇 战队 vs 天津大学 北洋机甲 战队 RoboMaster 2024 超级对抗赛 东部赛区",
-          "url": "https://www.bilibili.com/video/BV1hJ4m1A7CJ/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 390682,
-          "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/20a87328bdda5f7459334e8d0ed5107ddeacd510.png"
-        },
-        {
-          "title": "第11场 南京航空航天大学 长空御风 战队 vs  国防科技大学 军临 战队 RoboMaster 2024 超级对抗赛 南部赛区",
-          "url": "https://www.bilibili.com/video/BV1bT421i7w8/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 262283,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/54cf094e69ac81275333347fdd50faf5139e8b16.jpg"
-        },
-        {
-          "title": "第50场 国防科技大学 军临 战队 vs  桂林电子科技大学 Evolution 战队 RoboMaster 2024 超级对抗赛 南部赛区",
-          "url": "https://www.bilibili.com/video/BV1Nz421Y7Bm/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 229101,
-          "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/962f9a0c31996fff9f049500bb1d3e97acb81295.jpg"
-        },
-        {
-          "title": "RMUC 2024 机甲大师超级对抗赛 · 规则视频",
-          "url": "https://www.bilibili.com/video/BV1ZC411j7xV/",
-          "platform": "哔哩哔哩",
-          "author": "RoboMaster机甲大师",
-          "metric": "播放",
-          "count": 181723,
-          "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/c21a43bb21d0e506023b00b00f40a143eabd6c1a.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "computer-design",
@@ -1186,7 +538,7 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "围绕软件、数据应用、人工智能等方向制作计算机作品，综合展示程序实现、系统设计与应用表达。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -1235,8 +587,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-05-30",
         "status": "partial",
-        "windowText": "国赛入围信息填报截止 2026-05-30",
-        "note": "省赛入围后填报国赛信息。校赛、省赛的报名时间分别查学校和赛区通知。",
+        "windowText": "入围国赛后信息填报核查：2026-05-30 截止",
+        "note": "该日期是省赛入围后的国赛填报截止；不代表各校/省初始报名截止。",
         "months": [],
         "sourceIds": [
           "computer-design-2026"
@@ -1256,14 +608,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -1272,171 +624,7 @@ window.CONTEST_DATA = {
           "computer-design-2026"
         ],
         "scope": "软件、数据应用、AI、物联网与数字媒体相关赛道"
-      },
-      "suggestedStartYear": 1,
-      "gradeReason": "从一个小作品入手，练习功能实现与现场演示。",
-      "competitionDates": [
-        {
-          "start": "2026-08-11",
-          "end": "2026-08-15",
-          "label": "软件应用与开发类全国决赛 · 青岛农业大学",
-          "sourceUrl": "https://news.qau.edu.cn/content/zonghe/19ac4c8f99b84c9baf6e4550306f18ed"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "计算机设计大赛 软件应用与开发",
-          "exampleUrl": "https://www.bilibili.com/video/BV11u4y1W7ym/",
-          "exampleTitle": "2023年中国大学生计算机设计大赛（软件应用与开发赛道国三）作品答辩视频"
-        },
-        {
-          "term": "计算机设计大赛 信息可视化",
-          "exampleUrl": "https://www.bilibili.com/video/BV1RM4m1D72D/",
-          "exampleTitle": "遗梦寻踪——非物质文化遗产的数据可视化[中国大学生计算机设计大赛-信息可视化设计]"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "《药寻》计算机设计大赛作品（省一，已入围国赛）",
-          "url": "https://www.bilibili.com/video/BV1SM4y1e73B/",
-          "platform": "哔哩哔哩",
-          "author": "半身下水的猫",
-          "metric": "播放",
-          "count": 231529,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/85ef23192263b82b2109f47566e220d425543531.jpg"
-        },
-        {
-          "title": "大家怎么看中国大学生计算机设计大赛？",
-          "url": "https://www.zhihu.com/question/58943660/answer/214129598",
-          "platform": "知乎",
-          "author": "舟洲粥",
-          "metric": "赞同",
-          "count": 24,
-          "coverIndex": 1,
-          "imageSource": "https://pica.zhimg.com/50/v2-dffb3f60849f9ba5664bb9d4131ed786_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【中国大学生计算机设计大赛】国二省一备赛心得经验分享",
-          "url": "https://blog.csdn.net/qq_58035032/article/details/131925460",
-          "platform": "CSDN",
-          "author": "微风撞见云",
-          "metric": "阅读",
-          "count": 18717,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/8b8f8b3cb3f3402ea0062976f12fb24d_qq_58035032.jpg!1"
-        },
-        {
-          "title": "中国大学生计算机设计大赛国家一等奖（微课）参赛作品",
-          "url": "https://www.bilibili.com/video/BV17C41187GD/",
-          "platform": "哔哩哔哩",
-          "author": "Violet不走弯路",
-          "metric": "播放",
-          "count": 186638,
-          "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/9a23f94b69c35712013dd120c84a58dbe6aa3ac0.png"
-        },
-        {
-          "title": "大家怎么看中国大学生计算机设计大赛？",
-          "url": "https://www.zhihu.com/question/58943660/answer/342115776",
-          "platform": "知乎",
-          "author": "郭若冰",
-          "metric": "赞同",
-          "count": 6,
-          "coverIndex": 4,
-          "imageSource": "https://picx.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "中国大学生计算机设计大赛--软件应用与开发类--经验总结",
-          "url": "https://blog.csdn.net/search_129_hr/article/details/125041830",
-          "platform": "CSDN",
-          "author": "HenrySmale",
-          "metric": "阅读",
-          "count": 15449,
-          "coverIndex": 5,
-          "imageSource": "https://profile-avatar.csdnimg.cn/27f3c13a707743da98d4209cad090b65_search_129_hr.jpg!1"
-        },
-        {
-          "title": "中国大学生计算机设计大赛省一作品展示",
-          "url": "https://www.bilibili.com/video/BV1f2jGz4EYN/",
-          "platform": "哔哩哔哩",
-          "author": "游戏蛋蛋哥",
-          "metric": "播放",
-          "count": 82715,
-          "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6709e14010ea8d5db4a4a9b5b8701324d96c7640.jpg"
-        },
-        {
-          "title": "大家怎么看中国大学生计算机设计大赛？",
-          "url": "https://www.zhihu.com/question/58943660/answer/2009611427",
-          "platform": "知乎",
-          "author": "解忧杂货铺",
-          "metric": "赞同",
-          "count": 4,
-          "coverIndex": 7,
-          "imageSource": "https://pica.zhimg.com/50/v2-1502d5d1abff7ac450c5c66f5ff9acaa_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "中国大学生计算机设计大赛—人工智能实践赛赛道—赛后感想",
-          "url": "https://blog.csdn.net/newxiaoou/article/details/135511344",
-          "platform": "CSDN",
-          "author": "我药打十个",
-          "metric": "阅读",
-          "count": 14582,
-          "coverIndex": 8,
-          "imageSource": "https://profile-avatar.csdnimg.cn/abe9c040c1eb4480a506912d885e7127_newxiaoou.jpg!1"
-        },
-        {
-          "title": "2022年中国大学生计算机设计大赛国赛优秀作品点评（微课与教学辅助&数媒静态设计专业组）【AI字幕】",
-          "url": "https://www.bilibili.com/video/BV1SS4y1t7ty/",
-          "platform": "哔哩哔哩",
-          "author": "未来马良",
-          "metric": "播放",
-          "count": 66021,
-          "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1d1a1a44ec5556cf71df490bb4306e270f20a794.jpg"
-        },
-        {
-          "title": "中国大学生计算机设计大赛—软件应用与开发赛道—赛后感想",
-          "url": "https://blog.csdn.net/newxiaoou/article/details/137373550",
-          "platform": "CSDN",
-          "author": "我药打十个",
-          "metric": "阅读",
-          "count": 8000,
-          "coverIndex": 10,
-          "imageSource": "https://profile-avatar.csdnimg.cn/abe9c040c1eb4480a506912d885e7127_newxiaoou.jpg!1"
-        },
-        {
-          "title": "《寻 · 春》| 2022中国大学生计算机设计大赛获奖作品（数媒动画专业组）",
-          "url": "https://www.bilibili.com/video/BV1U14y147vM/",
-          "platform": "哔哩哔哩",
-          "author": "岱川攸鱼",
-          "metric": "播放",
-          "count": 64765,
-          "coverIndex": 11,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/11c2c17a387719e201d5abfa8f2b023fa5aae6da.jpg"
-        },
-        {
-          "title": "从省赛被刷到逆袭全国一等奖：中国大学生计算机设计大赛经验分享",
-          "url": "https://www.bilibili.com/video/BV1eT4y1o7kF/",
-          "platform": "哔哩哔哩",
-          "author": "阿尼筱",
-          "metric": "播放",
-          "count": 50575,
-          "coverIndex": 12,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/aa7f5a6b9b2997989f1d9ac3eda5f284ba3babcd.jpg"
-        },
-        {
-          "title": "2024中国大学生计算机设计大赛国家一等奖（微课）参赛作品",
-          "url": "https://www.bilibili.com/video/BV1bK2PYEEay/",
-          "platform": "哔哩哔哩",
-          "author": "芽彤星星",
-          "metric": "播放",
-          "count": 49335,
-          "coverIndex": 13,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/aed8b385b490c2834152c689e01f3a1cb40ade47.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "gplt",
@@ -1447,7 +635,7 @@ window.CONTEST_DATA = {
       "category": "算法编程",
       "summary": "以程序设计题检验基础编码与算法能力，个人作答成绩汇总为团队成绩，适合系统训练解题能力。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -1491,8 +679,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "学校选拔并组队。2026 年比赛日为 4 月 18 日。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "已核实2026-04-18比赛；比赛日不填入报名日期字段。",
         "months": [],
         "sourceIds": [
           "gplt-2026"
@@ -1512,14 +700,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -1528,121 +716,7 @@ window.CONTEST_DATA = {
           "gplt-2026"
         ],
         "scope": "本科生参赛队"
-      },
-      "competitionDates": [
-        {
-          "start": "2026-04-18",
-          "end": "2026-04-18",
-          "label": "第十一届团体程序设计天梯赛",
-          "sourceUrl": "https://ccst.jlu.edu.cn/info/1056/20842.htm"
-        }
-      ],
-      "suggestedStartYear": 1,
-      "gradeReason": "用入门题熟悉编程与计时，再逐步提高题目难度。",
-      "searchKeywords": [
-        {
-          "term": "团体程序设计天梯赛 题解",
-          "exampleUrl": "https://www.bilibili.com/video/BV1WT4y1y74t/",
-          "exampleTitle": "第六届团队程序设计天梯赛全题目解析(讲解+代码)"
-        },
-        {
-          "term": "PTA 天梯赛 L2",
-          "exampleUrl": "https://www.bilibili.com/video/BV1bA411K75e/",
-          "exampleTitle": "【团队程序设计天梯赛】PTA Level 2 题目选讲"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第六届团队程序设计天梯赛全题目解析(讲解+代码)",
-          "url": "https://www.bilibili.com/video/BV1WT4y1y74t/",
-          "platform": "哔哩哔哩",
-          "author": "会功獒的文鸯",
-          "metric": "播放",
-          "count": 34393,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2fa07620d98688bff1213b0e1f2e4b68a1fa5351.png"
-        },
-        {
-          "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
-          "url": "https://www.zhihu.com/question/529574845/answer/2453745729",
-          "platform": "知乎",
-          "author": "whoamiqwq",
-          "metric": "赞同",
-          "count": 31,
-          "coverIndex": 1,
-          "imageSource": "https://picx.zhimg.com/50/v2-25d4ffa692d9036bbdaa25d15e69fabb_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【团队程序设计天梯赛】PTA Level 2 题目选讲",
-          "url": "https://www.bilibili.com/video/BV1bA411K75e/",
-          "platform": "哔哩哔哩",
-          "author": "小冰爱吃盐",
-          "metric": "播放",
-          "count": 16355,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/3761ec47351a9de7cafd0c029b8e3dbd6829e00c.png"
-        },
-        {
-          "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
-          "url": "https://www.zhihu.com/question/529574845/answer/2453770929",
-          "platform": "知乎",
-          "author": "Rinnolo",
-          "metric": "赞同",
-          "count": 26,
-          "coverIndex": 3,
-          "imageSource": "https://picx.zhimg.com/50/v2-9a46b6a3ea238031eb0719b4f01dc4e6_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【团队程序设计天梯赛】考前小技巧 | 个人国二经验分享 | PTA Tips",
-          "url": "https://www.bilibili.com/video/BV1nf4y1s7A5/",
-          "platform": "哔哩哔哩",
-          "author": "小冰爱吃盐",
-          "metric": "播放",
-          "count": 16329,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/beb06a3e80ae521f74518251d9a2ab263d9d546b.png"
-        },
-        {
-          "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
-          "url": "https://www.zhihu.com/question/529574845/answer/2453751552",
-          "platform": "知乎",
-          "author": "geruome",
-          "metric": "赞同",
-          "count": 11,
-          "coverIndex": 5,
-          "imageSource": "https://picx.zhimg.com/50/v2-06ded52bab7ceb89d3a4be26b4b95f97_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "PAT《团体设计天梯赛》2021年",
-          "url": "https://www.bilibili.com/video/BV1LK4y1d7tV/",
-          "platform": "哔哩哔哩",
-          "author": "大雪菜",
-          "metric": "播放",
-          "count": 12577,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/cbe190d4e50c40231d9d5735ba32edc5b00c99ee.jpg"
-        },
-        {
-          "title": "团体程序设计天梯赛——部分题目讲解——Part1",
-          "url": "https://www.bilibili.com/video/BV12T411a7G9/",
-          "platform": "哔哩哔哩",
-          "author": "Real_PotremZ",
-          "metric": "播放",
-          "count": 8327,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/7c5cbf3588acb48be918d8b516a15365da495477.png"
-        },
-        {
-          "title": "2025年团体程序设计天梯赛——总决赛题解",
-          "url": "https://www.bilibili.com/video/BV1TYL7zUEAC/",
-          "platform": "哔哩哔哩",
-          "author": "aigorithm",
-          "metric": "播放",
-          "count": 8033,
-          "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/2ab08919d333e7c6ec712eef19ca9ff90178cca9.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "lanqiao",
@@ -1653,7 +727,7 @@ window.CONTEST_DATA = {
       "category": "算法编程",
       "summary": "软件赛以个人编程解题为核心，考查程序设计、数据结构与算法，适合按知识点逐步积累训练。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -1697,8 +771,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "指南原定 2025-12-15 截止，最终截止日尚待确认",
-        "note": "参赛院校审核报名。软件赛和电子赛的初始报名安排见第十七届报名指南。",
+        "windowText": "2026届通知的最初报名截止为2025-12-15；后续延期日期待统一核对",
+        "note": "该指南是2026届软件/电子赛的最初安排；检索到延期信息存在差异，因此不将原截止日作为最终有效窗口。",
         "months": [],
         "sourceIds": [
           "lanqiao-2026"
@@ -1718,14 +792,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -1734,171 +808,7 @@ window.CONTEST_DATA = {
           "lanqiao-2026"
         ],
         "scope": "软件赛与电子赛"
-      },
-      "suggestedStartYear": 1,
-      "gradeReason": "从熟悉的编程语言入手，整理常见题型与测试用例。",
-      "competitionDates": [
-        {
-          "start": "2026-06-06",
-          "end": "2026-06-06",
-          "label": "软件类全国总决赛 · 广西民族大学赛点",
-          "sourceUrl": "https://ai.gxmzu.edu.cn/info/1004/45911.htm"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "蓝桥杯 软件赛 大纲",
-          "exampleUrl": "https://www.bilibili.com/video/BV159yoYuEkx/",
-          "exampleTitle": "【第16届蓝桥杯大赛】软件赛（C/C++、Java、Python）竞赛大纲解读"
-        },
-        {
-          "term": "蓝桥杯 C++B组 省赛真题",
-          "exampleUrl": "https://www.bilibili.com/video/BV1oQd6YRERX/",
-          "exampleTitle": "第16届大学生蓝桥杯C&C++软件赛 省赛B组 真题 详细讲解"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "[蓝桥杯]学会暴力，稳拿省一",
-          "url": "https://www.bilibili.com/video/BV1Qe411J7zc/",
-          "platform": "哔哩哔哩",
-          "author": "Turing_Sheep",
-          "metric": "播放",
-          "count": 431538,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/83afa1972ba052b9b9a54ad906a225ed0a5d966d.jpg"
-        },
-        {
-          "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
-          "url": "https://www.zhihu.com/question/264268699/answer/906813237",
-          "platform": "知乎",
-          "author": "程序猿是理想啊",
-          "metric": "赞同",
-          "count": 694,
-          "coverIndex": 1,
-          "imageSource": "https://pic1.zhimg.com/50/v2-78370f099f7eec9f8843c5de148a882a_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2017第八届蓝桥杯C/C++ B组省赛题解",
-          "url": "https://blog.csdn.net/y1196645376/article/details/69718192",
-          "platform": "CSDN",
-          "author": "YzlCoder",
-          "metric": "阅读",
-          "count": 111181,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/917d1a03eca044e192a42c34d068c6ad_y1196645376.jpg!1"
-        },
-        {
-          "title": "【蓝桥杯4K超清】教程C/C++（基础讲解+算法辅导）备赛攻略/算法学习路线/经验分享，省奖必看。基础语法+高频算法+刷题备考技巧，全程干货，强烈推荐！",
-          "url": "https://www.bilibili.com/video/BV1M1YLePE4u/",
-          "platform": "哔哩哔哩",
-          "author": "-超级小暴龙-",
-          "metric": "播放",
-          "count": 221355,
-          "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f832158ce8a91aea254dffb23bc3f59e4dd94f36.jpg"
-        },
-        {
-          "title": "蓝桥杯全国软件大赛如何？",
-          "url": "https://www.zhihu.com/question/21808873/answer/91403685",
-          "platform": "知乎",
-          "author": "一颗韭菜",
-          "metric": "赞同",
-          "count": 455,
-          "coverIndex": 4,
-          "imageSource": "https://picx.zhimg.com/50/v2-d412f98b92fba0aa98b8eff280f3c5e7_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "蓝桥杯10天冲刺省一Day1-模拟基础",
-          "url": "https://www.bilibili.com/video/BV1oH4y1J7yb/",
-          "platform": "哔哩哔哩",
-          "author": "Dashcoding",
-          "metric": "播放",
-          "count": 194197,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/71f07005df274b836be1201200a88b6116a28c14.jpg"
-        },
-        {
-          "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
-          "url": "https://www.zhihu.com/question/264268699/answer/280420549",
-          "platform": "知乎",
-          "author": "小豆子范德萨",
-          "metric": "赞同",
-          "count": 327,
-          "coverIndex": 6,
-          "imageSource": "https://picx.zhimg.com/50/v2-8b679dd92e44a3989d98294225475829_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【蓝桥杯】只用暴力，稳拿省一（第一期）",
-          "url": "https://www.bilibili.com/video/BV1EU9DYDEpJ/",
-          "platform": "哔哩哔哩",
-          "author": "溶金落梧桐",
-          "metric": "播放",
-          "count": 170004,
-          "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/afdd34a81ff2c162c6b54cae3ca3c2001286adba.jpg"
-        },
-        {
-          "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
-          "url": "https://www.zhihu.com/question/264268699/answer/1688751112",
-          "platform": "知乎",
-          "author": "透过上帝",
-          "metric": "赞同",
-          "count": 83,
-          "coverIndex": 8,
-          "imageSource": "https://picx.zhimg.com/50/v2-e7e12355808e41075cf3ac2c4a99baf5_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "【蓝桥杯】2013年-2018年蓝桥杯C／C++大学C组的省赛真题",
-          "url": "https://www.bilibili.com/video/BV1qE411E7UK/",
-          "platform": "哔哩哔哩",
-          "author": "九元学长",
-          "metric": "播放",
-          "count": 156430,
-          "coverIndex": 9,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/8167b823ac87775d7bc0817a928dfca75e83cc37.jpg"
-        },
-        {
-          "title": "蓝桥杯全国软件大赛如何？",
-          "url": "https://www.zhihu.com/question/21808873/answer/23681168",
-          "platform": "知乎",
-          "author": "郑健",
-          "metric": "赞同",
-          "count": 44,
-          "coverIndex": 10,
-          "imageSource": "https://pica.zhimg.com/50/8aee17ccd_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2023年第十四届蓝桥杯软件类C/C++B组省赛真题全程手写代码完全讲解",
-          "url": "https://www.bilibili.com/video/BV1j24y1w7RR/",
-          "platform": "哔哩哔哩",
-          "author": "Real_PotremZ",
-          "metric": "播放",
-          "count": 140961,
-          "coverIndex": 11,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a14a6cda636f969507b436747ed7f94ea979c594.png"
-        },
-        {
-          "title": "蓝桥杯全国软件大赛如何？",
-          "url": "https://www.zhihu.com/question/21808873/answer/212061292",
-          "platform": "知乎",
-          "author": "李孟禹",
-          "metric": "赞同",
-          "count": 14,
-          "coverIndex": 12,
-          "imageSource": "https://picx.zhimg.com/50/v2-1791cd866e616090bead265d1b8f8221_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "第15届大学生蓝桥杯C&C++软件赛 省赛B组 真题 详细讲解",
-          "url": "https://www.bilibili.com/video/BV1Lx421m7CR/",
-          "platform": "哔哩哔哩",
-          "author": "AcKing信奥编程",
-          "metric": "播放",
-          "count": 133332,
-          "coverIndex": 13,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/965a53e4e856d290d096212156e9b717282ec511.png"
-        }
-      ]
+      }
     },
     {
       "id": "software-cup",
@@ -1909,7 +819,7 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "根据实际软件赛题完成应用或系统，重点涉及需求分析、软件架构、编码实现、测试与演示。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -1957,8 +867,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-06-30",
         "status": "partial",
-        "windowText": "报名截止 2026-06-30",
-        "note": "参赛团队在指导教师指导下登录竞赛官网，填写团队及作品信息。",
+        "windowText": "2026-06-30 截止；开始日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "software-cup-2026"
@@ -1978,14 +888,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -1994,113 +904,7 @@ window.CONTEST_DATA = {
           "software-cup-2026"
         ],
         "scope": "软件设计相关赛题"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "完成过课程项目后，尝试围绕企业题目交付可演示的软件。",
-      "searchKeywords": [
-        {
-          "term": "中国软件杯 同元A8",
-          "exampleUrl": "https://www.bilibili.com/video/BV1BSL46mEb2/",
-          "exampleTitle": "【直播回放】第十五届“中国软件杯”大学生软件设计大赛——同元软控赛题A8线上解析会（第一期） 2026年05月21日14点场"
-        },
-        {
-          "term": "中国软件杯 金蝶赛题",
-          "exampleUrl": "https://www.bilibili.com/video/BV1g3J36PEdi/",
-          "exampleTitle": "2026中国软件杯赛题解析-金蝶软件赛题-A6、B3"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第十届中国软件杯二等奖——作品展示",
-          "url": "https://www.bilibili.com/video/BV1w44y1h7x8/",
-          "platform": "哔哩哔哩",
-          "author": "xiaxinyuuu",
-          "metric": "播放",
-          "count": 30509,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/cfe9d92ed550c79875aebc40dffb6ff39ebe3528.jpg"
-        },
-        {
-          "title": "如何评价2018年中国软件杯大学生程序设计大赛？",
-          "url": "https://www.zhihu.com/question/291832400/answer/477721175",
-          "platform": "知乎",
-          "author": "Elijah Zheng",
-          "metric": "赞同",
-          "count": 5,
-          "coverIndex": 1,
-          "imageSource": "https://picx.zhimg.com/50/v2-9c4171c12dbef8e47db8e3a36931ec44_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "参加第十二届中国软件杯比赛感想以及经验",
-          "url": "https://blog.csdn.net/giaogege666/article/details/133341915",
-          "platform": "CSDN",
-          "author": "she dont like",
-          "metric": "阅读",
-          "count": 3105,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/ebc674afdca24c56bbd98cb333acb59e_giaogege666.jpg!1"
-        },
-        {
-          "title": "2020【中国软件杯】国一 河海大学",
-          "url": "https://www.bilibili.com/video/BV19r4y1w7Wh/",
-          "platform": "哔哩哔哩",
-          "author": "铁头娃撞碎南墙",
-          "metric": "播放",
-          "count": 18468,
-          "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/15e1517e6eda17f5bb7ed32719507cd13c241f31.jpg"
-        },
-        {
-          "title": "第十一届 “中国软件杯”百度遥感赛项：遥感变化检测预选赛0.87方案",
-          "url": "https://blog.csdn.net/m0_63642362/article/details/125956385",
-          "platform": "CSDN",
-          "author": "AI Studio",
-          "metric": "阅读",
-          "count": 1577,
-          "coverIndex": 4,
-          "imageSource": "https://profile-avatar.csdnimg.cn/e5ba62df6b3f41c7a9e86599e100089b_m0_63642362.jpg!1"
-        },
-        {
-          "title": "2022中国软件杯国赛一等奖！中国矿业大学团队征战AI+遥感，从算法打榜到产品工程化！全流程基于飞桨~",
-          "url": "https://www.bilibili.com/video/BV1wa411o7Ne/",
-          "platform": "哔哩哔哩",
-          "author": "Jungle是丛林",
-          "metric": "播放",
-          "count": 18290,
-          "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/08457252e6f0584009189950091972a8da3a1819.jpg"
-        },
-        {
-          "title": "【国家二等奖】\"中国软件杯\"大学生软件设计大赛-A5基于讯飞人工智能平台数智化教育应用软件开发-《通慧智教》有温度、有感情的个性化教学平台-作品演示视频",
-          "url": "https://www.bilibili.com/video/BV1UDWzeyEBB/",
-          "platform": "哔哩哔哩",
-          "author": "l1ghty02",
-          "metric": "播放",
-          "count": 17962,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/63ad48699ba426eafd2dcb3cdd7382a0e65d6da0.jpg"
-        },
-        {
-          "title": "第十三届“中国软件杯”大赛_国一作品：基于生成式AI的数字化教育平台",
-          "url": "https://www.bilibili.com/video/BV1VAMXz6ETz/",
-          "platform": "哔哩哔哩",
-          "author": "修勾大虾战损版",
-          "metric": "播放",
-          "count": 10641,
-          "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/b9cb007d7da3cd980eda471eb4b24223229ce2a8.jpg"
-        },
-        {
-          "title": "十二届中国软件杯大赛特等奖-A1 中山大学 房若宸 单人组",
-          "url": "https://www.bilibili.com/video/BV1s94y1z7Gz/",
-          "platform": "哔哩哔哩",
-          "author": "天选青藤",
-          "metric": "播放",
-          "count": 7800,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2f8400b37ee7f26f37ee7cbc2239175fd862d63a.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "huawei-ict",
@@ -2111,14 +915,14 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "围绕网络、云和计算等ICT技术开展实践，训练系统配置、故障分析和技术应用；本站对应2025—2026赛季。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
         4
       ],
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
-      "eligibility": "普通高校在校学生，同校组队。",
+      "eligibility": "普通高校在校学生，同校组队；此处仅纳入学生技术赛项。",
       "teamFormat": "团队",
       "teamSize": "实践/创新/编程赛3名学生＋1名教师",
       "deliveryMode": "校省选拔、中国赛、全球赛",
@@ -2154,8 +958,8 @@ window.CONTEST_DATA = {
         "start": "2025-09-10",
         "end": "2025-10-31",
         "status": "complete",
-        "windowText": "实践赛报名：2025-09-10 至 2025-10-31",
-        "note": "第十届实践赛于 2025 年报名，2026 年举行决赛。创新赛和编程赛另有报名窗口。",
+        "windowText": "2026赛季实践赛：2025-09-10 至 10-31",
+        "note": "决赛在2026年，故按2026赛季收录；2025为真实报名年份。教学赛与2026—2027赛季不收录。",
         "months": [],
         "sourceIds": [
           "huawei-ict-2026"
@@ -2184,14 +988,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -2200,121 +1004,7 @@ window.CONTEST_DATA = {
           "huawei-ict-2026"
         ],
         "scope": "中国赛实践赛；创新赛/编程赛见附加窗口"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "可从计算机网络基础入手，再补选定技术方向的实验。",
-      "competitionDates": [
-        {
-          "start": "2026-06-02",
-          "end": "2026-06-02",
-          "label": "实践赛全球总决赛 · 深圳",
-          "sourceUrl": "https://www.huawei.com/minisite/ict-competition-2025-2026-global/cn/"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "华为ICT大赛 网络赛道",
-          "exampleUrl": "https://www.bilibili.com/video/BV1794vz7EFN/",
-          "exampleTitle": "2025年华为ICT大赛最新的实践赛网络赛道-省初赛理论考点拆解 + 答题技巧（附真题示例）"
-        },
-        {
-          "term": "华为ICT大赛 昇腾AI赛道",
-          "exampleUrl": "https://www.bilibili.com/video/BV1M9sgzWEcZ/",
-          "exampleTitle": "2025第十届华为ICT大赛昇腾AI赛道辅导-理论讲解和实验演示+免费获取资源"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "华为ICT大赛网络赛道技术辅导视频讲解-乾颐堂安德周亚军",
-          "url": "https://www.bilibili.com/video/BV1bP4y1t7JG/",
-          "platform": "哔哩哔哩",
-          "author": "乾颐堂",
-          "metric": "播放",
-          "count": 87325,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/c23dc23ddaa6b4d2377296dc605a6cb4e4e23819.jpg"
-        },
-        {
-          "title": "华为ICT大赛2024-2025网络赛道考试分析",
-          "url": "https://blog.csdn.net/yuyeconglong/article/details/143001227",
-          "platform": "CSDN",
-          "author": "无所谓陈工",
-          "metric": "阅读",
-          "count": 19758,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/default.jpg!1"
-        },
-        {
-          "title": "2025年华为ICT大赛最新的实践赛网络赛道-省初赛理论考点拆解 + 答题技巧（附真题示例）",
-          "url": "https://www.bilibili.com/video/BV1794vz7EFN/",
-          "platform": "哔哩哔哩",
-          "author": "华为HCIE2198-军哥",
-          "metric": "播放",
-          "count": 57137,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/c2fc9a1740aa7821b4ef017b1597ccebfadb22e6.jpg"
-        },
-        {
-          "title": "华为ICT大赛实践赛备赛经验总结",
-          "url": "https://blog.csdn.net/qq_48596586/article/details/127796509",
-          "platform": "CSDN",
-          "author": "贝极星Kira",
-          "metric": "阅读",
-          "count": 7883,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/1cdc23535d8f4e68aef202696e2cefa6_qq_48596586.jpg!1"
-        },
-        {
-          "title": "华为ICT大赛云赛道技术辅导视频资料讲解-乾颐堂冯正宗",
-          "url": "https://www.bilibili.com/video/BV1mv411g7Fn/",
-          "platform": "哔哩哔哩",
-          "author": "乾颐堂",
-          "metric": "播放",
-          "count": 27335,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4ae002f30d3991b112d79e6c8408c793608b9356.jpg"
-        },
-        {
-          "title": "【备赛指南】华为ICT大赛 实践赛 云赛道01",
-          "url": "https://blog.csdn.net/2501_91363073/article/details/148191824",
-          "platform": "CSDN",
-          "author": "淵_ken",
-          "metric": "阅读",
-          "count": 6102,
-          "coverIndex": 5,
-          "imageSource": "https://i-avatar.csdnimg.cn/188e300956ac41b0b602ce040f0ea553.jpg!1"
-        },
-        {
-          "title": "华为ICT大赛-网络赛道培训第一课-10月18日",
-          "url": "https://www.bilibili.com/video/BV1uw41167q5/",
-          "platform": "哔哩哔哩",
-          "author": "腾科IT教育官方账号",
-          "metric": "播放",
-          "count": 26717,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/03ceb8fd5973f72a52b1df1614bf226f0b24e718.jpg"
-        },
-        {
-          "title": "今年你参加了吗？2022华为ICT大赛 网络赛道比赛",
-          "url": "https://www.bilibili.com/video/BV1ee4y127wg/",
-          "platform": "哔哩哔哩",
-          "author": "YESLAB新网工",
-          "metric": "播放",
-          "count": 13679,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0e9789b9b0c96cf5900afbc95c5a255c39fbc633.jpg"
-        },
-        {
-          "title": "2025第十届华为ICT大赛昇腾AI赛道辅导-理论讲解和实验演示+免费获取资源",
-          "url": "https://www.bilibili.com/video/BV1M9sgzWEcZ/",
-          "platform": "哔哩哔哩",
-          "author": "讯方智汇云校",
-          "metric": "播放",
-          "count": 12529,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/00fc3b89513e2deba9326383bb7bfe0e27e892c5.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "embedded",
@@ -2325,7 +1015,7 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "将程序和算法运行在嵌入式芯片上，结合传感、通信与控制完成应用原型，连接计算机组成与系统开发。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -2373,8 +1063,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-04-20",
         "status": "partial",
-        "windowText": "芯片应用赛道报名截止 2026-04-20",
-        "note": "初赛在竞赛官网注册并报名，复赛名单由赛区公布。",
+        "windowText": "2026-04-20 截止；开始日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "embedded-2026"
@@ -2394,14 +1084,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -2410,113 +1100,7 @@ window.CONTEST_DATA = {
           "embedded-2026"
         ],
         "scope": "芯片应用赛道"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "从开发板上的一个外设入手，逐步整合功能。",
-      "searchKeywords": [
-        {
-          "term": "嵌赛 海思星火杯",
-          "exampleUrl": "https://www.bilibili.com/video/BV1qhUPBtEvG/",
-          "exampleTitle": "【嵌赛海思星火杯&国一】基于Hi3863的智能物联网健康桌面系统"
-        },
-        {
-          "term": "嵌赛 ST赛道",
-          "exampleUrl": "https://www.bilibili.com/video/BV1LNtd6xEBg/",
-          "exampleTitle": "6500 + 队伍角逐！2026 嵌赛 ST 赛道南京决赛高光回顾"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "带你沉浸式参加嵌赛【全国大学生嵌入式芯片与系统设计竞赛应用赛道】",
-          "url": "https://www.bilibili.com/video/BV1sk1vYcE7b/",
-          "platform": "哔哩哔哩",
-          "author": "_旺仔小菠萝",
-          "metric": "播放",
-          "count": 112663,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/7ba6900eac7014f884aabaf4985fd82e5846b97f.jpg"
-        },
-        {
-          "title": "【第四届全国大学生嵌入式芯片与系统设计竞赛回顾——芯片应用（东部赛区二等奖）】",
-          "url": "https://blog.csdn.net/qq_44897194/article/details/122525227",
-          "platform": "CSDN",
-          "author": "默默无闻小菜鸡",
-          "metric": "阅读",
-          "count": 19204,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/3d07aed4b86f4322a788ab5f665a1bd0_qq_44897194.jpg!1"
-        },
-        {
-          "title": "全国一等奖｜2024年全国大学生嵌入式芯片与系统设计竞赛应用-非机动车智能头盔",
-          "url": "https://www.bilibili.com/video/BV1beeKeCEBJ/",
-          "platform": "哔哩哔哩",
-          "author": "福建理工大学电子协会",
-          "metric": "播放",
-          "count": 19369,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/cbf040c3eda1f28470a3ec0f5384e18e1334bea0.jpg"
-        },
-        {
-          "title": "嵌入式芯片与系统设计竞赛，值得参加吗？如何选题？需要学什么？怎么准备？",
-          "url": "https://blog.csdn.net/u014170843/article/details/146423783",
-          "platform": "CSDN",
-          "author": "华清远见IT开放实验室",
-          "metric": "阅读",
-          "count": 7659,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/9e505864bba548fbac40e2b504894c98_u014170843.jpg!1"
-        },
-        {
-          "title": "【全国一等奖】2025年全国大学生嵌入式芯片与系统设计竞赛应用-智瞳导护——基于多模态AI传感的智能视障眼镜",
-          "url": "https://www.bilibili.com/video/BV19VbezkEgq/",
-          "platform": "哔哩哔哩",
-          "author": "楚雁潮Cygnus",
-          "metric": "播放",
-          "count": 16438,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/477cf4f573871f39bc4fc7f81c93fac946986de3.jpg"
-        },
-        {
-          "title": "作品报告撰写和视频拍摄 | 全国大学生嵌入式芯片与系统设计竞赛应用赛道资料",
-          "url": "https://blog.csdn.net/qq_53302397/article/details/139319202",
-          "platform": "CSDN",
-          "author": "18夏",
-          "metric": "阅读",
-          "count": 2633,
-          "coverIndex": 5,
-          "imageSource": "https://profile-avatar.csdnimg.cn/b9fcc8e1fa204df7bab4efb2dd1cad12_qq_53302397.jpg!1"
-        },
-        {
-          "title": "【机器人方向2】全国一等奖|2023年全国大学生嵌入式芯片与系统设计竞赛应用赛：基于Slam+ros的智能物流管家",
-          "url": "https://www.bilibili.com/video/BV1cDD9B1EwL/",
-          "platform": "哔哩哔哩",
-          "author": "中南大学夏老师",
-          "metric": "播放",
-          "count": 13702,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/0d76136cb791d31ea32b575d5a723b63087a0aaf.jpg"
-        },
-        {
-          "title": "穿戴设备方向全国一等奖|2023年全国大学生嵌入式芯片与系统设计竞赛应用赛：基于皮肤电活动的人体精神压力监控手环",
-          "url": "https://www.bilibili.com/video/BV19NDRBNEt5/",
-          "platform": "哔哩哔哩",
-          "author": "中南大学夏老师",
-          "metric": "播放",
-          "count": 12331,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/496ad42bc9ecaf05c5648b40c41b4cd916ba9f68.jpg"
-        },
-        {
-          "title": "【嵌入式大赛总攻略】从小白到国一的进阶之路！应用赛道介绍|选题推荐|如何准备|ST海思赛道国一获奖作品",
-          "url": "https://www.bilibili.com/video/BV1L8QFBWERQ/",
-          "platform": "哔哩哔哩",
-          "author": "华清远见研发中心",
-          "metric": "播放",
-          "count": 10575,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/d6425d7d45df37511a78ffea4261932d77f8b937.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "baidu-star",
@@ -2527,7 +1111,7 @@ window.CONTEST_DATA = {
       "category": "算法编程",
       "summary": "以算法程序设计题为主要形式，通过编写高效程序解决问题，重点训练数据结构、算法与复杂度分析。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -2571,8 +1155,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "省赛分两场举行。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "已核到2026年两场省赛安排；比赛日期不作为报名窗口。",
         "months": [],
         "sourceIds": [
           "baidu-star-2026"
@@ -2592,14 +1176,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -2608,123 +1192,7 @@ window.CONTEST_DATA = {
           "baidu-star-2026"
         ],
         "scope": "程序设计省赛"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "掌握常见算法后，练习独立限时解题。",
-      "searchKeywords": [
-        {
-          "term": "百度之星程序设计大赛 省赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1GUh9zMEdQ/",
-          "exampleTitle": "百度之星程序设计大赛深度讲解（一）竞赛介绍"
-        },
-        {
-          "term": "百度之星 决赛滚榜",
-          "exampleUrl": "https://www.bilibili.com/video/BV1qWHaeAE4q/",
-          "exampleTitle": "2024百度之星决赛滚榜"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "【2024百度之星第一场题解】嘉宾：NOI金牌毛嘉怡",
-          "url": "https://www.bilibili.com/video/BV1b1421y7Sw/",
-          "platform": "哔哩哔哩",
-          "author": "轩涯老师",
-          "metric": "播放",
-          "count": 20902,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f8e62238559187c5d9af84182695b1e5b9b6a708.jpg"
-        },
-        {
-          "title": "如何评价2017百度之星程序设计大赛初赛一？",
-          "url": "https://www.zhihu.com/question/63797873/answer/213311397",
-          "platform": "知乎",
-          "author": "刘春英",
-          "metric": "赞同",
-          "count": 197,
-          "coverIndex": 1,
-          "imageSource": "https://picx.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2020 年百度之星·程序设计大赛部分题解",
-          "url": "https://blog.csdn.net/weixin_43872728/article/details/107889881",
-          "platform": "CSDN",
-          "author": "Aloof__",
-          "metric": "阅读",
-          "count": 4872,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/f28f2b9d52734177a4d2e5c1de3e9a30_weixin_43872728.jpg!1"
-        },
-        {
-          "title": "【2023百度之星第一场题解】嘉宾：NOI、IOI金牌周航锐",
-          "url": "https://www.bilibili.com/video/BV1p14y1z7sF/",
-          "platform": "哔哩哔哩",
-          "author": "轩涯老师",
-          "metric": "播放",
-          "count": 19294,
-          "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b760c8284f67fef1a40004f4fa74747c6a68c151.jpg"
-        },
-        {
-          "title": "如何评价2017百度之星程序设计大赛初赛一？",
-          "url": "https://www.zhihu.com/question/63797873/answer/213193405",
-          "platform": "知乎",
-          "author": "菠萝头",
-          "metric": "赞同",
-          "count": 26,
-          "coverIndex": 4,
-          "imageSource": "https://pic1.zhimg.com/50/93c345b5689e6dc19bfa056d471c8486_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2023年百度之星初赛第一场",
-          "url": "https://www.bilibili.com/video/BV1jN411a73u/",
-          "platform": "哔哩哔哩",
-          "author": "皮皮马可",
-          "metric": "播放",
-          "count": 16565,
-          "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/8fec8b8cc461884feab5c16f3eb354bddd300e20.png"
-        },
-        {
-          "title": "【算法实况】百度之星？白给之星！ - 2019 AStar Round 1 - 1",
-          "url": "https://www.bilibili.com/video/BV1D4411d7Zh/",
-          "platform": "哔哩哔哩",
-          "author": "喂你脚下有坑",
-          "metric": "播放",
-          "count": 12749,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ffe1a85673360ff72942ff669d14f38ec389639f.jpg"
-        },
-        {
-          "title": "【2025百度之星第一场题解】嘉宾：王茂骅",
-          "url": "https://www.bilibili.com/video/BV1ZD3LzXEtU/",
-          "platform": "哔哩哔哩",
-          "author": "轩涯老师",
-          "metric": "播放",
-          "count": 11907,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/ae09a79b40309587ab579e91f706cc3015bd1bf6.jpg"
-        },
-        {
-          "title": "2024百度之星决赛滚榜",
-          "url": "https://www.bilibili.com/video/BV1qWHaeAE4q/",
-          "platform": "哔哩哔哩",
-          "author": "轩涯老师",
-          "metric": "播放",
-          "count": 7462,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/540fe7f4545c036b2ed3570d16914ce97c6e9d27.jpg"
-        },
-        {
-          "title": "【2023百度之星决赛题解】嘉宾：NOI金牌毛嘉怡",
-          "url": "https://www.bilibili.com/video/BV1St4y1o7oX/",
-          "platform": "哔哩哔哩",
-          "author": "轩涯老师",
-          "metric": "播放",
-          "count": 6774,
-          "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/768111c8a07a04ad38dd793638a9cc49dab92995.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "system-design",
@@ -2735,7 +1203,7 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "围绕操作系统内核和系统软件开展设计实现，实践进程、内存、文件系统等知识，并通过评测验证。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -2744,7 +1212,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "高校学生参赛；具体资格与当届赛道章程核对。",
       "teamFormat": "团队",
-      "teamSize": "按赛道组队，人数见赛道章程",
+      "teamSize": "按赛道组队；人数细则待核实",
       "deliveryMode": "操作系统实现与评审",
       "courses": [
         "操作系统",
@@ -2783,8 +1251,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "华东赛区选拔有单独日程；全国赛技术方案列在下方。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "已有2026技术方案；未将华东下一阶段选拔的日期当作全国报名日期。",
         "months": [],
         "sourceIds": [
           "system-design-2026"
@@ -2804,14 +1272,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -2820,116 +1288,7 @@ window.CONTEST_DATA = {
           "system-design-2026"
         ],
         "scope": "操作系统设计赛"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "完成操作系统实验后，尝试定位并修复一个内核模块问题。",
-      "competitionDates": [
-        {
-          "start": "2026-08-18",
-          "end": "2026-08-20",
-          "label": "操作系统设计赛全国总决赛 · 南开大学",
-          "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "操作系统设计赛 内核实现",
-          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
-          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
-        },
-        {
-          "term": "操作系统设计赛 功能挑战",
-          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
-          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
-        },
-        {
-          "term": "操作系统设计赛 技术培训会",
-          "exampleUrl": "https://www.bilibili.com/video/BV17fVt6CEAH/",
-          "exampleTitle": "2026全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第一场）录播",
-          "url": "https://www.bilibili.com/video/BV1c5411m7ee/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 5312,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/9e1c8078100cb97000d2f66f1d1e8938f351590a.jpg"
-        },
-        {
-          "title": "2021全国大学生计算机系统能力大赛操作系统设计赛第一场研讨会隆重举行",
-          "url": "https://blog.csdn.net/csdnnews/article/details/112007983",
-          "platform": "CSDN",
-          "author": "CSDN资讯",
-          "metric": "阅读",
-          "count": 7198,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/627f48ad0ed749b681f42c9319c6f801_csdnnews.jpg!1"
-        },
-        {
-          "title": "2022操作系统大赛提交与评测流程简介—北京航空航天大学：王明键",
-          "url": "https://www.bilibili.com/video/BV1AA4y1f7mo/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 3029,
-          "coverIndex": 2,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4ee278fad85434958104b7c3e7976cfb10cd2096.jpg"
-        },
-        {
-          "title": "龙蜥邀您参加 2025 全国大学生计算机系统能力大赛操作系统设计赛",
-          "url": "https://blog.csdn.net/weixin_60347558/article/details/147309149",
-          "platform": "CSDN",
-          "author": "OpenAnolis小助手",
-          "metric": "阅读",
-          "count": 1254,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/5fed0e7f7c2d44c2a9012d6b2f483745_weixin_60347558.jpg!1"
-        },
-        {
-          "title": "2024全国大学生系统能力大赛操作系统设计赛 技术培训会",
-          "url": "https://www.bilibili.com/video/BV1VF4m177NP/",
-          "platform": "哔哩哔哩",
-          "author": "悦に入る",
-          "metric": "播放",
-          "count": 854,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b223985115ea9b04e80842990940e2128c14a246.jpg"
-        },
-        {
-          "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第二场）",
-          "url": "https://www.bilibili.com/video/BV1K44y137zL/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 713,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/780e6a76eb96c1e55c86bf460bb6a7fd975d54d4.jpg"
-        },
-        {
-          "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第五场）",
-          "url": "https://www.bilibili.com/video/BV1UA4y1Z71v/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 467,
-          "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0e7d9aeb2b4f131a680200c232a74851ccd837b9.jpg"
-        },
-        {
-          "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第四场）",
-          "url": "https://www.bilibili.com/video/BV1Za41177L2/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 457,
-          "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d0e0abe6e35114ef592a63b17ea298c3f0523b13.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "robocup-china",
@@ -2940,7 +1299,7 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "面向高校机器人技术项目，结合视觉感知、路径规划、控制与协作完成任务，适合算法和机器人软件方向。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -2988,8 +1347,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "本科队查看高校赛事中所选机器人赛项的规则。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "robocup-rule-2026",
@@ -3010,7 +1369,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         },
         {
           "id": "robocup-china-2026",
@@ -3023,14 +1382,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3040,93 +1399,7 @@ window.CONTEST_DATA = {
           "robocup-china-2026"
         ],
         "scope": "高校机器人技术赛项，不含青少年组"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "已有感知或控制基础后，可从机器人单项任务入手。",
-      "searchKeywords": [
-        {
-          "term": "RoboCup中国赛 足球仿真3D",
-          "exampleUrl": "https://www.bilibili.com/video/BV1Av411V7q3/",
-          "exampleTitle": "【2021RoboCup机器人世界杯中国赛】RoboCup足球机器人仿真3D组比赛录像--东北大学"
-        },
-        {
-          "term": "中国机器人大赛 送药巡诊",
-          "exampleUrl": "https://www.bilibili.com/video/BV1BxWpzTEGu/",
-          "exampleTitle": "【冠军】2024中国机器人大赛 送药巡诊机器人赛项 从零开始的冠军"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "温州职业技术学院学子在2022年中国机器人大赛暨robocup机器人世界杯中国赛中喜获一等奖",
-          "url": "https://www.bilibili.com/video/BV19W4y1V7sx/",
-          "platform": "哔哩哔哩",
-          "author": "高校竞赛",
-          "metric": "播放",
-          "count": 8953,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/28db864395455c86edd8d1805f6eafa997f07354.jpg"
-        },
-        {
-          "title": "2016年中国机器人大赛之第一届中型组仿真比赛",
-          "url": "https://blog.csdn.net/wisnton/article/details/53079461",
-          "platform": "CSDN",
-          "author": "伟小咖",
-          "metric": "阅读",
-          "count": 4082,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/e23be5059cd14bdf8e794b4acce4513b_wisnton.jpg!1"
-        },
-        {
-          "title": "中国机器人大赛暨RoboCup机器人世界杯中国赛精彩回顾",
-          "url": "https://www.bilibili.com/video/BV1Va411X7oi/",
-          "platform": "哔哩哔哩",
-          "author": "中国机器人大赛",
-          "metric": "播放",
-          "count": 6332,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/3a34d39b8714566381022f77dbfa91e79c15f086.jpg"
-        },
-        {
-          "title": "RoboCup机器人世界杯中国赛精彩视频",
-          "url": "https://www.bilibili.com/video/BV1cP411T76Q/",
-          "platform": "哔哩哔哩",
-          "author": "中国机器人大赛",
-          "metric": "播放",
-          "count": 5779,
-          "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/2b0bdc4ee4244a3088ef496c86c3fe83c4f3a0ca.jpg"
-        },
-        {
-          "title": "郑州大学学生荣获“2022中国机器人大赛暨RoboCup机器人世界杯中国赛”冠军",
-          "url": "https://www.bilibili.com/video/BV1pY411273U/",
-          "platform": "哔哩哔哩",
-          "author": "高校竞赛",
-          "metric": "播放",
-          "count": 4907,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/c433234553c184920c0e079072986ffa8beb4894.jpg"
-        },
-        {
-          "title": "打破大学竞赛信息差｜中国机器人大赛暨RoboCup机器人世界杯中国赛｜参赛建议｜赛事概况",
-          "url": "https://www.bilibili.com/video/BV1Gj4yzeEf7/",
-          "platform": "哔哩哔哩",
-          "author": "杨杨有数保研直博专项",
-          "metric": "播放",
-          "count": 3901,
-          "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2e048f450fc0f93aeea7df5309e80a89c86d5b91.jpg"
-        },
-        {
-          "title": "【2021RoboCup机器人世界杯中国赛】RoboCup足球机器人仿真3D组比赛录像--东北大学",
-          "url": "https://www.bilibili.com/video/BV1Av411V7q3/",
-          "platform": "哔哩哔哩",
-          "author": "Freedom康康",
-          "metric": "播放",
-          "count": 3605,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/dc2a6d2217a50801a2e2a56d329a9012f846de78.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "raicom",
@@ -3137,7 +1410,7 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "包含编程设计、人工智能和机器人开发等赛项，可按软件或智能系统方向选择，具体规则依赛项区分。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -3185,8 +1458,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "北京科技大学的校内报名时间为 4 月 9 日至 15 日。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "4月9—15日仅为北京科技大学校内报名，未计作全国统一窗口。",
         "months": [],
         "sourceIds": [
           "raicom-2026"
@@ -3206,14 +1479,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3222,113 +1495,7 @@ window.CONTEST_DATA = {
           "raicom-2026"
         ],
         "scope": "CAIM、CAIA、CAIP、CAIR；示例为CAIM"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "先选具体赛道，完成一个能复现的机器人应用任务。",
-      "searchKeywords": [
-        {
-          "term": "睿抗 CAIP智海算法调优",
-          "exampleUrl": "https://www.bilibili.com/video/BV1pgXBByEQp/",
-          "exampleTitle": "CAIP赛道-智海算法调优赛题讲解"
-        },
-        {
-          "term": "睿抗 CAIA设计赛道",
-          "exampleUrl": "https://www.bilibili.com/video/BV1fbXHB4E99/",
-          "exampleTitle": "CAIA赛道—AIDT 技术在智能制造场景的创新应用（A组）赛题讲解"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "【国一主讲】RAICOM睿抗机器人开发者大赛零基础入门教程",
-          "url": "https://www.bilibili.com/video/BV1MD42157D3/",
-          "platform": "哔哩哔哩",
-          "author": "IG科创筑梦云课程",
-          "metric": "播放",
-          "count": 52801,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/c223828edb0e400d5a051891afc1c71bf9466155.jpg"
-        },
-        {
-          "title": "2023睿抗机器人开发大赛CAIP-编程技能赛-本科组(省赛) 全部题解",
-          "url": "https://blog.csdn.net/qq_65842894/article/details/131805426",
-          "platform": "CSDN",
-          "author": "即是破晓",
-          "metric": "阅读",
-          "count": 12386,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/4c8355665a2a43d5997c6e4028be4972_qq_65842894.jpg!1"
-        },
-        {
-          "title": "全网首发！2023睿抗机器人大赛CAIP省赛（本科组）满分讲解",
-          "url": "https://www.bilibili.com/video/BV1dW4y1R7dP/",
-          "platform": "哔哩哔哩",
-          "author": "追梦丶随缘",
-          "metric": "播放",
-          "count": 22533,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/363d71e591532cdc58c3ce0b8fc38b467aa24658.jpg"
-        },
-        {
-          "title": "2024年睿抗机器人开发者大赛（RAICOM）CAIP-编程技能赛-本科组省赛_题解",
-          "url": "https://blog.csdn.net/m0_67184231/article/details/140443048",
-          "platform": "CSDN",
-          "author": "软工菜鸡",
-          "metric": "阅读",
-          "count": 8970,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/91356165e8d54bb0a12ad82fce5a055a_m0_67184231.jpg!1"
-        },
-        {
-          "title": "睿抗机器人_魔力元宝_省一",
-          "url": "https://www.bilibili.com/video/BV1ye411S7eD/",
-          "platform": "哔哩哔哩",
-          "author": "木子小浩316",
-          "metric": "播放",
-          "count": 9921,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/80b1fdd3be503ea3ed8473d9a687dbd71dc38b05.jpg"
-        },
-        {
-          "title": "2024 睿抗机器人开发者大赛CAIP(省赛)官方题解(高职组+本科组)",
-          "url": "https://blog.csdn.net/m0_68536532/article/details/140711410",
-          "platform": "CSDN",
-          "author": "柚131",
-          "metric": "阅读",
-          "count": 3786,
-          "coverIndex": 5,
-          "imageSource": "https://profile-avatar.csdnimg.cn/default.jpg!1"
-        },
-        {
-          "title": "2024年睿抗机器人开发者大赛CAIP-编程技能赛（省赛） - 本科组",
-          "url": "https://www.bilibili.com/video/BV1rtbQe2EiS/",
-          "platform": "哔哩哔哩",
-          "author": "不告诉丫",
-          "metric": "播放",
-          "count": 7445,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/e0b64163c77d8136f4e1110f1a6e480928601643.jpg"
-        },
-        {
-          "title": "2024年睿抗机器人开发者大赛-工程竞技赛道-足球竞技赛项-技术培训",
-          "url": "https://www.bilibili.com/video/BV14i421976x/",
-          "platform": "哔哩哔哩",
-          "author": "创非凡机器人",
-          "metric": "播放",
-          "count": 5638,
-          "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/7969868732666cec988554089c5bde1c1a8c4436.png"
-        },
-        {
-          "title": "睿抗机器人开发者大赛深度解读（一）竞赛介绍",
-          "url": "https://www.bilibili.com/video/BV1iDU5BsEu5/",
-          "platform": "哔哩哔哩",
-          "author": "大学生竞赛侠",
-          "metric": "播放",
-          "count": 4431,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f9d3b10ea7067ed21e9fb98cb31387657a5c671f.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "datang-cup",
@@ -3339,7 +1506,7 @@ window.CONTEST_DATA = {
       "category": "硬件系统",
       "summary": "2026年以新一代信息通信科技赛题展开，涉及网络、通信和信息系统实践，适合计算机网络相关方向。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -3348,7 +1515,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "高校学生按本科等学历组参赛；详细赛项资格见当届通知。",
       "teamFormat": "团队",
-      "teamSize": "按赛道组队，人数见赛道通知",
+      "teamSize": "按赛道组队；人数以通知为准",
       "deliveryMode": "信息通信理论与实践",
       "courses": [
         "计算机网络",
@@ -3382,8 +1549,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "第十三届赛事更名为大学生新一代信息通信科技大赛，简称“信科赛”。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "datang-alt-2026"
@@ -3403,14 +1570,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3419,113 +1586,7 @@ window.CONTEST_DATA = {
           "datang-alt-2026"
         ],
         "scope": "原大唐杯，2026名称为信科赛"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "学过网络或通信基础后，用小型仿真实验练习配置与分析。",
-      "searchKeywords": [
-        {
-          "term": "信科赛 大唐杯",
-          "exampleUrl": "https://www.bilibili.com/video/BV1iVNMz5ELG/",
-          "exampleTitle": "第十二届信科赛（原大唐杯）理论真题讲解（呕心沥血，倾心打造，全网独创）"
-        },
-        {
-          "term": "大唐杯 工程实践",
-          "exampleUrl": "https://www.bilibili.com/video/BV1EbdDYHEVs/",
-          "exampleTitle": "大唐杯仿真实验-工程实践"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第十届大唐杯通信小辉哥信令流程仿真平台介绍和正确答案讲解",
-          "url": "https://www.bilibili.com/video/BV1u8411G7hD/",
-          "platform": "哔哩哔哩",
-          "author": "通信小辉哥",
-          "metric": "播放",
-          "count": 59127,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1d665af3cf24bb0997f2366fd4e68a596ef43913.jpg"
-        },
-        {
-          "title": "大唐杯仿真实验模拟满分操作详解（省级）",
-          "url": "https://blog.csdn.net/yyfloveqcw/article/details/123755598",
-          "platform": "CSDN",
-          "author": "华东设计之美",
-          "metric": "阅读",
-          "count": 35415,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/e93950ebada0479a917d50fd38a1cbae_yyfloveqcw.jpg!1"
-        },
-        {
-          "title": "2021年第八届大唐杯全国大学生移动通信5G技术大赛-5G工程仿真实践赛",
-          "url": "https://www.bilibili.com/video/BV1Hr4y1Y7m8/",
-          "platform": "哔哩哔哩",
-          "author": "通信小辉哥",
-          "metric": "播放",
-          "count": 45776,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1f1c6ac10ee1aab21fadc0a9fcf93a0bc18821cf.jpg"
-        },
-        {
-          "title": "“大唐杯”仿真——5G工程实践",
-          "url": "https://blog.csdn.net/weixin_50848534/article/details/137512082",
-          "platform": "CSDN",
-          "author": "青春之帆",
-          "metric": "阅读",
-          "count": 21297,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/bca53e7bd2da4eb6851f01fd2b23447f_weixin_50848534.jpg!1"
-        },
-        {
-          "title": "大唐杯通信认知讲解",
-          "url": "https://www.bilibili.com/video/BV1jw4m1278P/",
-          "platform": "哔哩哔哩",
-          "author": "猫猫爱人joker",
-          "metric": "播放",
-          "count": 37545,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/80451e1bfa2b1470dfaba53b2b8033043130b0b8.png"
-        },
-        {
-          "title": "大唐杯仿真实验-工程实践",
-          "url": "https://www.bilibili.com/video/BV1EbdDYHEVs/",
-          "platform": "哔哩哔哩",
-          "author": "充电时光",
-          "metric": "播放",
-          "count": 37386,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4c4047737dbd8fd4f8baaf2486c033a5763d2954.jpg"
-        },
-        {
-          "title": "【大唐杯三天速成必看】三天学完仿真，超级通俗易懂，无废话！看完即参赛",
-          "url": "https://www.bilibili.com/video/BV1Nb4y1N7WY/",
-          "platform": "哔哩哔哩",
-          "author": "爱吃曲奇饼的小熊熊",
-          "metric": "播放",
-          "count": 31654,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/aa4bc556c97ef62d4d0eaecebff044108020e985.jpg"
-        },
-        {
-          "title": "第十三届大唐杯-操作题通信认知工程实践",
-          "url": "https://www.bilibili.com/video/BV1Em421x76P/",
-          "platform": "哔哩哔哩",
-          "author": "爱吃曲奇饼的小熊熊",
-          "metric": "播放",
-          "count": 27115,
-          "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/91f37b3246efcc613c552ee805a81c284839d62e.jpg"
-        },
-        {
-          "title": "第十届大唐杯官方仿真平台介绍_通信技术导论仿真",
-          "url": "https://www.bilibili.com/video/BV1ET411v73T/",
-          "platform": "哔哩哔哩",
-          "author": "通信小辉哥",
-          "metric": "播放",
-          "count": 20196,
-          "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f38b0b8404612f386991a2fb01e0cabf38767f03.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "craic",
@@ -3536,7 +1597,7 @@ window.CONTEST_DATA = {
       "category": "数据智能",
       "summary": "通过人工智能和机器人项目完成识别、决策或控制任务，将机器学习、计算机视觉与程序实现结合。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -3545,7 +1606,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "高校在校学生参加相应组别；具体资格依赛项规则。",
       "teamFormat": "团队",
-      "teamSize": "各赛项单独规定组队人数",
+      "teamSize": "按赛项组队，人数不统一",
       "deliveryMode": "创新、应用与机器人竞技",
       "courses": [
         "Python程序设计",
@@ -3584,8 +1645,8 @@ window.CONTEST_DATA = {
         "start": "2026-03-01",
         "end": null,
         "status": "partial",
-        "windowText": "2026-03-01 开始，截止日按赛区和赛项确定",
-        "note": "各省赛区和具体赛项分别安排报名截止时间。",
+        "windowText": "2026-03-01 开始；截止日依赛区/赛项",
+        "note": "预通知已确认2026届；省赛和赛项截止时间不同，不虚构统一末日。",
         "months": [],
         "sourceIds": [
           "craic-2026"
@@ -3605,14 +1666,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3621,93 +1682,7 @@ window.CONTEST_DATA = {
           "craic-2026"
         ],
         "scope": "本科生机器人与人工智能赛项"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "先在可控环境里验证感知、决策与控制，再做联调。",
-      "searchKeywords": [
-        {
-          "term": "CRAIC Aelos机器人挑战赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1aQQ7BAE9X/",
-          "exampleTitle": "规则演示-2026CRAIC-Aelos机器人挑战赛（树莓派版本）"
-        },
-        {
-          "term": "CRAIC 复合机器人月球探索",
-          "exampleUrl": "https://www.bilibili.com/video/BV1hy411Y76C/",
-          "exampleTitle": "2024年 中国机器人及人工智能大赛——机器人任务挑战赛——复合机器人月球探索赛项"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "【国一主讲】中国机器人及人工智能大赛零基础入门教程",
-          "url": "https://www.bilibili.com/video/BV1Qx4y127GG/",
-          "platform": "哔哩哔哩",
-          "author": "IG科创筑梦云课程",
-          "metric": "播放",
-          "count": 79243,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/74a402cbb7390e2a811aad277ac721571a4df549.jpg"
-        },
-        {
-          "title": "2025年第27届中国机器人及人工智能大赛自主巡航实战经验分享",
-          "url": "https://blog.csdn.net/wangyuchen00/article/details/147630802",
-          "platform": "CSDN",
-          "author": "如何才能学好ros",
-          "metric": "阅读",
-          "count": 3338,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/14a05c80104e49d1ba764b39bd24bb56_wangyuchen00.jpg!1"
-        },
-        {
-          "title": "中国机器人及人工智能大赛——机器人创意赛道   国家二等奖",
-          "url": "https://www.bilibili.com/video/BV19C4y1G7AS/",
-          "platform": "哔哩哔哩",
-          "author": "Tiffany婷婷婷",
-          "metric": "播放",
-          "count": 16728,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/5c34dcbf8e31157865a5196d22db43c320ff2952.jpg"
-        },
-        {
-          "title": "中国机器人及人工智能大赛省二作品",
-          "url": "https://www.bilibili.com/video/BV18L4y1p7Lq/",
-          "platform": "哔哩哔哩",
-          "author": "锐E充电站-电力十足",
-          "metric": "播放",
-          "count": 16391,
-          "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/cf55b0e73ee45120d0f5965b9dc1304fd295e9ea.jpg"
-        },
-        {
-          "title": "2024年 中国机器人及人工智能大赛——机器人任务挑战赛——复合机器人月球探索赛项",
-          "url": "https://www.bilibili.com/video/BV1hy411Y76C/",
-          "platform": "哔哩哔哩",
-          "author": "北魏二十度",
-          "metric": "播放",
-          "count": 7746,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/04fce71158d318de60fee03ed3f8ef6adef40a1b.png"
-        },
-        {
-          "title": "【2024全国第一比赛实录】中国机器人及人工智能大赛——微型无人机赛项",
-          "url": "https://www.bilibili.com/video/BV1QQLezzEUY/",
-          "platform": "哔哩哔哩",
-          "author": "天之博特TIANBOT",
-          "metric": "播放",
-          "count": 7145,
-          "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ccdd5ec99d85d987ff4ed1fd142efadd7b0a8175.jpg"
-        },
-        {
-          "title": "规则演示-2026CRAIC-Aelos机器人挑战赛（树莓派版本）",
-          "url": "https://www.bilibili.com/video/BV1aQQ7BAE9X/",
-          "platform": "哔哩哔哩",
-          "author": "探机X",
-          "metric": "播放",
-          "count": 5641,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f1d3cd1e290a57bd4317a5c942ff70bbc20af97e.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "iscc",
@@ -3718,7 +1693,7 @@ window.CONTEST_DATA = {
       "category": "网络安全",
       "summary": "通过线上安全挑战分析和解决信息对抗问题，涉及系统、网络、密码及数据安全，适合安全技术实践。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -3767,8 +1742,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "线上挑战赛含破阵夺旗、无限擂台和数据安全三个赛项，报名分组见更新版通知附件。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "iscc-rule-2026"
@@ -3788,14 +1763,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3804,53 +1779,7 @@ window.CONTEST_DATA = {
           "iscc-rule-2026"
         ],
         "scope": "线上挑战赛：破阵夺旗、无限擂台、数据安全"
-      },
-      "suggestedStartYear": 2,
-      "gradeReason": "完成网络和系统基础课程后，从授权练习环境中的防护任务入手。",
-      "searchKeywords": [
-        {
-          "term": "ISCC 信息安全与对抗技术竞赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1ZXCMBcEn4/",
-          "exampleTitle": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍"
-        },
-        {
-          "term": "ISCC 竞赛介绍",
-          "exampleUrl": "https://www.bilibili.com/video/BV1ZXCMBcEn4/",
-          "exampleTitle": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "全国大学生信息安全与对抗技术竞赛深度解读（三）备赛技巧及建议",
-          "url": "https://www.bilibili.com/video/BV1wyCMBqEzp/",
-          "platform": "哔哩哔哩",
-          "author": "大学生竞赛侠",
-          "metric": "播放",
-          "count": 3040,
-          "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/65eef161c68aee49fced72a3fbf82ae1d8ce0134.jpg"
-        },
-        {
-          "title": "中国兵工学会ISCC2018 信息安全与对抗技术竞赛现场",
-          "url": "https://www.bilibili.com/video/BV1Vs411E7FF/",
-          "platform": "哔哩哔哩",
-          "author": "旋风_Shaw",
-          "metric": "播放",
-          "count": 1592,
-          "coverIndex": 1,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d876f727f3db9d04c141d7e351de42e6dc3ac739.jpg"
-        },
-        {
-          "title": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍",
-          "url": "https://www.bilibili.com/video/BV1ZXCMBcEn4/",
-          "platform": "哔哩哔哩",
-          "author": "大学生竞赛侠",
-          "metric": "播放",
-          "count": 1565,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1a49af20be66d337c1159eb2330e7e4408453892.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "digital-media",
@@ -3861,7 +1790,7 @@ window.CONTEST_DATA = {
       "category": "工程开发",
       "summary": "本站聚焦数字媒体技术、交互与智能应用作品，通过程序、图形或视觉技术实现可展示的数字产品。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -3910,8 +1839,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "digital-media-alt-2026"
@@ -3931,14 +1860,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -3947,93 +1876,7 @@ window.CONTEST_DATA = {
           "digital-media-alt-2026"
         ],
         "scope": "数字媒体技术、交互与智能创意项目"
-      },
-      "suggestedStartYear": 1,
-      "gradeReason": "从交互原型或数字媒体作品入手，记录设计与测试过程。",
-      "searchKeywords": [
-        {
-          "term": "数字媒体科技作品及创意竞赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1j9HC6kE2z/",
-          "exampleTitle": "全国大学生数字媒体科技作品及创意竞赛讲解"
-        },
-        {
-          "term": "数媒竞赛 国赛作品",
-          "exampleUrl": "https://www.bilibili.com/video/BV1o5bBztE4n/",
-          "exampleTitle": "2024年数媒竞赛全国现场总决赛回顾"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "【国二主讲】零基础入门全国大学生数字媒体科技作品及创意竞赛",
-          "url": "https://www.bilibili.com/video/BV1B8pgekEKw/",
-          "platform": "哔哩哔哩",
-          "author": "IG科创筑梦云课程",
-          "metric": "播放",
-          "count": 22182,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/aa2482623aa515ec8e6f77d1f375340152723a72.jpg"
-        },
-        {
-          "title": "[竞赛分享]—全国大学生数字媒体科技作品及创意竞赛",
-          "url": "https://blog.csdn.net/wenjiexiong/article/details/151804475",
-          "platform": "CSDN",
-          "author": "wenjie学长",
-          "metric": "阅读",
-          "count": 2634,
-          "coverIndex": 1,
-          "imageSource": "https://i-avatar.csdnimg.cn/9e50c01d10884816a82d4be279ee115b_wenjiexiong.jpg!1"
-        },
-        {
-          "title": "国赛全国大学生数字媒体科技作品及创意竞赛介绍",
-          "url": "https://www.bilibili.com/video/BV1nh411G7Pk/",
-          "platform": "哔哩哔哩",
-          "author": "高校竞赛",
-          "metric": "播放",
-          "count": 8150,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/7b244a85e8f31e0ca8b5fd8430a603b3f50ef643.jpg"
-        },
-        {
-          "title": "追梦日记｜第九届中国大学生数字媒体科技作品及创意竞赛全国二等奖",
-          "url": "https://www.bilibili.com/video/BV1c84y1c7Nw/",
-          "platform": "哔哩哔哩",
-          "author": "文小智_",
-          "metric": "播放",
-          "count": 5379,
-          "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/97fe5f30feb8519897df98e2464b4f05fe1d77c5.jpg"
-        },
-        {
-          "title": "第十届全国大学生数字媒体科技作品及创意竞赛参赛作品演示视频",
-          "url": "https://www.bilibili.com/video/BV1w8411373h/",
-          "platform": "哔哩哔哩",
-          "author": "中国文明好少年",
-          "metric": "播放",
-          "count": 3770,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/2155b35c022a3290cb9bc3ebe3167ea9af653d2a.jpg"
-        },
-        {
-          "title": "第十三届数字媒体科技作品及创意竞赛国赛三等奖",
-          "url": "https://www.bilibili.com/video/BV1yB4yzJEiS/",
-          "platform": "哔哩哔哩",
-          "author": "文聚星",
-          "metric": "播放",
-          "count": 2988,
-          "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/4b20a2d0fb209eb6e879513c164fb8e2e9a0bb17.jpg"
-        },
-        {
-          "title": "2021年第九届全国大学生数字媒体科技作品及创意竞赛国赛二等奖         NCDA江苏省二等奖",
-          "url": "https://www.bilibili.com/video/BV1tM411Y7fA/",
-          "platform": "哔哩哔哩",
-          "author": "昨夜路过雨",
-          "metric": "播放",
-          "count": 2930,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/c20235be88de74c08124a4c89feb711f12af019e.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "global-ai",
@@ -4044,7 +1887,7 @@ window.CONTEST_DATA = {
       "category": "数据智能",
       "summary": "围绕人工智能算法和应用赛题进行数据处理、模型训练与评测，适合机器学习、视觉和智能算法实践。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         2,
         3,
@@ -4053,7 +1896,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "正式在籍学生，依赛题选择本科生可参加的组别。",
       "teamFormat": "团队",
-      "teamSize": "按赛题组队，人数见所选赛题通知",
+      "teamSize": "按赛题组队，人数以赛题通知为准",
       "deliveryMode": "算法开发、评测与答辩",
       "courses": [
         "Python程序设计",
@@ -4092,8 +1935,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "global-ai-2026",
@@ -4114,7 +1957,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         },
         {
           "id": "global-ai-rule-2026",
@@ -4127,14 +1970,14 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "officialLink": {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
       },
       "yearVerification": {
         "year": 2026,
@@ -4144,113 +1987,7 @@ window.CONTEST_DATA = {
           "global-ai-rule-2026"
         ],
         "scope": "面向本科生的算法创新、应用及主题赛题"
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "掌握线性代数和模型训练基础后，再建立可复现的基线。",
-      "searchKeywords": [
-        {
-          "term": "AIC算法大赛 算法主题赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1C3sBzdES8/",
-          "exampleTitle": "AIC-算法主题赛 motionsense-基于AI的运动情绪识别反馈系统作品展示"
-        },
-        {
-          "term": "算法精英大赛 智慧社区",
-          "exampleUrl": "https://www.bilibili.com/video/BV1WW19zxE79/",
-          "exampleTitle": "恭祝2026第八届全球校园人工智能算法精英大赛智慧社区总决赛圆满收官，南京墨问科技全程技术支持保驾护航！"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "国二主讲【全球校园人工智能算法精英大赛】零基础入门",
-          "url": "https://www.bilibili.com/video/BV1nrskeGEUs/",
-          "platform": "哔哩哔哩",
-          "author": "IG科创筑梦云课程",
-          "metric": "播放",
-          "count": 36250,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/76221e064a96152fb030fc9975e239ae354cfcf0.jpg"
-        },
-        {
-          "title": "第七届全球校园人工智能算法精英大赛-算法巅峰赛产业命题赛--算法题科普",
-          "url": "https://blog.csdn.net/m0_66102593/article/details/151316421",
-          "platform": "CSDN",
-          "author": "珂朵莉酱",
-          "metric": "阅读",
-          "count": 8534,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/3c3f6cb490754916b48cbfa8603af05b_m0_66102593.jpg!1"
-        },
-        {
-          "title": "全球校园人工智能算法精英大赛-竞赛规则讲解",
-          "url": "https://www.bilibili.com/video/BV15U4reiEkg/",
-          "platform": "哔哩哔哩",
-          "author": "万创鑫诚",
-          "metric": "播放",
-          "count": 13022,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/fe0495ccd8296d5a92afcdd1d339a806df8966d3.jpg"
-        },
-        {
-          "title": "第七届全球校园人工智能算法精英大赛-算法巅峰赛产业命题赛第二赛季--前五题总结",
-          "url": "https://blog.csdn.net/m0_66102593/article/details/153705340",
-          "platform": "CSDN",
-          "author": "珂朵莉酱",
-          "metric": "阅读",
-          "count": 2424,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/3c3f6cb490754916b48cbfa8603af05b_m0_66102593.jpg!1"
-        },
-        {
-          "title": "全球校园人工智能算法精英大赛-快速入门",
-          "url": "https://www.bilibili.com/video/BV1k13i6qEvN/",
-          "platform": "哔哩哔哩",
-          "author": "数模精英",
-          "metric": "播放",
-          "count": 10718,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/96acfa86a5841cd41934146eec2db32be1be77ad.jpg"
-        },
-        {
-          "title": "全球校园人工智能算法精英大赛赛后总结",
-          "url": "https://blog.csdn.net/weixin_73884778/article/details/151364801",
-          "platform": "CSDN",
-          "author": "onlly494",
-          "metric": "阅读",
-          "count": 1709,
-          "coverIndex": 5,
-          "imageSource": "https://profile-avatar.csdnimg.cn/c51f3fa188cb42ffbee7dca16e3ba4f1_weixin_73884778.jpg!1"
-        },
-        {
-          "title": "《人工智能算法精英赛国三》但是满分",
-          "url": "https://www.bilibili.com/video/BV1RwzKY5EUQ/",
-          "platform": "哔哩哔哩",
-          "author": "落花生XD",
-          "metric": "播放",
-          "count": 10489,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/1757610432570087475650ae6a1dcc6ce0511a42.jpg"
-        },
-        {
-          "title": "全球校园人工智能算法精英大赛智慧社区赛道仿真完赛演示",
-          "url": "https://www.bilibili.com/video/BV1aVxozcEu7/",
-          "platform": "哔哩哔哩",
-          "author": "Alice_西风",
-          "metric": "播放",
-          "count": 7523,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6a7e3107656748dad4bfcf2a7b71f27370eeff3c.jpg"
-        },
-        {
-          "title": "全球校园人工智能算法精英大赛深度讲解（一）竞赛介绍",
-          "url": "https://www.bilibili.com/video/BV1eNy6B7EMG/",
-          "platform": "哔哩哔哩",
-          "author": "大学生竞赛侠",
-          "metric": "播放",
-          "count": 4503,
-          "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/7c646222bdc9fb7d974498852d747e76928e6199.jpg"
-        }
-      ]
+      }
     },
     {
       "id": "outsourcing",
@@ -4261,7 +1998,7 @@ window.CONTEST_DATA = {
       "catalogName": "中国大学生服务外包创新创业大赛",
       "summary": "针对企业技术命题设计并实现软件服务，训练需求理解、数据库与Web开发、系统集成和团队交付。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -4271,7 +2008,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "在校大学生及规定毕业时限内学生；本科生可参与，按分组要求组队。",
       "teamFormat": "团队",
-      "teamSize": "按所选赛道的组队人数报名",
+      "teamSize": "团队参赛；人数以赛道规则为准",
       "deliveryMode": "企业命题、开发交付和答辩",
       "courses": [
         "软件工程",
@@ -4302,8 +2039,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-03-31",
         "status": "partial",
-        "windowText": "报名延期至 2026-03-31 16:00",
-        "note": "",
+        "windowText": "延期至2026-03-31 16:00；开始日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "outsourcing-2026",
@@ -4323,7 +2060,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         },
         {
           "id": "outsourcing-extension-2026",
@@ -4336,7 +2073,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "yearVerification": {
@@ -4353,134 +2090,8 @@ window.CONTEST_DATA = {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "有团队项目经验后，练习把需求拆成可验收的功能。",
-      "searchKeywords": [
-        {
-          "term": "第十七届服创大赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1DCw3zzE4W/",
-          "exampleTitle": "第十七届服创大赛企业直播答疑回放-【A09】中国移动通信集团山东有限公司"
-        },
-        {
-          "term": "服务外包创新创业大赛 获奖作品",
-          "exampleUrl": "https://www.bilibili.com/video/BV14hMQzaEfw/",
-          "exampleTitle": "获奖作品——第十六届中国大学生服务外包创新创业大赛"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第十二届中国大学生服务外包创新创业大赛作品",
-          "url": "https://www.bilibili.com/video/BV1ag411g7yH/",
-          "platform": "哔哩哔哩",
-          "author": "Burningcs",
-          "metric": "播放",
-          "count": 20270,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/49a8c3c1cabb98eb31229d9d04a9f25a03d92f6b.jpg"
-        },
-        {
-          "title": "如何评价中国大学生服务外包创新创业大赛？",
-          "url": "https://www.zhihu.com/question/65725046/answer/234135762",
-          "platform": "知乎",
-          "author": "Ponkux",
-          "metric": "赞同",
-          "count": 132,
-          "coverIndex": 1,
-          "imageSource": "https://picx.zhimg.com/50/83d52f688ce0d6e61763160c7adcba9a_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "2017服务外包创新创业大赛感想",
-          "url": "https://blog.csdn.net/qq_35211818/article/details/78009260",
-          "platform": "CSDN",
-          "author": "橙子AQA",
-          "metric": "阅读",
-          "count": 14452,
-          "coverIndex": 2,
-          "imageSource": "https://profile-avatar.csdnimg.cn/cea7f309bb8f47b291165e57a8609152_qq_35211818.jpg!1"
-        },
-        {
-          "title": "获奖作品——第十六届中国大学生服务外包创新创业大赛",
-          "url": "https://www.bilibili.com/video/BV14hMQzaEfw/",
-          "platform": "哔哩哔哩",
-          "author": "夏紫沫2402",
-          "metric": "播放",
-          "count": 11558,
-          "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/a36702e0d728d3505142ef417df3074dcdbd46dc.jpg"
-        },
-        {
-          "title": "如何评价中国大学生服务外包创新创业大赛？",
-          "url": "https://www.zhihu.com/question/65725046/answer/1438748471",
-          "platform": "知乎",
-          "author": "missima",
-          "metric": "赞同",
-          "count": 22,
-          "coverIndex": 4,
-          "imageSource": "https://picx.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "第十届中国大学生服务外包创新创业大赛总结",
-          "url": "https://blog.csdn.net/hujinhong145/article/details/92794259",
-          "platform": "CSDN",
-          "author": "JacksTim",
-          "metric": "阅读",
-          "count": 8939,
-          "coverIndex": 5,
-          "imageSource": "https://i-avatar.csdnimg.cn/dfd1a91bac114e23a5700dbc2423adb3_hujinhong145.jpg!1"
-        },
-        {
-          "title": "第15届中国大学生服务外包创新创业大赛全国赛决赛",
-          "url": "https://www.bilibili.com/video/BV1D6Y4eKEtR/",
-          "platform": "哔哩哔哩",
-          "author": "中南大学费老师",
-          "metric": "播放",
-          "count": 7925,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/efec9872f0675ab0f9bc918f4571637debc564e0.jpg"
-        },
-        {
-          "title": "如何评价中国大学生服务外包创新创业大赛？",
-          "url": "https://www.zhihu.com/question/65725046/answer/3032657248",
-          "platform": "知乎",
-          "author": "唯我一个浪",
-          "metric": "赞同",
-          "count": 9,
-          "coverIndex": 7,
-          "imageSource": "https://picx.zhimg.com/50/v2-abed1a8c04700ba7d72b45195223e0ff_l.jpg?source=26029b8c"
-        },
-        {
-          "title": "第十三届中国大学生服务外包创新创业大赛中部赛区一等奖，国家级二等奖——[A12]基于教考分离的在线考试系统设计与开发",
-          "url": "https://www.bilibili.com/video/BV198411Z7pH/",
-          "platform": "哔哩哔哩",
-          "author": "他咳咳咳咳咳饿了可乐",
-          "metric": "播放",
-          "count": 7835,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/009edf3eabc68be5f95ee336210cc7d3a15986cf.jpg"
-        },
-        {
-          "title": "第十四届中国大学生服务外包创新创业大赛 【A02】基于百度飞桨的3D医疗数据智能解析平台",
-          "url": "https://www.bilibili.com/video/BV1pN41187Ws/",
-          "platform": "哔哩哔哩",
-          "author": "江翎110",
-          "metric": "播放",
-          "count": 7423,
-          "coverIndex": 9,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/13ea23550501089c8de881c81db34e2af6513edf.jpg"
-        },
-        {
-          "title": "第十五届中国大学生服务外包创新创业大赛全国三等奖 【A03】井盖隐患智能识别【移动创新院】",
-          "url": "https://www.bilibili.com/video/BV1wPbze1EqV/",
-          "platform": "哔哩哔哩",
-          "author": "岛屿绕城",
-          "metric": "播放",
-          "count": 6507,
-          "coverIndex": 10,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/10cfc179e1bde2341240bcfe55f87b69c38439e9.jpg"
-        }
-      ]
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
+      }
     },
     {
       "id": "c4-bigdata",
@@ -4491,7 +2102,7 @@ window.CONTEST_DATA = {
       "catalogName": "中国高校计算机大赛",
       "summary": "围绕真实数据任务完成建模与算法评测，实践数据清洗、特征工程、机器学习和结果分析。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -4533,7 +2144,7 @@ window.CONTEST_DATA = {
         "end": "2026-07-15",
         "status": "complete",
         "windowText": "2026-03-26 至 2026-07-15",
-        "note": "",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "c4-bigdata-2026"
@@ -4552,7 +2163,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "yearVerification": {
@@ -4568,102 +2179,8 @@ window.CONTEST_DATA = {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
-      },
-      "competitionDates": [
-        {
-          "start": "2026-03-26",
-          "end": "2026-08-02",
-          "label": "线上赛 · 按赛前公告日程",
-          "sourceUrl": "https://sci.upc.edu.cn/2026/0323/c22611a490678/page.htm"
-        }
-      ],
-      "suggestedStartYear": 3,
-      "gradeReason": "掌握数据分析后，比较基线方案与改进方案的效果。",
-      "searchKeywords": [
-        {
-          "term": "中国高校计算机大赛 大数据挑战赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1FaavzcE41/",
-          "exampleTitle": "2025中国高校计算机大赛—大数据挑战赛全国总决赛"
-        },
-        {
-          "term": "中国高校大数据挑战赛 赛题解析",
-          "exampleUrl": "https://www.bilibili.com/video/BV1NA5f6jEDi/",
-          "exampleTitle": "2026中国高校大数据挑战赛 第3次解析"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "2024中国高校计算机大赛——大数据挑战赛赛题简介及Kaggle Notebook的使用",
-          "url": "https://www.bilibili.com/video/BV1nDgWepEq5/",
-          "platform": "哔哩哔哩",
-          "author": "BruceQD",
-          "metric": "播放",
-          "count": 9434,
-          "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/583a19f8370fdec570e0fe74ce49f45306821982.jpg"
-        },
-        {
-          "title": "2018中国高校计算机大赛—大数据挑战赛（top2解题方案）",
-          "url": "https://blog.csdn.net/m0_37922734/article/details/82663765",
-          "platform": "CSDN",
-          "author": "Wanderist_ZK",
-          "metric": "阅读",
-          "count": 9584,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/d4658356e074442ea81c88f9a1beb59b_m0_37922734.jpg!1"
-        },
-        {
-          "title": "中国高校计算机大赛——大数据挑战赛2025 第2次讲解（赛题任务、评价指标、数据集和baseline）",
-          "url": "https://www.bilibili.com/video/BV1fwjHzEETV/",
-          "platform": "哔哩哔哩",
-          "author": "BruceQD",
-          "metric": "播放",
-          "count": 5559,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/1cb6b875fdbf181df123973242f43e91c037dac2.jpg"
-        },
-        {
-          "title": "【2022中国高校计算机大赛 微信大数据挑战赛】Top 1-6 方案总结",
-          "url": "https://blog.csdn.net/weixin_43646592/article/details/126904740",
-          "platform": "CSDN",
-          "author": "#苦行僧",
-          "metric": "阅读",
-          "count": 4888,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/7db31b6fe45943978f2d39ab13b61144_weixin_43646592.jpg!1"
-        },
-        {
-          "title": "2025中国高校计算机大赛—大数据挑战赛全国总决赛",
-          "url": "https://www.bilibili.com/video/BV1FaavzcE41/",
-          "platform": "哔哩哔哩",
-          "author": "爱学习的小刚子",
-          "metric": "播放",
-          "count": 3568,
-          "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ea1494a79b648914537084ad9c3fa8bd9d165cee.jpg"
-        },
-        {
-          "title": "2023中国高校计算机大赛—大数据挑战赛你报名了吗？",
-          "url": "https://www.bilibili.com/video/BV1ro4y1778e/",
-          "platform": "哔哩哔哩",
-          "author": "云智慧AIOps研究院",
-          "metric": "播放",
-          "count": 2137,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/3c607d3372b955ad97cc60e208b666c801376ea8.jpg"
-        },
-        {
-          "title": "“2023中国高校计算机大赛——大数据挑战赛“决赛争霸",
-          "url": "https://www.bilibili.com/video/BV1RP411a7FT/",
-          "platform": "哔哩哔哩",
-          "author": "云智慧AIOps研究院",
-          "metric": "播放",
-          "count": 509,
-          "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/091dbbee43bf9e8a0ac25f9667cfd8c661f89b15.jpg"
-        }
-      ]
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
+      }
     },
     {
       "id": "c4-ai",
@@ -4674,7 +2191,7 @@ window.CONTEST_DATA = {
       "catalogName": "中国高校计算机大赛",
       "summary": "结合人工智能工具与计算平台制作创意应用，重点把模型或算法转化为可运行、可演示的软件方案。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -4715,8 +2232,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": "2026-07-26",
         "status": "partial",
-        "windowText": "报名及组队截止 2026-07-26（长沙理工大学校赛通知）",
-        "note": "长沙理工大学校赛使用赛事官方平台。每名选手限报一支队伍，单人参赛也要在平台组队。",
+        "windowText": "2026-07-26 截止；开始日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "c4-ai-2026"
@@ -4735,7 +2252,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "yearVerification": {
@@ -4751,104 +2268,8 @@ window.CONTEST_DATA = {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "先做可运行的模型原型，再准备演示与项目说明。",
-      "searchKeywords": [
-        {
-          "term": "中国高校计算机大赛 人工智能创意赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV1eB4y197FT/",
-          "exampleTitle": "2021年中国高校计算机大赛-人工智能创意赛一等奖作品——来自中南大学的CSU团队的墨智AI-书法智能教学系统"
-        },
-        {
-          "term": "C4-AI 参赛作品",
-          "exampleUrl": "https://www.bilibili.com/video/BV1Gu4V6ZEi9/",
-          "exampleTitle": "【2026C4-AI】JianJiCode"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "2021年中国高校计算机大赛-人工智能创意赛二等奖作品——来自北京理工大学的BIT可达鸭团队的“AI鹰眼”驾驶员守护系统",
-          "url": "https://www.bilibili.com/video/BV1HY4y157VX/",
-          "platform": "哔哩哔哩",
-          "author": "小个哩个白",
-          "metric": "播放",
-          "count": 10856,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/cd70a9caf109206dbacf9458a103ad10c1ac1ba2.jpg"
-        },
-        {
-          "title": "重磅！2023中国高校计算机大赛-人工智能创意赛结果出炉",
-          "url": "https://blog.csdn.net/m0_37482190/article/details/134922813",
-          "platform": "CSDN",
-          "author": "鲲志说",
-          "metric": "阅读",
-          "count": 5400,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/eb20a9f266604b2eb1c61ffefa6fa2e9_m0_37482190.jpg!1"
-        },
-        {
-          "title": "2021年中国高校计算机大赛-人工智能创意赛一等奖作品——来自中国科学院大学的33得9团队的AI GuideDog",
-          "url": "https://www.bilibili.com/video/BV1a54y1Z7DA/",
-          "platform": "哔哩哔哩",
-          "author": "小个哩个白",
-          "metric": "播放",
-          "count": 5140,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ff9f65c63319a0daad2d8e8244976f3f19697653.jpg"
-        },
-        {
-          "title": "2023年“中国高校计算机大赛-人工智能创意赛”总决赛获奖名单公示",
-          "url": "https://blog.csdn.net/weixin_45449540/article/details/135075218",
-          "platform": "CSDN",
-          "author": "百度大脑",
-          "metric": "阅读",
-          "count": 1483,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/e90fdfbaa2f7488397d3ea4519d18d25_weixin_45449540.jpg!1"
-        },
-        {
-          "title": "2021年中国高校计算机大赛-人工智能创意赛一等奖作品——来自中南大学的CSU团队的墨智AI-书法智能教学系统",
-          "url": "https://www.bilibili.com/video/BV1eB4y197FT/",
-          "platform": "哔哩哔哩",
-          "author": "小个哩个白",
-          "metric": "播放",
-          "count": 4632,
-          "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2199f1f428d76c2a9153f8d5646c01f1599bfe2b.jpg"
-        },
-        {
-          "title": "2021年中国高校计算机大赛-人工智能创意赛二等奖作品——来自河南理工大学的边考研边参赛团队的基于飞桨的护“心”健康辅助听诊系统",
-          "url": "https://www.bilibili.com/video/BV1TF411L7pr/",
-          "platform": "哔哩哔哩",
-          "author": "小个哩个白",
-          "metric": "播放",
-          "count": 3488,
-          "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4d8381a1726bd7d05cdd41ddc75589faf8e3a3d1.jpg"
-        },
-        {
-          "title": "2021年中国高校计算机大赛-人工智能创意赛二等奖作品——来自大连理工大学的ZMD团队的基于 ST-GCN 时空图卷积网络的花样滑冰动作识别",
-          "url": "https://www.bilibili.com/video/BV1wU4y1U7QB/",
-          "platform": "哔哩哔哩",
-          "author": "小个哩个白",
-          "metric": "播放",
-          "count": 3239,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d506052c1ea7f238691ca7e01295111111ce24c3.jpg"
-        },
-        {
-          "title": "2023年中国高校计算机大赛人工智能创意赛启动，大学生用AI为《流浪地球3》帮忙！",
-          "url": "https://www.bilibili.com/video/BV1SW4y1S7PD/",
-          "platform": "哔哩哔哩",
-          "author": "飞桨PaddlePaddle",
-          "metric": "播放",
-          "count": 2940,
-          "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/4e464ab9087f433a7c9fdfbab8b0fb5d574d53cf.jpg"
-        }
-      ]
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
+      }
     },
     {
       "id": "compiler26",
@@ -4859,7 +2280,7 @@ window.CONTEST_DATA = {
       "catalogName": "全国大学生计算机系统能力大赛",
       "summary": "设计和实现编译系统，完成语言分析、代码生成与优化，在正确性和性能评测中检验编译原理知识。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -4900,8 +2321,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "compiler26-2026"
@@ -4920,7 +2341,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "yearVerification": {
@@ -4936,112 +2357,8 @@ window.CONTEST_DATA = {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "学过编译原理后，从一个可测试的编译阶段入手。",
-      "competitionDates": [
-        {
-          "start": "2026-08-18",
-          "end": "2026-08-20",
-          "label": "编译系统设计赛全国总决赛 · 南开大学",
-          "sourceUrl": "https://cc.nankai.edu.cn/2026/0825/c13291a601445/page.htm"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "毕昇杯 编译系统设计赛",
-          "exampleUrl": "https://www.bilibili.com/video/BV19m5NzdE25/",
-          "exampleTitle": "2025编译系统设计赛（华为毕昇杯）"
-        },
-        {
-          "term": "华为毕昇杯技术培训会 编译原理",
-          "exampleUrl": "https://www.bilibili.com/video/BV1jh4y157wh/",
-          "exampleTitle": "2023年华为毕昇杯技术培训会 | 第七场（2）：CUDA特性及其硬件指令编译"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "2022全国大学生系统能力大赛编译系统设计赛第一场技术培训",
-          "url": "https://www.bilibili.com/video/BV11R4y1A7Hp/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 2400,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/2b6eea42509858e923c8000532bb01899c5de331.jpg"
-        },
-        {
-          "title": "哈工大陈鄞编译原理_陈文光：首届全国大学生计算机系统能力大赛编译系统设计赛作品总结...",
-          "url": "https://blog.csdn.net/weixin_32596769/article/details/113332300",
-          "platform": "CSDN",
-          "author": "我不勇敢",
-          "metric": "阅读",
-          "count": 1626,
-          "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/584040b5d46941388f817734ba540752_weixin_32596769.jpg!1"
-        },
-        {
-          "title": "2022全国大学生系统能力大赛编译系统设计赛第2场技术培训",
-          "url": "https://www.bilibili.com/video/BV17g411d7wj/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 1208,
-          "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/64795a67c14696bcfa03efdf332b2d4ffbff4908.jpg"
-        },
-        {
-          "title": "2022华为毕昇杯获奖作品：SysY至ARM架构编译器设计与实现",
-          "url": "https://blog.csdn.net/weixin_42612804/article/details/154058789",
-          "platform": "CSDN",
-          "author": "贫僧法号止尘",
-          "metric": "阅读",
-          "count": 599,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/162d0f44081f48208f457eeba106b94d_weixin_42612804.jpg!1"
-        },
-        {
-          "title": "2022全国大学生计算机系统能力大赛编译系统大赛第5场技术直播",
-          "url": "https://www.bilibili.com/video/BV19T411u7yv/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 828,
-          "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6d850aa6897e207998e51c6165e79564912c99e3.jpg"
-        },
-        {
-          "title": "2022全国大学生系统能力大赛编译系统设计赛第2场直播回放",
-          "url": "https://www.bilibili.com/video/BV18g41197h5/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 757,
-          "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d01bd014a39e7703ec3d9b824457eec30be60d52.jpg"
-        },
-        {
-          "title": "2022全国大学生计算机系统能力大赛编译大赛第3场直播回放",
-          "url": "https://www.bilibili.com/video/BV1wF411c75B/",
-          "platform": "哔哩哔哩",
-          "author": "计算机系统能力大赛",
-          "metric": "播放",
-          "count": 756,
-          "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/4dd5c9a8c73fb767152565f9182c09e4c721a3a2.jpg"
-        },
-        {
-          "title": "【 2021年全国大学生编译系统设计大赛决赛获奖结果】",
-          "url": "https://www.bilibili.com/video/BV1Pf4y1H7Jw/",
-          "platform": "哔哩哔哩",
-          "author": "希冀一体化平台",
-          "metric": "播放",
-          "count": 562,
-          "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/8da41f4c5cdcc9235de0941394cf1cff987622c0.jpg"
-        }
-      ]
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
+      }
     },
     {
       "id": "cpu26",
@@ -5052,7 +2369,7 @@ window.CONTEST_DATA = {
       "catalogName": "全国大学生计算机系统能力大赛",
       "summary": "通过CPU设计、验证和运行评测理解计算机底层，连接数字逻辑、指令集与体系结构知识。",
       "level": "榜单内",
-      "levelNote": "目录序号用于查表，A 类认定见本校竞赛目录。",
+      "levelNote": "目录归属以已核实的竞赛目录及公开校对材料为依据；序号不是排名，A类认定以本校政策为准。",
       "grades": [
         1,
         2,
@@ -5062,7 +2379,7 @@ window.CONTEST_DATA = {
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
       "eligibility": "高校学生，按个人/团体赛技术方案核对资格。",
       "teamFormat": "个人/团队",
-      "teamSize": "可选个人赛或团体赛，队伍人数见团体赛章程",
+      "teamSize": "个人或团队；团队人数以章程为准",
       "deliveryMode": "CPU设计、验证和现场决赛",
       "courses": [
         "计算机组成",
@@ -5093,8 +2410,8 @@ window.CONTEST_DATA = {
         "start": null,
         "end": null,
         "status": "unknown",
-        "windowText": "暂无全国统一报名日期记录",
-        "note": "龙芯杯分个人赛和团体赛，入围名单见决赛通知。",
+        "windowText": "2026届已核实；统一报名起止日未核实",
+        "note": "仅限所注明的2026届赛道/赛区；学校选拔要求请另查本校通知。",
         "months": [],
         "sourceIds": [
           "cpu26-2026"
@@ -5113,7 +2430,7 @@ window.CONTEST_DATA = {
             "2026届次或赛季",
             "本条注明的赛道信息"
           ],
-          "accessNote": ""
+          "accessNote": "已核对当届通知；未核实的具体日期和人数不推测。"
         }
       ],
       "yearVerification": {
@@ -5129,148 +2446,8 @@ window.CONTEST_DATA = {
         "status": "verified",
         "checkedAt": "2026-11-26",
         "label": "前往赛事官网",
-        "note": ""
-      },
-      "suggestedStartYear": 3,
-      "gradeReason": "学过计算机组成后，尝试实现并验证一个处理器模块。",
-      "competitionDates": [
-        {
-          "start": "2026-08-22",
-          "end": "2026-08-22",
-          "label": "龙芯杯全国决赛 · 团体指令集答题与展示",
-          "sourceUrl": "https://www.nscscc.com/?p=940"
-        },
-        {
-          "start": "2026-08-23",
-          "end": "2026-08-23",
-          "label": "龙芯杯全国决赛 · 个人指令集答题、团体答辩",
-          "sourceUrl": "https://www.nscscc.com/?p=940"
-        }
-      ],
-      "searchKeywords": [
-        {
-          "term": "龙芯杯 CPU设计",
-          "exampleUrl": "https://www.bilibili.com/video/BV1i1eneaEMk/",
-          "exampleTitle": "第八届\"龙芯杯\"团队赛决赛作品展示_重庆大学Archer say maybe_NSCSCC2024"
-        },
-        {
-          "term": "龙芯杯 CPU 个人赛经验分享",
-          "exampleUrl": "https://www.bilibili.com/video/BV1PxsLeBEu5/",
-          "exampleTitle": "龙芯杯个人赛经验分享 - 杨骐嘉 - 一生一芯双周分享会"
-        }
-      ],
-      "socialHighlights": [
-        {
-          "title": "第八届\"龙芯杯\"团队赛决赛作品展示_重庆大学Archer say maybe_NSCSCC2024",
-          "url": "https://www.bilibili.com/video/BV1i1eneaEMk/",
-          "platform": "哔哩哔哩",
-          "author": "加菲猫正在学习",
-          "metric": "播放",
-          "count": 8878,
-          "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d6ea44a94b297f0c5408af11a56d5ad495824456.jpg"
-        },
-        {
-          "title": "NSCSCC2022 龙芯杯参赛总结",
-          "url": "https://blog.csdn.net/weixin_51016721/article/details/128831558",
-          "platform": "CSDN",
-          "author": "Mimasss",
-          "metric": "阅读",
-          "count": 11284,
-          "coverIndex": 1,
-          "imageSource": "https://i-blog.csdnimg.cn/blog_migrate/8dbd8678e60d1b332e046d2b745d9635.png"
-        },
-        {
-          "title": "历届龙芯杯培训视频",
-          "url": "https://www.bilibili.com/video/BV1sZ4y1u7Fc/",
-          "platform": "哔哩哔哩",
-          "author": "吕昱峰-CQU弟中弟",
-          "metric": "播放",
-          "count": 8108,
-          "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/341401dadb6ae917d856dcf16bbbb3c30888a60f.jpg"
-        },
-        {
-          "title": "龙芯杯的若干准备",
-          "url": "https://blog.csdn.net/weixin_44737922/article/details/106733165",
-          "platform": "CSDN",
-          "author": "waiting不是违停",
-          "metric": "阅读",
-          "count": 9856,
-          "coverIndex": 3,
-          "imageSource": "https://profile-avatar.csdnimg.cn/72396b5f61454feabe337fbfa12468ee_weixin_44737922.jpg!1"
-        },
-        {
-          "title": "第五届“龙芯杯”全国大学生计算机系统能力培养大赛",
-          "url": "https://www.bilibili.com/video/BV1kK411w7i5/",
-          "platform": "哔哩哔哩",
-          "author": "龙芯中科",
-          "metric": "播放",
-          "count": 5999,
-          "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b5edd54c40c99c0c7677a2753db7fd2fb5c64ba6.jpg"
-        },
-        {
-          "title": "龙芯杯系统能力竞赛CPU赛道参赛准备",
-          "url": "https://blog.csdn.net/m0_61106585/article/details/124532146",
-          "platform": "CSDN",
-          "author": "上海老馄饨",
-          "metric": "阅读",
-          "count": 2839,
-          "coverIndex": 5,
-          "imageSource": "https://i-blog.csdnimg.cn/blog_migrate/7c09400cc38f85288ec40af176f91496.png"
-        },
-        {
-          "title": "龙芯杯个人赛经验分享 - 杨骐嘉 - 一生一芯双周分享会",
-          "url": "https://www.bilibili.com/video/BV1PxsLeBEu5/",
-          "platform": "哔哩哔哩",
-          "author": "高级体系结构研讨会",
-          "metric": "播放",
-          "count": 5226,
-          "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/9f4cf14fbf5246a68b62c6c0ab83690ca3c7d7bf.jpg"
-        },
-        {
-          "title": "【CQUT】从零开始龙芯杯-初章",
-          "url": "https://blog.csdn.net/weixin_73689971/article/details/143492869",
-          "platform": "CSDN",
-          "author": "郭海蜇",
-          "metric": "阅读",
-          "count": 2473,
-          "coverIndex": 7,
-          "imageSource": "https://profile-avatar.csdnimg.cn/1c333fd21e1a40e8a073d656e9d59257_weixin_73689971.jpg!1"
-        },
-        {
-          "title": "龙芯杯特等奖经验分享 - 韩乐桐 - 一生一芯UBL主题分享",
-          "url": "https://www.bilibili.com/video/BV1SF1fB4EuG/",
-          "platform": "哔哩哔哩",
-          "author": "高级体系结构研讨会",
-          "metric": "播放",
-          "count": 3647,
-          "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/850c3dd867e2eb2e702f59b2992c1ea574b61869.jpg"
-        },
-        {
-          "title": "2025年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）全国总决赛",
-          "url": "https://www.bilibili.com/video/BV1F7YcziEia/",
-          "platform": "哔哩哔哩",
-          "author": "龙芯中科",
-          "metric": "播放",
-          "count": 3440,
-          "coverIndex": 9,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/b998777b5c4e222f986148885a1f3aa9176f1b36.jpg"
-        },
-        {
-          "title": "从“一生一芯”到”龙芯杯”个人赛 - 章廷宽 - 一生一芯UBL主题分享",
-          "url": "https://www.bilibili.com/video/BV1MnxRzUEEa/",
-          "platform": "哔哩哔哩",
-          "author": "高级体系结构研讨会",
-          "metric": "播放",
-          "count": 3059,
-          "coverIndex": 10,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a17f158230cfa12327a560e08bd1a9433462cec5.jpg"
-        }
-      ]
+        "note": "浏览器已核对可访问且赛事身份正确。官网可能展示下一届；本页规则以所列2026通知为准."
+      }
     }
   ]
 };

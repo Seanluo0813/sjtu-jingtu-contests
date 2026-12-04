@@ -4,7 +4,7 @@
     'gradeRoutes','savedContests','participation','sources'];
   const positions = new Map();
   const returnLabels = {contestList:'返回赛事列表', learningMatch:'返回匹配结果', calendar:'返回赛程',
-    analysis:'返回课程与赛事', courseMatrix:'返回关联矩阵', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
+    analysis:'返回课程与赛事', courseMatrix:'返回关联图', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
   const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
   let detailOrigin;
   let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;

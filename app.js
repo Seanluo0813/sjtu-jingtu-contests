@@ -82,9 +82,11 @@
       <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
       <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
       <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong></div></div>
+      <section id="contestQuestions" class="detail-section contest-questions"></section>
       <section class="detail-section contest-coverage"><div class="detail-section-head"><h3>相关赛事信息</h3><span title="同一平台按已核对作品的播放量、阅读量或赞同数选取">各平台高热内容 · ${esc(data.meta.socialChecked)}</span></div><div id="contestMedia"></div></section>
       <section class="detail-section"><div id="contestCourses"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
       <section class="detail-section evidence-section"><h3>赛事资料</h3>${r.note ? `<p class="detail-note">${esc(r.note)}</p>` : ''}<div class="evidence-list">${c.evidence.map(e => e.linkUnavailable ? `<div class="evidence-unavailable"><span>${esc(e.title)}<small>当届来源 · 链接暂不可用：${esc(e.linkUnavailable)}</small></span></div>` : `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}<small>${esc((e.supports || []).join('、'))} · ${esc(e.accessed)}${e.accessNote?' · '+esc(e.accessNote):''}</small></span>${ext}</a>`).join('')}</div></section>`;
+    window.JingtuQuestions.mount($('#contestQuestions'),c);
     window.JingtuContestInfo.renderMedia($('#contestMedia'),c);
     window.JingtuContestInfo.mountCourses($('#contestCourses'),c,all,coursePractice);
     window.JingtuPreparation.mount($('#detail'), c);
@@ -384,7 +386,7 @@
     $('#courseRank').hidden = view !== 'bars';
     $('#courseMatrix').hidden = view !== 'matrix';
     $('#analysis .sectionhead .muted').textContent = view === 'matrix'
-      ? `${matrixCourses.length} 门代表课程 · 全部 ${all.length} 项赛事` : '统计随赛事目录筛选更新';
+      ? `${allCourseNames.length} 门课程 · 全部 ${all.length} 项赛事` : '统计随赛事目录筛选更新';
     $('#courseViewSwitch').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     });
@@ -397,16 +399,15 @@
     controls.id = 'courseViewSwitch';
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', '课程与赛事视图');
-    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button><button type="button" data-view="matrix" aria-controls="courseMatrix" aria-pressed="false">关联矩阵</button>';
+    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button><button type="button" data-view="matrix" aria-controls="courseMatrix" aria-pressed="false">关联图</button>';
     controls.addEventListener('click', event => {
       const button = event.target.closest('button[data-view]');
       if (button) router.go(courseViewRoutes[button.dataset.view],button);
     });
     $('#analysis .coursebox .charthead').append(controls);
     $('#courseCloudViewport').insertAdjacentHTML('afterend', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section><div id="courseRank" hidden></div>');
-    $('#courseRank').insertAdjacentHTML('afterend',matrixMarkup());
-    $('#courseMatrix').addEventListener('click',selectMatrixRelation);
-    syncMatrix();
+    $('#courseRank').insertAdjacentHTML('afterend','<section id="courseMatrix" aria-label="课程与赛事关联图" hidden></section>');
+    window.JingtuCourseRelations.mount($('#courseMatrix'), all, allCourseNames, coursePractice);
     $('#courseDrill').addEventListener('click', event => {
       if (event.target.closest('[data-cloud-back]')) changeCloudFocus('',cloud.querySelector('.course-focus'));
     });
@@ -963,7 +964,6 @@
     if (savedKey !== lastSaved) { lastSaved = savedKey; updateSaved(); }
     renderCompare();
   }
-  const matrixCourses = ['程序设计','数据结构','算法设计','计算机组成','操作系统','计算机网络','数据库','软件工程','人工智能','机器学习','信息安全','嵌入式系统'];
   const allCourseNames = [...new Set(all.flatMap(c => c.courses))].sort((a,b) => a.localeCompare(b,'zh-CN'));
   const gradePlans = [
     {name:'大一', goal:'从一门基础课开始', steps:['选一门已学课程','完成一道往届题','记录解题过程'], focus:['程序设计','数据结构','高等数学']},
@@ -971,63 +971,9 @@
     {name:'大三', goal:'把课程知识做成项目', steps:['明确分工','完成可运行原型','准备测试与答辩'], focus:['机器学习','软件工程','嵌入式系统']},
     {name:'大四', goal:'把成果整理为作品', steps:['选与毕业设计相近的题目','复现实验或系统','整理可展示的作品'], focus:['软件工程','操作系统','数据库']}
   ];
-  let chosenCourse = '', chosenContest = '', chosenGrade = 1;
+  let chosenGrade = 1;
   const planLink = c => `<a href="#contest/${encodeURIComponent(c.id)}" data-plan-link="${esc(c.id)}">${esc(c.name)}</a>`;
   const planOptions = list => list.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
-
-  function matrixMarkup() {
-    const headings = all.map(c => `<th scope="col" data-mcol="${esc(c.id)}"><button type="button" data-mcontest="${esc(c.id)}" aria-pressed="false">${esc(c.name)}</button></th>`);
-    const rows = matrixCourses.map(course => {
-      const cells = all.map(c => {
-        const linked = c.courses.includes(course);
-        return `<td class="${linked?'linked':''}" data-mcol="${esc(c.id)}"><button type="button" data-mcell="${esc(c.id)}" aria-label="${esc(course)}与${esc(c.name)}：${linked?'有关联':'未标注'}">${linked?'●':'—'}</button></td>`;
-      });
-      return `<tr data-mrow="${esc(course)}"><th scope="row"><button type="button" data-mcourse="${esc(course)}" aria-pressed="false">${esc(course)}</button></th>${cells.join('')}</tr>`;
-    });
-    return `<section id="courseMatrix" aria-label="课程与赛事关联矩阵" hidden>
-      <p class="matrix-hint">点击课程或赛事名称，高亮对应关系。点击交叉格可查看关联情况和课程练习示例。</p>
-      <div class="matrix-key"><span>● 已有关联</span><span>— 暂未标注</span><button type="button" class="plan-action" id="matrixClear" hidden>清除选择</button></div>
-      <div class="matrix-scroll" tabindex="0" role="region" aria-label="课程与赛事关联，可横向滚动查看全部赛事"><table class="matrix"><caption class="sr-only">12 门代表课程与 ${all.length} 项赛事的关联</caption><thead><tr><th scope="col">课程 / 赛事</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
-      <div id="matrixReading" class="matrix-reading" role="status"></div></section>`;
-  }
-
-  function syncMatrix() {
-    const selected = byId(chosenContest);
-    const hasSelection = Boolean(chosenCourse || selected);
-    const table = $('#courseMatrix .matrix');
-    table.classList.toggle('matrix-inspecting',hasSelection);
-    for (const row of table.tBodies[0].rows) {
-      const course = row.dataset.mrow;
-      const rowMatch = course===chosenCourse || (!chosenCourse && selected?.courses.includes(course));
-      row.cells[0].classList.toggle('matrix-match',Boolean(rowMatch));
-      row.cells[0].firstElementChild.setAttribute('aria-pressed',String(course===chosenCourse));
-      for (const cell of [...row.cells].slice(1)) {
-        const inSelection = (!chosenCourse || chosenCourse===course) && (!selected || cell.dataset.mcol===selected.id);
-        cell.classList.toggle('matrix-hit',hasSelection && inSelection && (cell.classList.contains('linked') || Boolean(selected && chosenCourse)));
-      }
-    }
-    for (const th of table.querySelectorAll('thead [data-mcol]')) {
-      const contest = byId(th.dataset.mcol);
-      th.classList.toggle('matrix-match',selected ? selected.id===contest.id : Boolean(chosenCourse && contest.courses.includes(chosenCourse)));
-      th.firstElementChild.setAttribute('aria-pressed',String(selected?.id===contest.id));
-    }
-    $('#matrixClear').hidden = !hasSelection;
-    const reading = $('#matrixReading');
-    reading.hidden = !hasSelection;
-    if (chosenCourse && selected) {
-      let description = '该赛事的关联课程中还未列出这门课。';
-      if (selected.courses.includes(chosenCourse)) {
-        const practice = coursePractice[chosenCourse];
-        description = practice ? `课程练习示例：${practice}` : `关联课程：${chosenCourse}。赛事简介：${selected.summary}`;
-      }
-      reading.innerHTML = `<strong>${esc(chosenCourse)} × ${planLink(selected)}</strong><span>${esc(description)}</span>`;
-    } else if (chosenCourse) {
-      const contests = all.filter(c => c.courses.includes(chosenCourse));
-      reading.innerHTML = `<strong>${esc(chosenCourse)} · ${contests.length} 项关联赛事</strong><span>${contests.map(planLink).join('、')}</span>`;
-    } else if (selected) {
-      reading.innerHTML = `<strong>${planLink(selected)}</strong><span>关联课程：${selected.courses.map(esc).join('、')}</span>`;
-    } else reading.replaceChildren();
-  }
 
   function routeMarkup() {
     return `<section class="coursebox" id="gradeRoutes"><h2>按年级规划备赛路线</h2><p>选择年级、方向和已学课程，查看匹配的赛事与备赛建议。</p>
@@ -1085,23 +1031,6 @@
       return `<div class="saved-group"><h3>${esc(cat)} <small>${items.length}</small></h3>${rows.join('')}</div>`;
     }).join('') || (collection.length ? '<p>没有匹配的收藏。<button type="button" class="plan-action" id="clearSavedQuery">清除筛选</button></p>' : '<a class="plan-action" href="#explore">去赛事探索</a>');
     syncSavedCompareButtons();
-  }
-
-  function selectMatrixRelation(event) {
-    const b = event.target.closest('button');
-    if (!b) return;
-    if (b.dataset.mcourse) {
-      chosenCourse=chosenCourse===b.dataset.mcourse && !chosenContest ? '' : b.dataset.mcourse;
-      chosenContest='';
-    } else if (b.dataset.mcontest) {
-      chosenContest=chosenContest===b.dataset.mcontest && !chosenCourse ? '' : b.dataset.mcontest;
-      chosenCourse='';
-    } else if (b.dataset.mcell) {
-      chosenContest=b.dataset.mcell; chosenCourse=b.closest('tr').dataset.mrow;
-    } else if (b.id==='matrixClear') {
-      chosenCourse=''; chosenContest=''; event.currentTarget.querySelector('[data-mcourse]').focus({preventScroll:true});
-    } else return;
-    syncMatrix();
   }
 
   function setupPlanning(box) {

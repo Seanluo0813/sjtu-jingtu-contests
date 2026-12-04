@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  const sections = ['top','explore','learningMatch','calendar','analysis','courseMatrix',
+  const sections = ['top','explore','learningMatch','calendar','analysis',
     'gradeRoutes','savedContests','participation','sources'];
   const positions = new Map();
   const returnLabels = {contestList:'返回赛事列表', learningMatch:'返回匹配结果', calendar:'返回赛程',
-    analysis:'返回课程分析', courseMatrix:'返回关联矩阵', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
+    analysis:'返回课程与赛事', courseMatrix:'返回关联矩阵', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
   const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
   let detailOrigin;
   let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;
@@ -18,7 +18,7 @@
     }
     const key = hash.slice(1);
     if (key === 'planning') return {page:'courseMatrix'};
-    return sections.includes(key) || ['courseRank','detail'].includes(key) ? {page:key} : null;
+    return sections.includes(key) || ['courseRank','courseMatrix','detail'].includes(key) ? {page:key} : null;
   }
   function markSection() {
     scrollFrame = 0;
@@ -35,7 +35,7 @@
     for (const link of header.querySelectorAll('a[href^="#"]')) {
       const target = link.hash.slice(1);
       if (target === key) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
-      link.classList.toggle('route-parent', link.matches('header nav > a') && target === 'analysis' && ['courseMatrix','learningMatch'].includes(key));
+      link.classList.toggle('route-parent', link.matches('header nav > a') && target === 'analysis' && key === 'learningMatch');
     }
   }
   function scheduleMark() {
@@ -86,11 +86,13 @@
   function scrollToRoute(route, behavior = 'instant') {
     if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
     else {
-      const id = route.page === 'contest' ? 'detail' : route.page === 'courseRank' ? 'analysis' : route.page;
+      const id = route.page === 'contest' ? 'detail' : ['courseRank','courseMatrix'].includes(route.page) ? 'analysis' : route.page;
       const section = document.getElementById(id);
       if (section) {
-        if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
-        section.focus({preventScroll:true});
+        const focusTarget = id === 'analysis'
+          ? section.querySelector('#courseViewSwitch [aria-pressed="true"]') : section;
+        if (focusTarget === section && !section.hasAttribute('tabindex')) section.tabIndex = -1;
+        focusTarget?.focus({preventScroll:true});
         section.scrollIntoView({block:'start',behavior});
       }
     }
@@ -98,6 +100,7 @@
   }
   function activate({restore=false, initial=false, repeat=false, source} = {}) {
     if (!repeat && !initial && location.hash === activeHash && history.state?.atlasEntry === entry) return;
+    const nativeFragment = restore && !history.state?.atlasEntry;
     const missing = !read(location.hash);
     if (missing) history.replaceState(history.state,'','#explore');
     if (entry) positions.set(entry,window.scrollY);
@@ -125,13 +128,17 @@
     detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
     const back = document.querySelector('[data-return-contest]');
     if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
-    if (!catalogPick) {
+    if (!catalogPick && !source?.closest('#courseViewSwitch')) {
       if (returningToCatalog) focusCatalogCard(previousOrigin.id,previousOrigin.scrollY);
       else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
       else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
       else if (activeHash || !initial) {
         const smooth = openDetails && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        scrollToRoute(route,smooth ? 'smooth' : 'instant');
+        if (nativeFragment && ['analysis','courseRank','courseMatrix'].includes(route.page)) {
+          // Let the browser finish scrolling to the raw fragment before focusing the view switch.
+          const targetEntry = entry;
+          requestAnimationFrame(() => { if (entry === targetEntry) scrollToRoute(route); });
+        } else scrollToRoute(route,smooth ? 'smooth' : 'instant');
       }
     }
     scheduleMark();
@@ -183,10 +190,12 @@
       const events = ['pointerdown','wheel','keydown','touchstart'];
       const interrupt = () => { interacted = true; };
       for (const type of events) window.addEventListener(type,interrupt,{passive:true});
-      document.fonts.ready.then(() => {
+      const loaded = document.readyState === 'complete' ? Promise.resolve()
+        : new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+      Promise.all([document.fonts.ready,loaded]).then(() => requestAnimationFrame(() => {
         for (const type of events) window.removeEventListener(type,interrupt);
         if (!interacted && location.hash === startHash) scrollToRoute(read(startHash));
-      });
+      }));
     }
   }
   window.JingtuRouter = {go,start,replaceAnchor(hash) {

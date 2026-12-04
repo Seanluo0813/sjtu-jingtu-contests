@@ -3,6 +3,7 @@
 @font-face{font-family:"Jingtu Sans";src:url("assets/fonts/noto-sans-sc-bold.woff2?v=10") format("woff2");font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:"Jingtu Serif";src:url("assets/fonts/noto-serif-sc-bold.woff2?v=10") format("woff2");font-style:normal;font-weight:700;font-display:swap}
 :root {
+  --page-max-width:1360px;
   --red:#c8161e; --red-deep:#861521; --ink:#2c2027; --muted:#735963;
   --paper:#fffaf7; --soft:#fff3ee; --line:#e5ccc5; --white:#fff;
   --shadow:0 12px 34px #6c302012,0 2px 6px #6c302008; --sans:"Jingtu Sans","PingFang SC","Microsoft YaHei",sans-serif; --serif:"Jingtu Serif","Noto Serif CJK SC","Songti SC",serif;
@@ -28,8 +29,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 input[type=checkbox]{accent-color:var(--red)}
 img,svg{max-width:100%}
 ::selection{background:#f7c9c5;color:#6a1821}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1360px;min-height:90px;margin:auto;padding:0 40px;border-bottom:0;background:linear-gradient(105deg,#fffaf7f2,#f6dfd9f2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent 2%,#c8161e12 22%,#c8161e42 50%,#c8161e12 78%,transparent 98%)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:90px;padding:0 max(40px,calc((100% - var(--page-max-width)) / 2 + 40px));border-bottom:0;background:linear-gradient(105deg,#fffaf7f2,#f6dfd9f2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,#c8161e18,#c8161e42 50%,#c8161e18)}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brandmark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 6px 16px #c8161e16}
 .brand strong{font-family:var(--serif);font-size:22px;letter-spacing:.03em;white-space:nowrap}
@@ -38,7 +39,7 @@ header nav{display:flex;gap:29px;font-size:13px;font-weight:500;white-space:nowr
 header nav a{position:relative;padding:13px 0;color:#68545e}
 
 .edition{padding:6px 12px;border:1px solid #e4c9c2;border-radius:30px;background:#ffffff80;color:#a66c70;font-size:10px;letter-spacing:.025em;white-space:nowrap}
-main{max-width:1360px;margin:auto;padding:0 40px}
+main{max-width:var(--page-max-width);margin:auto;padding:0 40px}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:36px;min-height:500px;padding:44px 0 42px}
 .hero::before{content:"";position:absolute;inset:0 -18px 8px 32%;z-index:-1;pointer-events:none;background:url('assets/sjtu-campus.jpg') 62% center/cover no-repeat;opacity:.24;mask-image:linear-gradient(90deg,transparent,#000 50%,#000 88%,transparent);border-radius:0 0 22px 22px}
 .hero-copy{min-width:0}

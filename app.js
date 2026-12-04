@@ -344,6 +344,7 @@
   }
 
   let analysisView = 'cloud';
+  const courseViewRoutes = {cloud:'#analysis', bars:'#courseRank', matrix:'#courseMatrix'};
   let companionCourse = '';
   function renderCourseDrill() {
     const panel = $('#courseDrill');
@@ -380,7 +381,10 @@
     analysisView = view;
     const showCloud = view === 'cloud';
     $('#courseCloudViewport').hidden = !showCloud;
-    $('#courseRank').hidden = showCloud;
+    $('#courseRank').hidden = view !== 'bars';
+    $('#courseMatrix').hidden = view !== 'matrix';
+    $('#analysis .sectionhead .muted').textContent = view === 'matrix'
+      ? `${matrixCourses.length} 门代表课程 · 全部 ${all.length} 项赛事` : '统计随赛事目录筛选更新';
     $('#courseViewSwitch').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     });
@@ -392,14 +396,17 @@
     const controls = document.createElement('div');
     controls.id = 'courseViewSwitch';
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', '课程统计视图');
-    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button>';
+    controls.setAttribute('aria-label', '课程与赛事视图');
+    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button><button type="button" data-view="matrix" aria-controls="courseMatrix" aria-pressed="false">关联矩阵</button>';
     controls.addEventListener('click', event => {
       const button = event.target.closest('button[data-view]');
-      if (button) router.go(button.dataset.view === 'cloud' ? '#analysis' : '#courseRank');
+      if (button) router.go(courseViewRoutes[button.dataset.view],button);
     });
     $('#analysis .coursebox .charthead').append(controls);
     $('#courseCloudViewport').insertAdjacentHTML('afterend', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section><div id="courseRank" hidden></div>');
+    $('#courseRank').insertAdjacentHTML('afterend',matrixMarkup());
+    $('#courseMatrix').addEventListener('click',selectMatrixRelation);
+    syncMatrix();
     $('#courseDrill').addEventListener('click', event => {
       if (event.target.closest('[data-cloud-back]')) changeCloudFocus('',cloud.querySelector('.course-focus'));
     });
@@ -977,8 +984,8 @@
       });
       return `<tr data-mrow="${esc(course)}"><th scope="row"><button type="button" data-mcourse="${esc(course)}" aria-pressed="false">${esc(course)}</button></th>${cells.join('')}</tr>`;
     });
-    return `<section class="coursebox" id="courseMatrix"><h2>课程 × 赛事关联矩阵</h2>
-      <p>点击课程或赛事名称，高亮对应关系。点击交叉格可查看关联情况和课程练习示例。</p>
+    return `<section id="courseMatrix" aria-label="课程与赛事关联矩阵" hidden>
+      <p class="matrix-hint">点击课程或赛事名称，高亮对应关系。点击交叉格可查看关联情况和课程练习示例。</p>
       <div class="matrix-key"><span>● 已有关联</span><span>— 暂未标注</span><button type="button" class="plan-action" id="matrixClear" hidden>清除选择</button></div>
       <div class="matrix-scroll" tabindex="0" role="region" aria-label="课程与赛事关联，可横向滚动查看全部赛事"><table class="matrix"><caption class="sr-only">12 门代表课程与 ${all.length} 项赛事的关联</caption><thead><tr><th scope="col">课程 / 赛事</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
       <div id="matrixReading" class="matrix-reading" role="status"></div></section>`;
@@ -1080,8 +1087,25 @@
     syncSavedCompareButtons();
   }
 
+  function selectMatrixRelation(event) {
+    const b = event.target.closest('button');
+    if (!b) return;
+    if (b.dataset.mcourse) {
+      chosenCourse=chosenCourse===b.dataset.mcourse && !chosenContest ? '' : b.dataset.mcourse;
+      chosenContest='';
+    } else if (b.dataset.mcontest) {
+      chosenContest=chosenContest===b.dataset.mcontest && !chosenCourse ? '' : b.dataset.mcontest;
+      chosenCourse='';
+    } else if (b.dataset.mcell) {
+      chosenContest=b.dataset.mcell; chosenCourse=b.closest('tr').dataset.mrow;
+    } else if (b.id==='matrixClear') {
+      chosenCourse=''; chosenContest=''; event.currentTarget.querySelector('[data-mcourse]').focus({preventScroll:true});
+    } else return;
+    syncMatrix();
+  }
+
   function setupPlanning(box) {
-    box.innerHTML = matrixMarkup()+routeMarkup()+savedMarkup();
+    box.innerHTML = routeMarkup()+savedMarkup();
     box.addEventListener('click',e => {
       const b = e.target.closest('button,a');
       if (!b) return;
@@ -1091,26 +1115,14 @@
       if (b.dataset.planGrade) { chosenGrade=Number(b.dataset.planGrade); updateRoutes(); return; }
       if (b.id==='clearSavedQuery') {
         $('#savedQuery').value=''; $('#savedCategory').value='';
-        $('#savedCategory').dispatchEvent(new Event('change',{bubbles:true})); $('#savedQuery').focus(); return;
+        $('#savedCategory').dispatchEvent(new Event('change',{bubbles:true})); $('#savedQuery').focus();
       }
-      if (b.dataset.mcourse) {
-        chosenCourse=chosenCourse===b.dataset.mcourse && !chosenContest ? '' : b.dataset.mcourse;
-        chosenContest='';
-      } else if (b.dataset.mcontest) {
-        chosenContest=chosenContest===b.dataset.mcontest && !chosenCourse ? '' : b.dataset.mcontest;
-        chosenCourse='';
-      } else if (b.dataset.mcell) {
-        chosenContest=b.dataset.mcell; chosenCourse=b.closest('tr').dataset.mrow;
-      } else if (b.id==='matrixClear') {
-        chosenCourse=''; chosenContest=''; box.querySelector('[data-mcourse]').focus({preventScroll:true});
-      } else return;
-      syncMatrix();
     });
     $('#planCourse').addEventListener('change',updateRoutes);
     $('#planCategory').addEventListener('change',updateRoutes);
     $('#savedQuery').addEventListener('input',updateSaved);
     $('#savedCategory').addEventListener('change',updateSaved);
-    syncMatrix(); updateRoutes();
+    updateRoutes();
   }
 
   function renderPlanning() {
@@ -1188,7 +1200,7 @@
     navigate(id,$('#learningMatch [data-match-contest="'+CSS.escape(id)+'"]')));
   renderPlanning();
   router.start(byId, (route, missing, initial, restore) => {
-    const courseView = route.page === 'analysis' ? 'cloud' : route.page === 'courseRank' ? 'bars' : analysisView;
+    const courseView = Object.keys(courseViewRoutes).find(view => courseViewRoutes[view] === '#'+route.page) || analysisView;
     const changedView = courseView !== analysisView;
     analysisView = courseView;
     if ((restore || initial) && history.state?.atlasFilters) {

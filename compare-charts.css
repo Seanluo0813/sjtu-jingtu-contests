@@ -192,18 +192,25 @@
 .project-terms { --depth-font-limit:clamp(11px,4.7cqw,24px); }
 #courseCloudViewport.cloud-depth-surface > #courseCloudStage { z-index: 1; }
 
+#analysis .coursebox:has(#courseCloudViewport:not([hidden])) {
+  background:transparent;
+  overflow:visible;
+}
 #courseCloudViewport {
   position:relative;
   isolation:isolate;
+  overflow:visible;
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
 }
+#courseCloudStage { overflow:clip; border-radius:inherit; }
 #courseCloudViewport::before {
-  content:""; position:absolute; inset:0; pointer-events:none;
+  content:""; position:absolute; pointer-events:none;
+  left:var(--lens-x,50%); top:var(--lens-y,50%);
+  width:2px; height:2px; border-radius:50%; transform:translate(-50%,-50%);
   opacity:var(--lens-glow,0);
-  background:radial-gradient(circle var(--lens-radius,180px) at var(--lens-x,50%) var(--lens-y,50%),
-    rgb(178 51 48 / 10%),rgb(234 153 122 / 5%) 52%,transparent 92%);
+  box-shadow:0 0 calc(var(--lens-radius,180px) * .48) calc(var(--lens-radius,180px) * .22) rgb(178 51 48 / 9%);
 }
 #courseCloud .course-word { transform:scale(var(--lens-scale,1)); }
 #courseCloud.cloud-fallback .course-word { transform:scale(var(--lens-scale,1))!important; }

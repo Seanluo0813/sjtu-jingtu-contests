@@ -940,11 +940,12 @@
     history.replaceState({...history.state,atlasContest:state.selected,
       atlasFilters:{course,search,category,grade,format,saved}},'');
   }
-  let lastFilters, lastAnalysis, lastSaved, lastCalendar;
+  let lastFilters, lastAnalysis, lastSaved, lastCalendar, lastDirection;
   function render({selection} = {}) {
-    document.querySelectorAll('[data-orbit-category]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.orbitCategory === state.category));
-    });
+    if (lastDirection !== state.category) {
+      showDirection(state.category);
+      lastDirection = state.category;
+    }
     filtered = all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
     const filterKey = JSON.stringify([state.search,state.category,state.course,state.grade,state.format,state.saved]);
     const ids = filtered.map(c=>c.id).join('|');
@@ -1070,7 +1071,7 @@
     renderDetail();renderCompare();
   }
   $('#category').innerHTML+=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('#orbitNodes').innerHTML=categories.map((c,i)=>`<button class="orbit-node n${i+1}" data-orbit-category="${esc(c)}"><strong>${esc(c)}</strong><small>${all.filter(x=>x.category===c).length} 项赛事</small></button>`).join('');
+  const showDirection = window.JingtuDirectionGallery.mount($('.direction-gallery'),categories,all);
   $('#sourceSummary').innerHTML=`<a class="source-link" href="${safeUrl(data.meta.catalogUrl)}" target="_blank" rel="noopener">竞赛目录基准 · ${data.meta.catalogCount || 84} 个母项 ${ext}</a><p>收录 ${all.length} 项 2026 届计算机相关赛事和赛项，对应 ${new Set(all.map(c=>c.catalogNumber)).size} 个目录母项。同一赛事的独立赛项分别列出。</p><p>报名时间和赛制来自当届赛事章程与通知。跨年赛季按实际报名年份查询。</p><p>赛事编号沿用 2023 年目录，归属参照 2024—2025 年资料核对。竞赛方向、关联课程和年级路线由本站整理。A 类认定请查阅本校竞赛目录。</p><div class="source-date">2026 资料核对日期 <strong>${esc(data.meta.accessed)}</strong></div><p><a href="official-link-audit.html" target="_blank" rel="noopener">官网核查结果</a> · <a href="catalog-audit.md" target="_blank" rel="noopener">目录筛选记录</a></p>`;
   ['search','category','grade','format'].forEach(key=>$('#'+key).addEventListener(key==='search'?'input':'change',()=>{state[key]=$('#'+key).value.trim();render();}));
   $('#savedOnly').addEventListener('change',()=>{state.saved=$('#savedOnly').checked;render();});

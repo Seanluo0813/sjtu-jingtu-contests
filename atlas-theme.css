@@ -39,7 +39,6 @@ header nav {font-size:14px;gap:clamp(16px,2.5vw,38px);}
 }
 @media(max-width:700px) {
   main,header {padding-inline:16px;}
-  .hero::before {right:-16px;}
   header {min-height:0;padding-block:9px 2px;gap:1px;}
   header nav {width:100%;gap:8px;justify-content:space-between;font-size:13px;}
   .brandmark {width:32px;height:32px;border-radius:8px;font-size:18px;}

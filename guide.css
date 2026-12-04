@@ -92,3 +92,125 @@ header .directory-menu a:hover,header .directory-menu a:focus { background:#fff0
   .media-card-title { font-size:14px; }
   .media-disclosure { --toggle-height:44px; }
 }
+
+/* Anchor navigation focuses the section; mark the heading instead of outlining the entire reading column. */
+#explore:focus-visible, #detail:focus-visible { outline: none; }
+#explore:focus-visible > .sectionhead h2,
+#detail:focus-visible .detail-heading h2 { position: relative; }
+#explore:focus-visible > .sectionhead h2::before,
+#detail:focus-visible .detail-heading h2::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -10px;
+  top: .38em;
+  width: 3px;
+  height: .72em;
+  border-radius: 2px;
+  background: var(--red);
+}
+#explore .listroot { background: #fbf7f3; border-bottom-color: #e6dbd6; }
+#explore .listroot > b { color: var(--red-deep); background: #f4e5df; }
+#contestList .contest-item.active { border-color: #e2c7c1; background: #fbefe9; }
+#contestList .contest-item:not(.active) .item-title { color: var(--ink); }
+#contestList .item-meta { color: #685b60; }
+
+#detail {
+  --detail-divider: #e8dfd9;
+  border-color: var(--detail-divider);
+  border-top-color: var(--red-deep);
+  background: #fffdfb;
+}
+#detail .detail-heading::before { content: none; }
+#detail .detail-category {
+  gap: .75em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--red-deep);
+  font-weight: 700;
+}
+#detail .detail-category span {
+  padding-inline-start: .8em;
+  border-inline-start: 1px solid #dbcbc6;
+  color: #716367;
+  font: 600 10px/1.4 var(--atlas-mono);
+  letter-spacing: .045em;
+}
+#detail .detail-heading h2 {
+  margin: .32em 0 .38em;
+  color: var(--ink);
+  font: 700 clamp(24px, 2.35vw, 35px)/1.42 var(--serif);
+  letter-spacing: -.025em;
+}
+#detail .badges .badge {
+  margin: 0;
+  color: #5e5355;
+  border-color: transparent;
+  background: #f3efeb;
+  font-size: 12px;
+  font-weight: 600;
+}
+#detail .badges .badge.red { color: var(--red-deep); background: #f9eae7; }
+#detail .detail-summary {
+  max-width: 48em;
+  margin: 16px 0 18px;
+  color: #473d40;
+  font-size: 16px;
+  line-height: 1.8;
+}
+#detail .info-grid {
+  gap: 0 clamp(18px, 3.4vw, 48px);
+  margin: 24px 0;
+  border-bottom: 1px solid var(--detail-divider);
+}
+#detail .info-card {
+  padding: 14px 0 16px;
+  border: 0;
+  border-top: 1px solid var(--detail-divider);
+  border-radius: 0;
+  background: transparent;
+}
+#detail .info-card > span {
+  margin: 0 0 4px;
+  color: #756164;
+  font-size: 12px;
+  font-weight: 700;
+}
+#detail .info-card > strong { color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.6; }
+#detail .info-card > small { margin-top: 4px; color: #66595c; font-size: 13px; line-height: 1.7; }
+#detail .detail-section { margin-top: 26px; padding-top: 22px; border-top-color: var(--detail-divider); }
+#detail .detail-section h3 { color: var(--ink); font-size: 18px; line-height: 1.55; }
+#detail .detail-section-head > span { color: #6e5c60; font-size: 12px; }
+#detail .media-card { background: #fff; border-color: var(--detail-divider); }
+#detail .media-card:hover { border-color: #c9aaa8; }
+#detail .evidence-list > a { background: transparent; border-color: var(--detail-divider); }
+#detail .evidence-list > a > span { color: var(--red-deep); font-size: 14px; font-weight: 650; }
+#detail .evidence-list > a small { color: var(--muted); font-size: 12px; font-weight: 500; }
+@media (max-width: 700px) {
+  #detail .detail-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 10px;
+  }
+  #detail .detail-heading > div { display: contents; }
+  #detail .detail-heading .detail-category { grid-area: 1 / 1; }
+  #detail .detail-heading .savebutton { grid-area: 1 / 2; }
+  #detail .detail-heading h2 { grid-area: 2 / 1 / 3 / -1; font-size: clamp(22px, 6vw, 30px); text-wrap: balance; }
+  #detail .detail-summary { font-size: 15px; }
+  #detail .detail-section { margin-top: 20px; padding-top: 18px; }
+}
+@media (max-width: 480px) {
+  #detail .info-grid { grid-template-columns: minmax(0, 1fr); }
+  #detail .info-card {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 12px;
+    padding-block: 12px;
+  }
+  #detail .info-card > span { grid-row: 1; font-size: 12px; }
+  #detail .info-card > :is(strong, small) { grid-column: 2; }
+  #detail .info-card > strong { font-size: 15px; }
+}

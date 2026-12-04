@@ -30,8 +30,6 @@
   box-shadow: 0 1px 3px #78343a0d;
   font-weight: 700;
 }
-#resetCourseCloud { min-height:38px; padding:5px 12px; border:1px solid #e9d4cc; border-radius:8px; background:#fffaf7; color:#803447; font-size:14px; cursor:pointer; }
-#resetCourseCloud:hover { background:#f9ede9; }
 #courseRank { max-width: 770px; margin: 20px auto 8px; }
 .rank-row {
   display: grid;

@@ -9,7 +9,6 @@
 #planning .matrix-key span:first-child {color:#a72133}
 #planning .matrix-key button {margin-left:auto}
 #planning .matrix-scroll {max-height:none; overflow-x:auto; overflow-y:hidden; border:1px solid #e4d7d5; border-radius:9px}
-#planning .matrix thead th {transform:translateY(var(--matrix-heading-offset, 0px))}
 #planning .matrix {border-spacing:0; border-collapse:separate; font-size:14px; line-height:1.4}
 #planning .matrix th, #planning .matrix td {padding:0; border:0; border-right:1px solid #eadedb; border-bottom:1px solid #eadedb}
 #planning .matrix th {min-width:118px; background:#fff8f5; color:#412931}

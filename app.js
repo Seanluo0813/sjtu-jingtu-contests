@@ -381,7 +381,6 @@
     const showCloud = view === 'cloud';
     $('#courseCloudViewport').hidden = !showCloud;
     $('#courseRank').hidden = showCloud;
-    $('#resetCourseCloud').hidden = !showCloud;
     $('#courseViewSwitch').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     });
@@ -399,11 +398,7 @@
       const button = event.target.closest('button[data-view]');
       if (button) router.go(button.dataset.view === 'cloud' ? '#analysis' : '#courseRank');
     });
-    $('#resetCourseCloud').insertAdjacentElement('beforebegin', controls);
-    $('#resetCourseCloud').addEventListener('click', () => {
-      window.JingtuCloudTransition.cancel(cloudViewport);
-      fitCloud([...$('#courseCloud').querySelectorAll('.course-word')]);
-    });
+    $('#analysis .coursebox .charthead').append(controls);
     $('#courseCloudViewport').insertAdjacentHTML('afterend', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section><div id="courseRank" hidden></div>');
     $('#courseDrill').addEventListener('click', event => {
       if (event.target.closest('[data-cloud-back]')) changeCloudFocus('',cloud.querySelector('.course-focus'));
@@ -1087,26 +1082,6 @@
 
   function setupPlanning(box) {
     box.innerHTML = matrixMarkup()+routeMarkup()+savedMarkup();
-    const matrix = box.querySelector('.matrix');
-    // Horizontal overflow gives the table its own sticky container. Follow the
-    // document's vertical scroll with the same header cells used for navigation.
-    let headingFrame = 0, lastOffset = -1;
-    function alignHeadings() {
-      headingFrame = 0;
-      const rect = matrix.getBoundingClientRect();
-      const limit = Math.max(0, rect.height - matrix.tHead.offsetHeight);
-      const offset = Math.round(Math.min(limit, Math.max(0, header.getBoundingClientRect().bottom - rect.top)));
-      if (offset !== lastOffset) {
-        matrix.tHead.style.setProperty('--matrix-heading-offset',offset+'px');
-        lastOffset = offset;
-      }
-    }
-    function scheduleHeadings() {
-      if (!headingFrame) headingFrame = requestAnimationFrame(alignHeadings);
-    }
-    window.addEventListener('scroll',scheduleHeadings,{passive:true});
-    const matrixObserver = new ResizeObserver(scheduleHeadings);
-    for (const element of [matrix, header, document.body]) matrixObserver.observe(element);
     box.addEventListener('click',e => {
       const b = e.target.closest('button,a');
       if (!b) return;

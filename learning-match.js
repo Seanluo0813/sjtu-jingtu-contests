@@ -68,19 +68,28 @@
         chip.setAttribute('aria-label','移除已选课程'+name); chips.append(chip);
       }
     }
-    function resultCard(row) {
+    function resultCard(row, starter) {
       const card = node('article',null,'match-result');
       const top = node('div',null,'match-result-title');
       const a = node('a',row.contest.name); a.href = '#contest/'+encodeURIComponent(row.contest.id);
       a.dataset.matchContest = row.contest.id;
       const title = node('h4'); title.append(a);
-      const score = node('span',row.hits.length+' / '+row.total+' 门','match-score');
-      score.setAttribute('aria-label','关联的 '+row.total+' 门课程中已选 '+row.hits.length+' 门');
-      top.append(title,score);
-      const meter = node('div',null,'match-meter'); meter.setAttribute('aria-hidden','true');
-      const fill = node('i'); fill.style.width=(100*row.hits.length/row.total)+'%';meter.append(fill);
-      const covered = node('p');covered.append(node('b','已覆盖'),document.createTextNode(row.hits.join('、') || '尚未选择关联课程'));
-      const next = node('p');next.append(node('b',row.missing.length?'可补充':'下一步'),document.createTextNode(row.missing.length ? row.missing.join('、') : '打开详情，从第一项练习开始。'));
+      top.append(title);
+      card.append(top);
+      if (selected.size) {
+        const score = node('span',row.hits.length+' / '+row.total+' 门','match-score');
+        score.setAttribute('aria-label','关联的 '+row.total+' 门课程中已选 '+row.hits.length+' 门');
+        top.append(score);
+        const meter = node('div',null,'match-meter'); meter.setAttribute('aria-hidden','true');
+        const fill = node('i'); fill.style.width=(100*row.hits.length/row.total)+'%';meter.append(fill);
+        const covered = node('p');
+        if (row.hits.length) covered.append(node('b','已覆盖'),document.createTextNode(row.hits.join('、')));
+        else covered.textContent='符合参赛偏好，已选课程尚未覆盖这项赛事。';
+        card.append(meter,covered);
+      }
+      const next = node('p');
+      if (row.missing.length) next.append(node('b',starter?'起步课程':'可补充'),document.createTextNode(row.missing.join('、')));
+      else next.append(node('b','下一步'),document.createTextNode('打开详情，从第一项练习开始。'));
       const foot = node('div',null,'advisor-result-foot');
       if (row.recommendation !== null) foot.append(node('span','推荐分 '+row.recommendation+' / 100','advisor-score'));
       const compared=isCompared(row.contest.id);
@@ -88,13 +97,12 @@
       button.type='button';button.dataset.compare=row.contest.id;button.dataset.advisorCompare='';
       button.setAttribute('aria-pressed',String(compared));
       foot.append(button);
-      card.append(top,meter,covered,next,foot);
+      card.append(next,foot);
       return card;
     }
     function renderResults() {
       results.replaceChildren();
       if (!selected.size) {
-        find('.match-status').textContent='先选一门课，或从下面的课程组合开始。';
         const presets=node('div',null,'match-presets'); presets.append(node('h4','常见课程组合'));
         for (const group of [['程序设计','数据结构','算法设计'],['线性代数','概率统计','Python程序设计'],['数字逻辑','计算机组成','嵌入式系统']]) {
           if (!group.every(name=>counts.has(name))) continue;
@@ -103,22 +111,29 @@
           presets.append(button);
         }
         results.append(presets);
-        if (!preferences.active()) return;
       }
       const usePreferences=preferences.active();
+      const starter=!selected.size && !usePreferences;
       const ranking = contests.filter(c=>!select.value || c.category===select.value).map(contest=>{
         const related=[...new Set(contest.courses)], hits=related.filter(n=>selected.has(n));
         const recommendation=usePreferences?preferences.score(contest,hits.length,related.length,selected.size>0):null;
         return {contest,total:related.length,hits,missing:related.filter(n=>!selected.has(n)),recommendation};
-      }).filter(row=>selected.size ? row.hits.length : row.recommendation>0).sort((a,b)=>
+      }).filter(row=>starter ? window.JingtuAdvisor.matchesBeginner(row.contest) : row.hits.length || row.recommendation>0).sort((a,b)=>
         (b.recommendation ?? 0)-(a.recommendation ?? 0) || b.hits.length/b.total-a.hits.length/a.total ||
         b.hits.length-a.hits.length || a.contest.name.localeCompare(b.contest.name,'zh-CN'));
       const shown=selected.size?ranking:ranking.slice(0,6);
-      find('.match-status').textContent = shown.length
-        ? (usePreferences ? `按已选条件推荐 ${shown.length} 项赛事，按推荐分排序。`
-          : `匹配 ${shown.length} 项，按已学课程占该赛事关联课程的比例排序。`)
-        : '这个方向没有匹配赛事，试试换个方向或再选一门课。';
-      for (const row of shown) results.append(resultCard(row));
+      const status=find('.match-status');
+      if (!shown.length) {
+        status.textContent='这个方向没有匹配赛事，试试换个方向或再选一门课。';
+      } else if (starter) {
+        status.textContent='可从常见课程组合或下方的新手赛事开始。';
+        results.append(node('h4','新手起步赛事','match-starter-heading'));
+      } else if (usePreferences) {
+        status.textContent=`按已选条件推荐 ${shown.length} 项赛事，按推荐分排序。`;
+      } else {
+        status.textContent=`匹配 ${shown.length} 项，按已学课程占该赛事关联课程的比例排序。`;
+      }
+      for (const row of shown) results.append(resultCard(row,starter));
     }
     function changed() {
       try { localStorage.setItem(storageKey,JSON.stringify([...selected])); } catch {}

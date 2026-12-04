@@ -47,7 +47,8 @@
     return c.suggestedStartYear || c.grades[0];
   }
   function contestCard(c) {
-    return `<a class="contest-item ${c.id === state.selected ? 'active' : ''}"${c.id === state.selected ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span><span class="item-arrow" aria-hidden="true">↗</span></a>`;
+    const active = c.id === state.selected;
+    return `<a class="contest-item ${active ? 'active' : ''}"${active ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span>${active ? window.JingtuAdvisor.compactTimeline(c) : ''}<span class="item-arrow" aria-hidden="true">↗</span></a>`;
   }
   function renderList() {
     $('#activeCourse').hidden = !state.course;

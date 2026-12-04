@@ -32,14 +32,20 @@
   }
   function schedule(c) {
     const r = c.registration;
-    const sourceOf = s => s.sourceUrl || c.evidence.find(e=>s.sourceIds?.includes(e.id))?.url;
-    const stages = (evidence(c).stages || []).map(s=>({...s}));
+    const sourceOf = s => s.sourceUrl || c.evidence?.find(e=>s.sourceIds?.includes(e.id))?.url;
+    const documented = (evidence(c).stages || []).map(s=>({...s}));
+    const stages = [...documented], paired = new Set();
     function add(stage) {
-      const duplicate = stages.find(s=>(s.kind === stage.kind || (stage.kind==='competition' && ['competition','final','defense'].includes(s.kind)))
-        && (s.start===stage.start && s.end===stage.end || s.end && s.end===stage.end && (!s.start || !stage.start)));
+      const sameDates = s => s.start===stage.start && s.end===stage.end
+        || s.end && s.end===stage.end && (!s.start || !stage.start);
+      const sameKind = s => s.kind===stage.kind || stage.kind==='competition' && ['final','defense'].includes(s.kind);
+      const duplicate = stages.find(s=>s.label===stage.label && sameKind(s) && sameDates(s))
+        || documented.find(s=>!paired.has(s) && sameKind(s) && sameDates(s) && (stage.label==='报名' || stage.kind==='competition'));
       if (duplicate) {
+        paired.add(duplicate);
         if (!duplicate.start && stage.start) duplicate.start=stage.start;
         if (!duplicate.source) duplicate.source=stage.source;
+        if (stage.kind==='competition' && stage.label!==duplicate.label) duplicate.catalogLabel=stage.label;
       } else stages.push(stage);
     }
     if (r.start || r.end || !stages.some(s=>s.kind==='registration')) {
@@ -54,18 +60,64 @@
     const dated = stages.filter(s=>s.start || s.end).sort((a,b)=>(a.start||a.end).localeCompare(b.start||b.end));
     return [...dated,...stages.filter(s=>!s.start && !s.end)];
   }
-  function timeline(c) {
-    const stages=schedule(c), dates=stages.flatMap(s=>[s.start,s.end]).filter(Boolean).sort();
-    const low=dates[0], high=dates.at(-1), today=dateToday();
+  function stageMilestone(stage, date) {
+    if (stage.start === stage.end) return stage.label;
+    const starts=date===stage.start;
+    if ((starts ? /开始|启动|开放|开赛/ : /截止|结束|收官/).test(stage.label)) return stage.label;
+    const suffix=starts ? '开始' : ['registration','submission'].includes(stage.kind) ? '截止' : '结束';
+    const [name,...notes]=stage.label.split(' · ');
+    return [name+suffix,...notes].join(' · ');
+  }
+  function stageSummary(stages, today) {
+    const dated=stages.filter(s=>!s.notApplicable && (s.start || s.end));
+    if (!dated.length) return '暂无明确赛程日期';
+    function describe(status, labels, date) {
+      const names=[...new Set(labels)];
+      const more=names.length>1 ? '（共 '+names.length+' 项）' : '';
+      return status+' · '+date+' · '+names[0]+more;
+    }
+    const boundaries=dated.flatMap(s=>[...new Set([s.start,s.end])].filter(Boolean)
+      .map(date=>({date,label:stageMilestone(s,date)}))).sort((a,b)=>a.date.localeCompare(b.date));
+    const onDay=date=>boundaries.filter(b=>b.date===date).map(b=>b.label);
+    const todayLabels=onDay(today);
+    if (todayLabels.length) return describe('今日节点',todayLabels,today);
+    const ongoing=dated.filter(s=>s.start && s.end && s.start<today && today<s.end).sort((a,b)=>a.end.localeCompare(b.end));
+    if (ongoing.length) return describe('进行中',ongoing.map(s=>s.label),range(ongoing[0]));
+    const next=boundaries.find(b=>b.date>today);
+    const date=next?.date || boundaries.at(-1).date;
+    return describe(next ? '下一节点' : '最近已知节点',onDay(date),date);
+  }
+  function scheduleSummary(c, today=dateToday()) {
+    return stageSummary(schedule(c),today);
+  }
+  function timelineScale(stages, today) {
+    const dates=stages.filter(s=>!s.notApplicable).flatMap(s=>[s.start,s.end]).filter(Boolean).sort();
+    const low=dates[0], high=dates.at(-1);
     const fraction = d => high===low ? 50 : (Date.parse(d)-Date.parse(low))/(Date.parse(high)-Date.parse(low))*100;
-    const inRange = low && today>=low && today<=high;
+    return {low,high,fraction,inRange:low && today>=low && today<=high};
+  }
+  function compactTimeline(c, today=dateToday()) {
+    const stages=schedule(c);
+    const summary=escape(stageSummary(stages,today)), {low,fraction,inRange}=timelineScale(stages,today);
+    const marks=stages.filter(s=>!s.notApplicable && (s.start || s.end)).map(s=>{
+      const start=fraction(s.start||s.end), width=fraction(s.end||s.start)-start;
+      return `<i class="catalog-schedule-stage ${escape(s.kind)}" style="left:${start}%;width:${width}%"></i>`;
+    }).join('');
+    const todayMark=inRange ? `<i class="catalog-schedule-today" style="left:${fraction(today)}%"></i>` : '';
+    const track=low ? `<span class="catalog-schedule-track" aria-hidden="true">${marks}${todayMark}</span>` : '';
+    return `<span class="catalog-schedule" title="${summary}"><span class="catalog-schedule-text">${summary}</span>${track}</span>`;
+  }
+  function timeline(c, today=dateToday()) {
+    const stages=schedule(c), summary=stageSummary(stages,today);
+    const {low,high,fraction,inRange}=timelineScale(stages,today);
     const track = low ? `<div class="timeline-track" aria-hidden="true">${inRange?`<i class="advisor-today" style="left:${fraction(today)}%" title="今天"></i>`:''}
-      ${stages.filter(s=>s.start||s.end).map(s=>{
+      ${stages.filter(s=>!s.notApplicable && (s.start||s.end)).map(s=>{
         const begin=fraction(s.start||s.end), end=fraction(s.end||s.start);
         return `<span class="advisor-track-row"><i class="advisor-stage ${escape(s.kind)}" style="left:${begin}%;width:${end-begin}%" title="${escape(s.label+' '+range(s))}"></i></span>`;
       }).join('')}</div><div class="timeline-scale"><span>${escape(low)}</span><span>${low!==high?escape(high):''}</span></div>` : '';
-    return `<section class="detail-section event-timeline"><h3>赛程时间轴</h3><p class="advisor-note">${escape(c.registration.edition)} · 上海时间 ${today}</p>${track}
-      <ul class="advisor-stage-list">${stages.map(s=>`<li><span class="advisor-stage-dot ${escape(s.kind)}"></span><strong>${escape(s.label)}</strong><span>${escape(range(s))}</span>${s.source?link(s.source,'日程来源'):''}</li>`).join('')}</ul></section>`;
+    const localDate=summary.includes(today) ? '上海时间' : '上海时间 '+today;
+    return `<section class="detail-section event-timeline"><h3>赛程时间轴</h3><p class="advisor-note">${escape(c.registration.edition)} · ${escape(localDate)}</p><p class="advisor-phase">${escape(summary)}</p>${track}
+      <ul class="advisor-stage-list">${stages.map(s=>`<li><span class="advisor-stage-dot ${escape(s.kind)}"></span><strong>${escape(s.label)}${s.catalogLabel?`<br><small>${escape(s.catalogLabel)}</small>`:''}</strong><span>${escape(range(s))}</span>${s.source?link(s.source,'日程来源'):''}</li>`).join('')}</ul></section>`;
   }
   function awardScore(c) {
     const r=evidence(c).difficulty?.rate;
@@ -73,16 +125,19 @@
     const rate = r.numerator/r.denominator;
     return rate <= .01 ? 5 : rate <= .05 ? 4 : rate <= .15 ? 3 : rate <= .30 ? 2 : 1;
   }
+  const awardScale='同届获奖占比越低，稀缺度分值越高。以 1%、5%、15%、30% 为上限依次计 5、4、3、2 分，超过 30% 计 1 分。';
   function awardEvidence(c) {
     const d=evidence(c).difficulty;
     if (!d) return '';
     const score=awardScore(c), r=d.rate;
     const records=[];
     if (r && score!==null) records.push(`<article><h4>${escape(r.year)} 年获奖比例</h4><b>${percentage(r.numerator/r.denominator)}</b>
-      <p>${escape(r.label)}，${r.numerator.toLocaleString('zh-CN')} / ${r.denominator.toLocaleString('zh-CN')} ${escape(r.unit)}。</p>${link(r.numeratorSource || r.source,'查看获奖统计')}${r.denominatorSource?' · '+link(r.denominatorSource,'参赛队数来源'):''}
-      ${(d.previousRates || []).map(q=>`<p>${escape(q.year)} 年 · ${link(q.numeratorSource || q.source,percentage(q.numerator/q.denominator))}${q.denominatorSource?' · '+link(q.denominatorSource,'参赛统计'):''}</p>`).join('')}</article>`);
+      <p>${escape(r.label)}，${r.numerator.toLocaleString('zh-CN')} / ${r.denominator.toLocaleString('zh-CN')} ${escape(r.unit)}。</p><p>${escape(r.caveat)}</p>
+      <p class="award-rarity">获奖稀缺度 <strong>${score} / 5</strong></p><small>${awardScale}</small>
+      <p>${link(r.numeratorSource || r.source,'查看获奖统计')}${r.denominatorSource?' · '+link(r.denominatorSource,'参赛队数来源'):''}</p>
+      ${(d.previousRates || []).map(q=>`<p>${escape(q.year)} 年 · ${link(q.numeratorSource || q.source,percentage(q.numerator/q.denominator))}（${q.numerator.toLocaleString('zh-CN')} / ${q.denominator.toLocaleString('zh-CN')} ${escape(q.unit)}）${q.denominatorSource?' · '+link(q.denominatorSource,'参赛统计'):''}<br><small>${escape(q.caveat)}</small></p>`).join('')}</article>`);
     if (d.layers || d.quotas?.length) records.push(`<article><h4>选拔流程与章程名额</h4><p>${escape(d.layers)}</p>
-      ${(d.quotas||[]).map(q=>`<p>${escape(q.label)} · ${percentage(q.rate)} · ${escape(q.unit)}</p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
+      ${(d.quotas||[]).map(q=>`<p><strong>${escape(q.label)} · ${percentage(q.numerator/q.denominator)}</strong><br>${escape(q.year)} 年 · ${escape(q.numerator)} / ${escape(q.denominator)} ${escape(q.unit)}<br><small>${escape(q.caveat)}</small></p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
     if (d.school) records.push(`<article><h4>交大历年参赛记录</h4><p>${escape(d.school)}</p>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
     return records.length ? `<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : '';
   }
@@ -134,7 +189,7 @@
       <details><summary>查看雷达数据与计算方法</summary><div class="advisor-table-wrap"><table><thead><tr><th scope="col">赛事</th>${radarLabels.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(({c,v})=>`<tr><th scope="row">${escape(c.name)}</th>${v.map(n=>`<td>${n??'资料不足'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="advisor-note">课程广度按关联课程门数计，最高 5 分。算法侧重按算法方向 5 分、数据和安全方向 4 分、其余 2 分计算。工程侧重按工程和硬件方向 5 分、数据方向 3 分、其余 2 分计算。团队赛 4 分，个人赛 1 分。</p>
-      <p class="advisor-note">获奖稀缺度按有统计的同届奖项比例划分。比例 ≤1%、≤5%、≤15%、≤30% 和更高时依次记 5、4、3、2、1 分。缺少同口径数据时图中留空。</p></details></section>`;
+      <p class="advisor-note">${awardScale} 缺少同口径数据时图中留空。</p></details></section>`;
   }
 
   function mountAwards(host) {
@@ -163,6 +218,7 @@
 
   const goalLabels=['保研加分','就业作品集','算法提升','硬件实践','团队协作'];
   const experienceLabels=['新手','有课程项目','有参赛经验'];
+  const matchesBeginner = contest => /蓝桥|天梯|计算机设计|数学建模/.test(contest.name);
   function mountPreferences(host,onChange) {
     const key='jingtu.match.preferences.v1';
     let saved={};
@@ -198,7 +254,7 @@
       const targets=scoredGoals(), projects=['数据智能','硬件系统','工程开发'].includes(c.category);
       const fits={'就业作品集':projects,'算法提升':c.category==='算法编程','硬件实践':c.category==='硬件系统','团队协作':c.teamFormat.includes('团队')};
       const goalFit=targets.length?targets.filter(g=>fits[g]).length/targets.length:0;
-      const expFit=experience==='新手'?/蓝桥|天梯|计算机设计|数学建模/.test(c.name):experience==='有课程项目'?projects:experience==='有参赛经验';
+      const expFit=experience==='新手'?matchesBeginner(c):experience==='有课程项目'?projects:experience==='有参赛经验';
       const weight=(usesCourses?60:0)+(targets.length?25:0)+(experience?15:0);
       return weight ? Math.round(100*((usesCourses && total?hits/total*60:0)+goalFit*25+Number(expFit)*15)/weight) : 0;
     }
@@ -212,5 +268,5 @@
       b.setAttribute('aria-pressed',String(added));
     }
   }
-  window.JingtuAdvisor={detail,timeline,radar,mountAwards,mountPreferences,syncCompare};
+  window.JingtuAdvisor={detail,timeline,scheduleSummary,compactTimeline,radar,mountAwards,mountPreferences,syncCompare,matchesBeginner};
 })();

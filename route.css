@@ -47,6 +47,17 @@ header .directory-menu a[aria-current="page"] { color:var(--red-deep); backgroun
 .catalog-pinned > .contest-item { padding-block:8px; padding-inline-end:14px; }
 .catalog-pinned .category-label { min-height:33px; padding-right:82px; }
 .catalog-pinned .item-arrow,.catalog-traveller .item-arrow { display:none; }
+.catalog-schedule {
+  display:grid; min-width:0; min-height:21px; align-content:start; gap:3px; margin-top:5px;
+  color:var(--red-deep); font-size:12px; font-weight:650; line-height:1.35;
+}
+.catalog-schedule-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.catalog-schedule-track { position:relative; display:block; height:3px; margin-inline:2px; border-radius:2px; background:#e7d8d3; }
+.catalog-schedule-stage { position:absolute; height:100%; min-width:3px; border-radius:2px; background:#665684; }
+.catalog-schedule-stage.registration { background:#9c3047; }
+.catalog-schedule-stage.submission { background:#337a79; }
+.catalog-schedule-stage.defense { background:#a66f24; }
+.catalog-schedule-today { position:absolute; top:-2px; height:7px; border-left:2px solid var(--ink); }
 .catalog-detail-open {
   position:relative; z-index:4; place-self:start end; margin:9px 8px 0 0;
   display:inline-flex; align-items:center; justify-content:center; gap:5px;
@@ -114,7 +125,7 @@ header .directory-menu a[aria-current="page"] { color:var(--red-deep); backgroun
 }
 #contestList [data-flight-target] { opacity:0; }
 .catalog-exchange .catalog-traveller {
-  position:absolute; isolation:isolate; margin:0; pointer-events:none;
+  position:absolute; isolation:isolate; overflow:hidden; margin:0; pointer-events:none;
   border-top-color:#f5eae5; background:#fff; box-sizing:border-box;
 }
 .catalog-traveller > .catalog-travel-tint {

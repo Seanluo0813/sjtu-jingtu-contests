@@ -151,7 +151,7 @@ window.SJTU_EVIDENCE = {
             "year": 2026,
             "unit": "初赛队伍",
             "type": "award_quota_cap",
-            "caveat": "章程比例上限，非实际获奖率。"
+            "caveat": "章程按初赛队伍数设定一等奖名额上限。"
           },
           {
             "label": "全国总决赛一等奖比例上限",
@@ -161,7 +161,7 @@ window.SJTU_EVIDENCE = {
             "year": 2026,
             "unit": "决赛队伍",
             "type": "award_quota_cap",
-            "caveat": "以总决赛参赛队为分母，不是全部报名队。"
+            "caveat": "按全国总决赛的参赛队数计算。"
           }
         ]
       },
@@ -253,7 +253,7 @@ window.SJTU_EVIDENCE = {
             "unit": "作品",
             "rate": 0.4,
             "type": "advancement_cap",
-            "caveat": "晋级上限，不是获奖率。"
+            "caveat": "按校赛参评作品数计算推荐名额。"
           }
         ]
       }
@@ -341,7 +341,7 @@ window.SJTU_EVIDENCE = {
             "unit": "队",
             "rate": 0.075,
             "type": "quota_ratio",
-            "caveat": "另有8支外卡队；并非全部报名队伍获奖率，不代表最终获奖率。"
+            "caveat": "另设 8 支外卡队，名额比例按正式入围决赛的 40 支队伍计算。"
           },
           {
             "label": "个人赛一等奖名额 / 入围决赛人数",
@@ -351,7 +351,7 @@ window.SJTU_EVIDENCE = {
             "unit": "人",
             "rate": 0.07142857142857142,
             "type": "quota_ratio",
-            "caveat": "决赛名额比，非全程获奖概率。"
+            "caveat": "按入围个人赛决赛的 84 人计算。"
           }
         ]
       },

@@ -53,6 +53,7 @@
 .match-status { margin:8px 0 12px; color:var(--muted); font-size:14px; line-height:1.7; }
 .match-presets { align-items:flex-start; flex-direction:column; border-left:2px solid #ddb5ae; padding:6px 0 6px 14px; }
 .match-presets h4 { margin-bottom:3px; }
+.match-layout .match-starter-heading { margin-top:20px; }
 .match-result { padding:12px 0; border-top:1px solid var(--line); }
 .match-result:last-child { padding-bottom:0; }
 .match-result-title { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }

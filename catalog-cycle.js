@@ -11,7 +11,7 @@
   const after = before.cloneNode(false);
   list.before(before);
   list.after(after);
-  let period = 0, signature = '', pinnedId = '', ring = [];
+  let period = 0, signature = '', pinnedId = '', ring = [], pendingTop;
   let exchanging = false, motion = null;
   let visible = false, touching = false, heldPointer = null, wakeTimer = 0, frame = 0;
 
@@ -68,6 +68,15 @@
     }
   }
   function measure(top) {
+    // A hidden feature page reports zero height and scrollTop. Leave the loop
+    // intact so the browser can restore its position when the catalog returns.
+    if (!viewport.clientWidth) {
+      if (top !== undefined) pendingTop = top;
+      stop();
+      return;
+    }
+    top = pendingTop ?? top;
+    pendingTop = undefined;
     const previous = period;
     // Use the measured band height so fractional row heights stay aligned at the seam.
     const height = list.getBoundingClientRect().height;
@@ -86,7 +95,9 @@
     const next = catalog.querySelector('.catalog-pinned [data-select]')?.dataset.select || '';
     const key = [...rows.keys(),next].sort().join('|');
     const retain = key === signature && (next === pinnedId || exchanging);
-    const top = retain && period ? viewport.scrollTop - period : 0;
+    let top;
+    if (!retain) top = 0;
+    else if (period && viewport.clientWidth) top = viewport.scrollTop - period;
     if (retain && next) {
       // Exchange positions in the current circuit. This also preserves that
       // circuit when saving or comparing a contest causes another render.

@@ -91,6 +91,7 @@
     window.JingtuContestInfo.mountCourses($('#contestCourses'),c,all,coursePractice);
     window.JingtuPreparation.mount($('#detail'), c);
     window.JingtuResources?.mount(document.querySelector('#detail'), c);
+    router.syncReturnLink();
   }
   let calendarMode = 'registration';
   let calendarPage = 1, calendarFilterKey = '';
@@ -373,7 +374,7 @@
       companionCourse = next ? previous : '';
       state.course = next;
       render();
-      // The contest directory above can change height when its filter changes.
+      // Keep the same word in view if the cloud layout changes height.
       const shift = cloudViewport.getBoundingClientRect().top - beforeTop;
       if (Math.abs(shift) > .5) window.scrollBy({top:shift,behavior:'instant'});
       arrival()?.focus({preventScroll:true});
@@ -413,12 +414,15 @@
     });
   }
 
-  function renderAnalysis() {
-    const total = filtered.length, counts = count(filtered,'category'), courseCounts = count(filtered,'courses');
-    $('#statTotal').textContent = total;
-    $('#statCategories').textContent = Object.keys(counts).length;
-    $('#statCourses').textContent = Object.keys(courseCounts).length;
+  function renderStats() {
+    $('#statTotal').textContent = filtered.length;
+    $('#statCategories').textContent = Object.keys(count(filtered,'category')).length;
+    $('#statCourses').textContent = Object.keys(count(filtered,'courses')).length;
     $('#statTeam').textContent = filtered.filter(c => c.teamFormat.includes('团队')).length;
+  }
+
+  function renderAnalysis() {
+    const courseCounts = count(filtered,'courses');
     setupCourseViews();
     chooseCourseView(analysisView);
     const entries = Object.entries(courseCounts).sort((a,b) => b[1] - a[1]);
@@ -940,7 +944,14 @@
     history.replaceState({...history.state,atlasContest:state.selected,
       atlasFilters:{course,search,category,grade,format,saved}},'');
   }
-  let lastFilters, lastAnalysis, lastSaved, lastCalendar;
+  let lastFilters, lastAnalysis, lastSaved, lastIds;
+  function renderVisibleAnalysis() {
+    if ($('#analysis').hidden) return;
+    const key = JSON.stringify([lastFilters,lastIds,analysisView]);
+    if (key === lastAnalysis) return;
+    renderAnalysis();
+    lastAnalysis = key;
+  }
   function render({selection} = {}) {
     filtered = all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
     const filterKey = JSON.stringify([state.search,state.category,state.course,state.grade,state.format,state.saved]);
@@ -954,9 +965,12 @@
     renderList();
     lastFilters = filterKey;
     renderDetail();
-    if (ids !== lastCalendar) { lastCalendar = ids; renderCalendar(); }
-    const analysisKey = JSON.stringify([filterKey,ids,analysisView]);
-    if (analysisKey !== lastAnalysis) { lastAnalysis = analysisKey; renderAnalysis(); }
+    if (ids !== lastIds) {
+      lastIds = ids;
+      renderStats();
+      renderCalendar();
+    }
+    renderVisibleAnalysis();
     const savedKey = [...saved].join('|');
     if (savedKey !== lastSaved) { lastSaved = savedKey; updateSaved(); }
     renderCompare();
@@ -973,7 +987,7 @@
   const planOptions = list => list.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
 
   function routeMarkup() {
-    return `<section class="coursebox" id="gradeRoutes"><h2>按年级规划备赛路线</h2><p>选择年级、方向和已学课程，查看匹配的赛事与备赛建议。</p>
+    return `<section class="coursebox" id="gradeRoutes" data-feature-page="gradeRoutes" hidden><h2>按年级规划备赛路线</h2><p>选择年级、方向和已学课程，查看匹配的赛事与备赛建议。</p>
       <div class="grade-tabs" role="group" aria-label="选择年级">${gradePlans.map((g,i)=>`<button type="button" data-plan-grade="${i+1}" aria-pressed="${i+1===chosenGrade}">${g.name}</button>`).join('')}</div>
       <div id="routeGoal"></div><div class="plan-fields"><div class="plan-field"><label for="planCategory">感兴趣的方向</label><select id="planCategory"><option value="">全部方向</option>${planOptions(categories)}</select></div><div class="plan-field"><label for="planCourse">已学课程</label><select id="planCourse"><option value="">全部课程</option>${planOptions(allCourseNames)}</select></div></div>
       <p id="planPractice" hidden></p><p id="routeCount" role="status"></p><div id="routeResults"></div></section>`;
@@ -999,7 +1013,7 @@
   }
 
   function savedMarkup() {
-    return `<section class="coursebox" id="savedContests"><h2>我的收藏</h2>
+    return `<section class="coursebox" id="savedContests" data-feature-page="savedContests" hidden><h2>我的收藏</h2>
       <div class="plan-fields" id="savedTools"><label>在收藏中搜索<input type="search" id="savedQuery" placeholder="赛事名称或课程" autocomplete="off"></label>
       <div class="plan-field"><label for="savedCategory">按方向筛选</label><select id="savedCategory"><option value="">全部方向</option>${planOptions(categories)}</select></div></div>
       <p id="savedCount" role="status"></p><div id="savedResults"></div></section>`;
@@ -1051,15 +1065,6 @@
     updateRoutes();
   }
 
-  function renderPlanning() {
-    let box = $('#planning');
-    if (!box) {
-      box = document.createElement('section'); box.id='planning';
-      $('#analysis').after(box);
-      setupPlanning(box);
-    }
-    updateSaved();
-  }
   function toggleCompare(id) {
     if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);
     else if(state.compare.length<3)state.compare.push(id);
@@ -1123,7 +1128,10 @@
   });
   window.JingtuCourseMatch.mount($('#learningMatch'), all, id =>
     navigate(id,$('#learningMatch [data-match-contest="'+CSS.escape(id)+'"]')));
-  renderPlanning();
+  setupPlanning($('#planning'));
+  document.addEventListener('jingtu:pagechange', () => {
+    document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+  });
   router.start(byId, (route, missing, initial, restore) => {
     const courseView = Object.keys(courseViewRoutes).find(view => courseViewRoutes[view] === '#'+route.page) || analysisView;
     const changedView = courseView !== analysisView;
@@ -1135,7 +1143,10 @@
     const selection = route.id || ((restore || initial) && history.state?.atlasContest);
     if (route.id && !match(byId(route.id))) clearFilters();
     if (initial || restore || selection || changedView) render({selection});
-    else rememberBrowseState();
-    if (missing) toast('此链接暂不可用，已定位到赛事目录。');
+    else {
+      rememberBrowseState();
+      renderVisibleAnalysis();
+    }
+    if (missing) toast('已打开赛事目录。');
   });
 })();

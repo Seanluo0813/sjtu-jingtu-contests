@@ -1,13 +1,17 @@
 (() => {
   'use strict';
-  const sections = ['top','explore','learningMatch','calendar','analysis',
-    'gradeRoutes','savedContests','participation','sources'];
+  const titles = {
+    top:'首页', explore:'赛事目录', learningMatch:'多课程匹配', calendar:'报名与赛程',
+    analysis:'课程与赛事', gradeRoutes:'年级路线', savedContests:'我的收藏与对比',
+    participation:'全国竞赛成绩发布', sources:'资料来源与导出'
+  };
+  const owner = {contest:'explore', detail:'explore', courseRank:'analysis', courseMatrix:'analysis'};
   const positions = new Map();
   const returnLabels = {contestList:'返回赛事列表', learningMatch:'返回匹配结果', calendar:'返回赛程',
     analysis:'返回课程与赛事', courseMatrix:'返回关联图', gradeRoutes:'返回备赛路线', savedContests:'返回我的收藏'};
   const sourceSections = Object.keys(returnLabels).map(id=>'#'+id).join(',');
   let detailOrigin;
-  let activeHash, entry, findContest, onNavigate, currentSection, scrollFrame = 0;
+  let activeHash, entry, findContest, onNavigate, activePage;
   function read(hash) {
     if (!hash || hash === '#') return {page:'top'};
     if (hash.startsWith('#contest/')) {
@@ -18,32 +22,37 @@
     }
     const key = hash.slice(1);
     if (key === 'planning') return {page:'courseMatrix'};
-    return sections.includes(key) || ['courseRank','courseMatrix','detail'].includes(key) ? {page:key} : null;
+    return Object.hasOwn(titles,key) || ['courseRank','courseMatrix','detail'].includes(key) ? {page:key} : null;
   }
-  function markSection() {
-    scrollFrame = 0;
+  function showPage(page) {
+    document.body.dataset.activePage = page;
+    for (const panel of document.querySelectorAll('main [data-feature-page]')) {
+      const hide = !panel.dataset.featurePage.split(/\s+/).includes(page);
+      if (panel.hidden !== hide) panel.hidden = hide;
+    }
+  }
+  function markPage(route, page) {
     const header = document.querySelector('header');
-    const top = header.getBoundingClientRect().bottom + 35;
-    let key = 'top';
-    for (const name of sections.slice(1)) {
-      const element = document.getElementById(name);
-      if (element && element.getBoundingClientRect().top <= top) key = name;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) key = 'sources';
-    if (key === currentSection) return;
-    currentSection = key;
     for (const link of header.querySelectorAll('a[href^="#"]')) {
-      const target = link.hash.slice(1);
-      if (target === key) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
-      link.classList.toggle('route-parent', link.matches('header nav > a') && target === 'analysis' && key === 'learningMatch');
+      if (link.hash.slice(1) === page) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
     }
-  }
-  function scheduleMark() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(markSection);
+    const menu = header.querySelector('.nav-directory summary');
+    menu.classList.toggle('route-parent', page !== 'top' && !header.querySelector('nav > a[aria-current="page"]'));
+    const contest = route.id && findContest(route.id);
+    document.title = page === 'top' ? '竞途 · 本科生竞赛导航' : (contest?.name || titles[page]) + ' · 竞途';
   }
   function contestControls(section, id) {
     const value = CSS.escape(id);
     return section.querySelectorAll(`a[href="#contest/${value}"],button[data-select="${value}"]`);
+  }
+  function syncReturnLink() {
+    const link = document.querySelector('[data-return-contest]');
+    if (!link) return;
+    const featureOrigin = detailOrigin && detailOrigin.section !== 'contestList';
+    link.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
+    link.setAttribute('href',featureOrigin ? detailOrigin.hash || '#'+detailOrigin.section : '#explore');
+    link.toggleAttribute('data-return-feature', Boolean(featureOrigin));
   }
   function focusCatalogCard(id, previousScroll) {
     const list = document.getElementById('contestList');
@@ -72,6 +81,7 @@
     const controls = contestControls(section, origin.id);
     const control = controls[origin.index] || controls[0];
     if (!control) {
+      focusRoute(read(location.hash));
       window.scrollTo({top:origin.scrollY,behavior:'instant'});
       return;
     }
@@ -83,26 +93,31 @@
     const top = Math.max(headerBottom + 4, Math.min(origin.top, window.innerHeight - box.height));
     window.scrollBy({top:box.top-top,behavior:'instant'});
   }
+  function focusRoute(route) {
+    const page = owner[route.page] || route.page;
+    const section = page === 'top' ? document.querySelector('.hero') : document.getElementById(page);
+    let target = section;
+    if (route.page === 'contest' || route.page === 'detail') target = document.getElementById('detail');
+    else if (page === 'analysis') target = section.querySelector('#courseViewSwitch [aria-pressed="true"]') || section;
+    else target = section.querySelector('h1,h2') || section;
+    if (!target.hasAttribute('tabindex') && !target.matches('button')) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    return target;
+  }
   function scrollToRoute(route, behavior = 'instant') {
-    if (route.page === 'top') window.scrollTo({top:0,behavior:'instant'});
-    else {
-      const id = route.page === 'contest' ? 'detail' : ['courseRank','courseMatrix'].includes(route.page) ? 'analysis' : route.page;
-      const section = document.getElementById(id);
-      if (section) {
-        const focusTarget = id === 'analysis'
-          ? section.querySelector('#courseViewSwitch [aria-pressed="true"]') : section;
-        if (focusTarget === section && !section.hasAttribute('tabindex')) section.tabIndex = -1;
-        focusTarget?.focus({preventScroll:true});
-        section.scrollIntoView({block:'start',behavior});
-      }
-    }
-    scheduleMark();
+    const target = focusRoute(route);
+    if (route.page === 'contest' || route.page === 'detail') target.scrollIntoView({block:'start',behavior});
+    else window.scrollTo({top:0,behavior:'instant'});
   }
   function activate({restore=false, initial=false, repeat=false, source} = {}) {
     if (!repeat && !initial && location.hash === activeHash && history.state?.atlasEntry === entry) return;
     const nativeFragment = restore && !history.state?.atlasEntry;
-    const missing = !read(location.hash);
-    if (missing) history.replaceState(history.state,'','#explore');
+    let route = read(location.hash);
+    const missing = !route;
+    if (missing) {
+      history.replaceState(history.state,'','#explore');
+      route = {page:'explore'};
+    }
     if (entry) positions.set(entry,window.scrollY);
     entry = history.state?.atlasEntry || String(performance.timeOrigin + performance.now());
     if (!history.state?.atlasEntry) history.replaceState({...history.state,atlasEntry:entry},'');
@@ -111,37 +126,45 @@
     if (returningToCatalog) {
       const url = location.hash.startsWith('#contest/') ? '#explore' : location.href;
       history.replaceState({...history.state,atlasContest:previousOrigin.id},'',url);
+      route = read(location.hash);
     }
-    const route = read(location.hash);
+    const page = owner[route.page] || route.page;
+    const changedPage = page !== activePage;
+    activePage = page;
     activeHash = location.hash;
     document.querySelector('.nav-directory').open = false;
     const openDetails = source?.hasAttribute('data-catalog-detail');
     const catalogPick = route.page === 'contest' && !openDetails && source?.closest('#contestList');
     const keyboardPick = catalogPick && source === document.activeElement && source.matches(':focus-visible');
+    showPage(page);
     const update = () => onNavigate(route, missing, initial, restore);
     if (catalogPick && source.closest('.catalog-cycle-viewport')) {
       window.JingtuContestList.select(source,update);
     } else update();
+    // A render may mount additional panels, for example the two planning tools.
+    showPage(page);
+    markPage(route,page);
+    if (changedPage) document.dispatchEvent(new CustomEvent('jingtu:pagechange',{bubbles:true,detail:{page}}));
     if (keyboardPick) {
       catalogPick.querySelector('.catalog-pinned [data-select]')?.focus({preventScroll:true});
     }
     detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
-    const back = document.querySelector('[data-return-contest]');
-    if (back) back.textContent = returnLabels[detailOrigin?.section] || returnLabels.contestList;
+    syncReturnLink();
     if (!catalogPick && !source?.closest('#courseViewSwitch')) {
       if (returningToCatalog) focusCatalogCard(previousOrigin.id,previousOrigin.scrollY);
-      else if (restore && previousOrigin?.entry === entry && window.matchMedia('(max-width:700px)').matches) returnToResult(previousOrigin);
-      else if (restore && positions.has(entry)) window.scrollTo({top:positions.get(entry),behavior:'instant'});
-      else if (activeHash || !initial) {
+      else if (restore && previousOrigin?.entry === entry) returnToResult(previousOrigin);
+      else if (restore && positions.has(entry)) {
+        focusRoute(route);
+        window.scrollTo({top:positions.get(entry),behavior:'instant'});
+      } else if (activeHash || !initial) {
         const smooth = openDetails && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (nativeFragment && ['analysis','courseRank','courseMatrix'].includes(route.page)) {
-          // Let the browser finish scrolling to the raw fragment before focusing the view switch.
+        if (nativeFragment) {
+          // A manually entered fragment can trigger browser scrolling after popstate.
           const targetEntry = entry;
           requestAnimationFrame(() => { if (entry === targetEntry) scrollToRoute(route); });
         } else scrollToRoute(route,smooth ? 'smooth' : 'instant');
       }
     }
-    scheduleMark();
   }
   function go(hash, source) {
     const same = location.hash === hash;
@@ -151,7 +174,7 @@
     const step = {atlasEntry:String(performance.timeOrigin + performance.now())};
     if (section) {
       const id = decodeURIComponent(hash.slice(9));
-      step.atlasReturn = {entry,section:section.id,id,index:[...contestControls(section,id)].indexOf(source),
+      step.atlasReturn = {entry,hash:activeHash,section:section.id,id,index:[...contestControls(section,id)].indexOf(source),
         top:source.getBoundingClientRect().top,scrollY:window.scrollY};
       if (section.id === 'learningMatch') step.atlasReturn.category = section.querySelector('#matchCategory').value;
     }
@@ -172,8 +195,6 @@
     history.scrollRestoration = 'manual';
     window.addEventListener('popstate', () => activate({restore:true}));
     window.addEventListener('hashchange', () => activate({restore:true}));
-    window.addEventListener('scroll',scheduleMark,{passive:true});
-    window.addEventListener('resize',scheduleMark);
     document.addEventListener('click',event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.button !== 0 || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -183,7 +204,7 @@
       else go(link.hash,link);
     });
     activate({initial:true});
-    // A webfont may change the height of sections above a deep link on first load.
+    // The browser resolves native fragment anchors again when initial layout settles.
     if (activeHash && document.fonts) {
       const startHash = activeHash;
       let interacted = false;
@@ -198,8 +219,14 @@
       }));
     }
   }
-  window.JingtuRouter = {go,start,replaceAnchor(hash) {
+  window.JingtuRouter = {go,start,syncReturnLink,replaceAnchor(hash) {
     history.replaceState(history.state,'',hash);
     activeHash = hash;
+    const route = read(hash);
+    if (route) {
+      detailOrigin = route.page === 'contest' && history.state?.atlasReturn;
+      markPage(route,owner[route.page] || route.page);
+      syncReturnLink();
+    }
   }};
 })();

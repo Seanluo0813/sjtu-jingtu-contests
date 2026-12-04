@@ -36,35 +36,16 @@
     const select = find('select'), chips = find('.match-tags'), results = find('.match-ranked');
     for (const category of new Set(contests.map(c => c.category))) select.add(new Option(category, category));
 
-    const layout = find('.match-layout'), header = document.querySelector('header');
-    const inputPanel = find('.match-input'), outputPanel = find('.match-output');
-    let stickyTop, arrivalTop, fittedTop, fitFrame;
-    function fitCoursePanel() {
-      fitFrame = 0;
-      const top = Math.ceil(Math.max(stickyTop,Math.min(arrivalTop,layout.getBoundingClientRect().top)));
-      if (top !== fittedTop) {
-        fittedTop = top;
-        panel.style.setProperty('--match-visible-top',top+'px');
-      }
+    const layout = find('.match-layout'), inputPanel = find('.match-input');
+    function measureEntryTop() {
+      const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const titleHeight = layout.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      panel.style.setProperty('--match-entry-top',Math.ceil(anchorInset + titleHeight)+'px');
     }
-    function measureCoursePanel() {
-      const gap = parseFloat(getComputedStyle(panel).getPropertyValue('--match-gutter')) || 16;
-      stickyTop = header.getBoundingClientRect().bottom + gap;
-      const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || stickyTop;
-      arrivalTop = anchorInset + layout.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-      fitCoursePanel();
-    }
-    const panelObserver = new ResizeObserver(measureCoursePanel);
-    panelObserver.observe(header); panelObserver.observe(find('.match-intro'));
-    const resultObserver = new ResizeObserver(()=>{
-      inputPanel.style.setProperty('--match-results-height',outputPanel.offsetHeight+'px');
-    });
-    resultObserver.observe(outputPanel);
-    window.addEventListener('resize',measureCoursePanel);
-    window.addEventListener('scroll',()=>{
-      if (!fitFrame) fitFrame = requestAnimationFrame(fitCoursePanel);
-    },{passive:true});
-    measureCoursePanel();
+    const panelObserver = new ResizeObserver(measureEntryTop);
+    panelObserver.observe(document.querySelector('header'));
+    panelObserver.observe(find('.match-intro'));
+    measureEntryTop();
 
     function courseOptions() {
       const search = query.value.trim().toLocaleLowerCase();

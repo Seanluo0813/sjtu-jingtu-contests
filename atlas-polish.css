@@ -6,10 +6,24 @@
 :root {
   --surface-card: linear-gradient(155deg, #fffdfa 0%, #fff8f4 58%, #f9eee8 100%);
   --surface-subtle: linear-gradient(180deg, rgba(255,255,255,.94), rgba(253,246,242,.92));
-  --border-hairline: #ecd9d2;
-  --border-strong: #dfb8ae;
-  --shadow-card: 0 14px 32px -22px rgba(110,36,42,.20), 0 2px 8px -2px rgba(110,36,42,.05), inset 0 1px 0 rgba(255,255,255,.95);
-  --shadow-lift: 0 16px 34px -18px rgba(130,28,32,.26), 0 4px 12px -4px rgba(130,28,32,.08);
+  --border-hairline: rgba(224, 194, 184, .90);
+  --border-sub: rgba(232, 206, 198, .78);
+  --border-divider: rgba(226, 200, 192, .45);
+  --border-strong: rgba(190, 40, 50, .44);
+  --shadow-card:
+    0 0 0 1px rgba(130,38,44,.035),
+    0 14px 32px -22px rgba(110,36,42,.20),
+    0 2px 8px -2px rgba(110,36,42,.05),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 0 0 1px rgba(255,252,249,.55);
+  --shadow-sub:
+    0 3px 10px -6px rgba(110,36,42,.10),
+    inset 0 1px 0 rgba(255,255,255,.94);
+  --shadow-lift:
+    0 0 0 1px rgba(155,34,42,.06),
+    0 16px 34px -18px rgba(130,28,32,.26),
+    0 4px 12px -4px rgba(130,28,32,.08),
+    inset 0 1px 0 rgba(255,255,255,.98);
   --grad-crimson: linear-gradient(180deg, #b81a24, #8c141d);
 }
 
@@ -197,18 +211,18 @@ button.closebutton:hover {
 .detail .prep-card,
 .detail .question-panel,
 .detail .course-card {
-  border-color: #ecd9d2;
+  border-color: var(--border-sub);
   border-radius: 15px;
   background: var(--surface-subtle);
-  box-shadow: 0 4px 14px -8px rgba(110,36,42,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  box-shadow: var(--shadow-sub);
 }
 .detail .detail-grid > * {
   transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
 }
 .detail .detail-grid > *:hover {
-  border-color: #dfb8ae;
+  border-color: var(--border-strong);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -14px rgba(120,30,36,.18);
+  box-shadow: 0 10px 22px -14px rgba(120,30,36,.18), inset 0 1px 0 #fff;
 }
 .detail .pill,
 .detail .tag,
@@ -248,21 +262,28 @@ button.closebutton:hover {
 #calendar .month-grid button,
 #calendar .month-cell {
   border-radius: 14px;
-  border-color: #ecd9d2;
+  border-color: var(--border-sub);
+  box-shadow: var(--shadow-sub);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 #calendar .month-grid button:hover,
 #calendar .month-cell:hover {
   transform: translateY(-2px);
-  border-color: var(--red);
-  box-shadow: 0 10px 20px -14px rgba(140,25,32,.3);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 20px -14px rgba(140,25,32,.28), inset 0 1px 0 #fff;
 }
 #calendar .calendar-list article,
+#calendar .calendar-list .calendar-entry,
 #calendar .calendar-list a {
   border-radius: 14px;
-  border-color: #ecd9d2;
+  border-color: var(--border-sub);
   background: var(--surface-subtle);
-  transition: border-color .2s ease, transform .2s ease;
+  box-shadow: var(--shadow-sub);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#calendar .calendar-list .calendar-entry:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 22px -16px rgba(130,28,32,.22), inset 0 1px 0 #fff;
 }
 #calendar .calendar-list a:hover {
   border-color: var(--red); transform: translateX(2px);

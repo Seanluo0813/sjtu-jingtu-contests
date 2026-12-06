@@ -46,23 +46,113 @@
   function recommendedYear(c) {
     return c.suggestedStartYear || c.grades[0];
   }
-  function contestCard(c) {
-    const active = c.id === state.selected;
-    return `<a class="contest-item ${active ? 'active' : ''}"${active ? ' aria-current="true"' : ''} href="#contest/${encodeURIComponent(c.id)}" data-select="${esc(c.id)}"><span class="category-label">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]}<span>${saved.has(c.id)?'已收藏':''}</span></span><strong class="item-title">${esc(c.name)}</strong><span class="item-meta">${esc(c.teamFormat)} · ${esc(c.teamSize)}</span>${active ? window.JingtuAdvisor.compactTimeline(c) : ''}<span class="item-arrow" aria-hidden="true">↗</span></a>`;
+  let wheelCollapsed = false, wheelExpandedId = '', lastRenderedListKey = '';
+  function syncViewingStates() {
+    const selected = filtered.find(c => c.id === state.selected) || byId(state.selected);
+    const pinned = $('#contestList .catalog-pinned');
+    if (selected) {
+      const selGrade = ["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(selected)];
+      const prevId = pinned.querySelector('.wf-viewing')?.dataset.viewingId;
+      pinned.hidden = false;
+      pinned.innerHTML = `<div class="wf-viewing${prevId && prevId !== selected.id ? ' is-switching' : ''}" data-viewing-id="${esc(selected.id)}" title="点击在滚轮中居中定位">` +
+        `<div class="wf-viewing-top"><span class="wf-viewing-badge"><i aria-hidden="true"></i>正在查看</span>` +
+        `<span class="wf-viewing-cat">${esc(selected.category)} · ${selGrade}</span>` +
+        `<button type="button" class="wf-viewing-jump" data-catalog-detail="${esc(selected.id)}" aria-controls="detail">详情 ›</button></div>` +
+        `<strong class="wf-viewing-title">${esc(selected.name)}</strong></div>`;
+    } else {
+      pinned.innerHTML = '';
+      pinned.hidden = true;
+    }
+    // Update viewing/saved badges and CTA labels in-place across the wheel & mirrors (no DOM rebuild!)
+    for (const card of document.querySelectorAll('#contestList .catalog-cycle-viewport .contest-item')) {
+      const id = card.dataset.select || card.dataset.catalogMirrorId;
+      if (!id) continue;
+      const isViewing = id === state.selected;
+      card.classList.toggle('active', isViewing);
+      if (isViewing) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+      const cat = card.querySelector('.category-label');
+      if (cat) {
+        let vTag = cat.querySelector('.wf-viewing-tag');
+        if (isViewing && !vTag) {
+          vTag = document.createElement('span');
+          vTag.className = 'wf-viewing-tag';
+          vTag.textContent = '查看中';
+          cat.append(vTag);
+        } else if (!isViewing && vTag) {
+          vTag.remove();
+        }
+        let sTag = cat.querySelector('.wf-saved-pill');
+        const isSaved = saved.has(id);
+        if (isSaved && !sTag) {
+          sTag = document.createElement('span');
+          sTag.className = 'wf-saved-pill';
+          sTag.textContent = '已收藏';
+          cat.append(sTag);
+        } else if (!isSaved && sTag) {
+          sTag.remove();
+        }
+      }
+      const cta = card.querySelector('.wf-cta');
+      if (cta) {
+        cta.innerHTML = (isViewing ? '正在右侧查看 · 定位详情' : '查看此赛事详情') + ' <span aria-hidden="true">→</span>';
+      }
+    }
+  }
+  function contestCard(c, index) {
+    const viewing = c.id === state.selected;
+    const expanded = c.id === wheelExpandedId && !wheelCollapsed;
+    const num = String(index + 1).padStart(2, '0');
+    const gradeLabel = ["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)];
+    const wm = window.JingtuAdvisor.wheelMeta(c);
+    const mediaUrl = 'assets/contest-media/' + encodeURIComponent(c.id) + '.webp?v=' + encodeURIComponent(data.meta?.socialChecked || '2026');
+    const editionShort = String(c.registration?.edition || '2026 届').split('·')[0].trim().slice(0, 12);
+    const ctaLabel = viewing ? '正在右侧查看 · 定位详情' : '查看此赛事详情';
+    return `<div class="contest-item${viewing ? ' active' : ''}${expanded ? ' is-expanded' : ''}"${viewing ? ' aria-current="true"' : ''} data-select="${esc(c.id)}" data-index="${num}" style="--wf-media:url('${mediaUrl}')">` +
+      `<span class="wf-riding-badge is-${esc(wm.badgeKind)}"><i aria-hidden="true"></i>${esc(wm.badge)}</span>` +
+      `<div class="wf-card-bg" aria-hidden="true"></div>` +
+      `<div class="wf-row-head">` +
+        `<span class="wf-num" aria-hidden="true">${num}</span>` +
+        `<div class="wf-mini-body">` +
+          `<div class="wf-tags"><span class="category-label">${esc(c.category)} · ${gradeLabel}${viewing ? '<span class="wf-viewing-tag">查看中</span>' : ''}${saved.has(c.id) ? '<span class="wf-saved-pill">已收藏</span>' : ''}</span><span class="wf-level-pill">${esc(c.level || '榜单内')}</span></div>` +
+          `<div class="wf-title-row"><strong class="item-title">${esc(c.name)}</strong><span class="wf-edition">${esc(editionShort)}</span></div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="wf-drawer"><div class="wf-drawer-inner">` +
+        `<div class="wf-metrics"><div><span>参赛规模</span><b>${esc(wm.compactTeam)}</b></div><div><span>${esc(wm.deadlineLabel)}</span><b>${esc(wm.deadlineValue)}</b></div><div><span>关联课程</span><b>${wm.courseCount} 门</b></div></div>` +
+        `<div class="wf-path"><div class="wf-path-head"><span>备赛路径</span><small>${esc(wm.progressText)}</small></div>${wm.stagesHtml}</div>` +
+        `<button type="button" class="wf-cta" data-catalog-detail="${esc(c.id)}" aria-controls="detail">${ctaLabel} <span aria-hidden="true">→</span></button>` +
+      `</div></div>` +
+    `</div>`;
   }
   function renderList() {
     $('#activeCourse').hidden = !state.course;
     $('#clearCourse').textContent = state.course + ' ×';
     $('#resultStatus').innerHTML = `匹配 <b id="listCount">${filtered.length}</b> 项，共收录 ${all.length} 项${state.course ? ' · 关联课程「'+esc(state.course)+'」' : ''}`;
-    const selected = filtered.find(c => c.id === state.selected);
-    const pinned = $('#contestList .catalog-pinned');
+    const rootCount = $('#listRootCount b');
+    if (rootCount) rootCount.textContent = String(filtered.length);
+    if (!wheelExpandedId || !filtered.some(c => c.id === wheelExpandedId)) {
+      wheelExpandedId = filtered.some(c => c.id === state.selected) ? state.selected : (filtered[0]?.id || '');
+    }
+    const listKey = filtered.map(c => c.id).join('|');
     const rows = $('#contestList .catalog-rows');
-    pinned.innerHTML = selected ? `${contestCard(selected)}
-      <button type="button" class="catalog-detail-open" data-catalog-detail="${esc(selected.id)}" aria-controls="detail">查看详情</button>` : '';
-    rows.innerHTML = filtered.length ? filtered.filter(c => c !== selected).map(contestCard).join('') : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
-    rows.parentElement.hidden = !!selected && filtered.length === 1;
+    if (listKey === lastRenderedListKey && rows.children.length) {
+      // Keep the cyclic wheel DOM intact so switching contests never flickers or resets scroll!
+      syncViewingStates();
+      return;
+    }
+    lastRenderedListKey = listKey;
+    rows.innerHTML = filtered.length
+      ? filtered.map((c, i) => contestCard(c, i)).join('')
+      : '<div class="empty-state"><h3>没有匹配的赛事</h3><p>试试减少筛选条件，或换个课程关键词。</p><button class="textbutton" data-reset>重置筛选</button></div>';
+    rows.parentElement.hidden = false;
+    syncViewingStates();
     window.JingtuContestList.refresh();
   }
+  window.JingtuContestList.setAutoFocus?.((id, collapsed = false) => {
+    wheelExpandedId = id || '';
+    wheelCollapsed = collapsed;
+  });
   let detailId;
   function renderDetail() {
     const c = byId(state.selected);
@@ -962,7 +1052,7 @@
     filtered = all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
     const filterKey = JSON.stringify([state.search,state.category,state.course,state.grade,state.format,state.saved]);
     const ids = filtered.map(c=>c.id).join('|');
-    if (selection) state.selected = selection;
+    if (selection) { state.selected = selection; wheelExpandedId = selection; wheelCollapsed = false; }
     else if ((lastFilters !== filterKey || state.saved) && !filtered.some(c=>c.id===state.selected)) state.selected = filtered[0]?.id;
     if (location.hash.startsWith('#contest/') && !selection && '#contest/'+state.selected !== location.hash) {
       router.replaceAnchor('#explore');
@@ -1090,14 +1180,38 @@
   $('#closeCompare').addEventListener('click',()=>$('#compareDialog').close());
   $('#contestList').addEventListener('click', event => {
     const button = event.target.closest('[data-catalog-detail]');
-    if (button) navigate(button.dataset.catalogDetail,button);
+    if (button) {
+      event.preventDefault();
+      event.stopPropagation();
+      navigate(button.dataset.catalogDetail,button);
+      return;
+    }
+    const viewing = event.target.closest('.wf-viewing');
+    if (viewing) {
+      window.JingtuContestList.expandId?.(state.selected, {center:true});
+      return;
+    }
+    const wheelCard = event.target.closest('.catalog-cycle-viewport [data-select], .catalog-cycle-viewport [data-catalog-mirror-id]');
+    if (wheelCard) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const id = wheelCard.dataset.select || wheelCard.dataset.catalogMirrorId;
+      if (id && !wheelCard.classList.contains('is-expanded')) {
+        window.JingtuContestList.expandId?.(id, {center:true, clickedEl:wheelCard});
+      }
+      return;
+    }
   });
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-select],[data-save],[data-compare],[data-category],[data-course],[data-month],[data-reset],[data-calendar-contest]');
     if(!b)return;
     if(b.dataset.select) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); navigate(b.dataset.select,b);
+      if (b.classList.contains('is-expanded')) return;
+      e.preventDefault();
+      wheelCollapsed = false;
+      navigate(b.dataset.select,b);
     }
     else if(b.dataset.save){const id=b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('jingtu.saved.v1',JSON.stringify([...saved]));}catch{toast('此浏览器无法保存收藏，当前页面仍可使用。');}render();}
     else if(b.dataset.compare)toggleCompare(b.dataset.compare);
@@ -1114,18 +1228,20 @@
     else if(b.dataset.calendarContest && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(b.dataset.calendarContest,b);}
   });
   const directory = $('.nav-directory');
-  directory.addEventListener('click', event => {
-    if (event.target.closest('a')) directory.open = false;
-  });
-  document.addEventListener('click', event => {
-    if (directory.open && !directory.contains(event.target)) directory.open = false;
-  });
-  directory.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && directory.open) {
-      directory.open = false;
-      directory.querySelector('summary').focus();
-    }
-  });
+  if (directory) {
+    directory.addEventListener('click', event => {
+      if (event.target.closest('a')) directory.open = false;
+    });
+    document.addEventListener('click', event => {
+      if (directory.open && !directory.contains(event.target)) directory.open = false;
+    });
+    directory.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && directory.open) {
+        directory.open = false;
+        directory.querySelector('summary').focus();
+      }
+    });
+  }
   $('#export').addEventListener('click',()=>{
     const cols=['赛事','榜单序号','方向','级别','建议年级','报名届次','报名窗口','报名补充说明','附加报名记录','开始日期','截止日期','日期核验','建议备赛起点','已收录比赛日期','赛程来源','个人/团队','人数','线上/线下','课程关联','官网','官网状态','官网核查日期','证据链接','2026资料访问日期'];
     const rows=filtered.map(c=>[c.name,c.catalogNumber,c.category,c.level,grades(c.grades),c.registration.edition,c.registration.windowText,c.registration.note,(c.registration.additionalWindows || []).map(w=>`${w.label}: ${w.start || '开始日待核实'} — ${w.end || '截止日待核实'}`).join('；'),c.registration.start,c.registration.end,c.registration.status,grades([recommendedYear(c)]),(c.competitionDates || []).map(d=>[d.label,d.start,d.end].join(' / ')).join('；'),(c.competitionDates || []).map(d=>d.sourceUrl).join(' | '),c.teamFormat,c.teamSize,c.deliveryMode,c.courses.join('、'),c.officialUrl || '官网暂不可用',c.officialLink?.note || '',c.officialLink?.checkedAt || '',c.evidence.filter(e=>!e.linkUnavailable).map(e=>e.url).join(' | '),data.meta.accessed]);

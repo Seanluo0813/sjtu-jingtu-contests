@@ -40,7 +40,7 @@
       else link.removeAttribute('aria-current');
     }
     const menu = header.querySelector('.nav-directory summary');
-    menu.classList.toggle('route-parent', page !== 'top' && !header.querySelector('nav > a[aria-current="page"]'));
+    if (menu) menu.classList.toggle('route-parent', page !== 'top' && !header.querySelector('nav > a[aria-current="page"]'));
     const contest = route.id && findContest(route.id);
     document.title = page === 'top' ? '竞途 · 本科生竞赛导航' : (contest?.name || titles[page]) + ' · 竞途';
   }
@@ -97,7 +97,7 @@
   }
   function focusRoute(route) {
     const page = owner[route.page] || route.page;
-    const section = page === 'top' ? document.querySelector('.hero') : document.getElementById(page);
+    const section = page === 'top' ? document.querySelector('.home-bento, .hero') : document.getElementById(page);
     let target = section;
     if (route.page === 'contest' || route.page === 'detail') target = document.getElementById('detail');
     else if (page === 'analysis') target = section.querySelector('#courseViewSwitch [aria-pressed="true"]') || section;
@@ -134,7 +134,7 @@
     const changedPage = page !== activePage;
     activePage = page;
     activeHash = location.hash;
-    document.querySelector('.nav-directory').open = false;
+    for (const d of document.querySelectorAll('.nav-directory, .bento-nav-directory')) d.open = false;
     const openDetails = source?.hasAttribute('data-catalog-detail');
     const catalogPick = route.page === 'contest' && !openDetails && source?.closest('#contestList');
     const keyboardPick = catalogPick && source === document.activeElement && source.matches(':focus-visible');

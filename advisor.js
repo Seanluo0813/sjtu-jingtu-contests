@@ -268,5 +268,64 @@
       b.setAttribute('aria-pressed',String(added));
     }
   }
-  window.JingtuAdvisor={detail,timeline,scheduleSummary,compactTimeline,radar,mountAwards,mountPreferences,syncCompare,matchesBeginner};
+  function wheelMeta(c, today=dateToday()) {
+    const stages = schedule(c).filter(s => !s.notApplicable);
+    const shortDate = d => d ? d.slice(5).replace('-', '.') : '待定';
+    const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+    const reg = c.registration || {};
+    let badge = '2026 届', badgeKind = 'neutral';
+    const regOngoing = stages.some(s => s.kind === 'registration' && s.start && s.end && s.start <= today && today <= s.end);
+    const anyOngoing = stages.some(s => s.start && s.end && s.start <= today && today <= s.end);
+    const regUpcoming = reg.end && reg.end >= today && (!reg.start || reg.start <= today);
+    if (regOngoing || regUpcoming) { badge = '报名中'; badgeKind = 'active'; }
+    else if (anyOngoing) { badge = '进行中'; badgeKind = 'active'; }
+    else if (stages.some(s => (s.start || s.end) > today)) { badge = '备赛中'; badgeKind = 'upcoming'; }
+    else if (stages.some(s => s.start || s.end)) { badge = '2026 已结'; badgeKind = 'done'; }
+
+    const deadlineDate = reg.end || reg.start || stages.find(s => s.start || s.end)?.start || stages.find(s => s.end)?.end || '';
+    const deadlineLabel = reg.end ? '报名截止' : reg.start ? '报名开启' : '参考时间';
+    const deadlineValue = deadlineDate ? shortDate(deadlineDate) : '待公布';
+
+    const compactTeam = (() => {
+      const s = String(c.teamSize || '');
+      const m = s.match(/(\d+(?:\s*[-—–~至]\s*\d+)?)\s*名?(?:学生|人)/);
+      if (m) return m[1].replace(/\s+/g, '') + ' 人团队';
+      if (c.teamFormat === '个人') return '个人赛';
+      return c.teamFormat || '团队赛';
+    })();
+
+    const shown = stages.slice(0, 4);
+    let currentPicked = false;
+    let doneCount = 0;
+    const rows = shown.map(s => {
+      const refStart = s.start || s.end;
+      const refEnd = s.end || s.start;
+      let status = 'upcoming', note = '';
+      if (refEnd && refEnd < today) {
+        status = 'done'; doneCount++; note = '已结束';
+      } else if (refStart && refEnd && refStart <= today && today <= refEnd) {
+        status = 'current'; currentPicked = true;
+        const left = daysBetween(today, refEnd);
+        note = left > 0 ? `进行中 · 余 ${left} 天` : '今日截止';
+      } else if (refStart && refStart > today) {
+        if (!currentPicked) { status = 'current'; currentPicked = true; }
+        const diff = daysBetween(today, refStart);
+        note = diff <= 180 ? `${diff} 天后` : shortDate(refStart);
+      } else {
+        note = '见当届通知';
+      }
+      const label = s.label.replace(/\s*·\s*/g, ' · ');
+      return `<li class="wf-step is-${status}"><span class="wf-date">${escape(shortDate(refStart))}</span><span class="wf-dot" aria-hidden="true"></span><span class="wf-step-body"><b>${escape(label)}</b><small>${escape(note)}</small></span></li>`;
+    });
+    const stagesHtml = rows.length
+      ? `<ul class="wf-timeline">${rows.join('')}</ul>`
+      : '<p class="wf-timeline-empty">当届详细赛程以组委会通知为准</p>';
+    const progressText = shown.length ? `节点 ${Math.min(doneCount + 1, shown.length)} / ${shown.length}` : '待公布';
+    return {
+      badge, badgeKind, deadlineLabel, deadlineValue, compactTeam,
+      courseCount: (c.courses || []).length,
+      stagesHtml, progressText
+    };
+  }
+  window.JingtuAdvisor={detail,timeline,scheduleSummary,compactTimeline,wheelMeta,radar,mountAwards,mountPreferences,syncCompare,matchesBeginner};
 })();

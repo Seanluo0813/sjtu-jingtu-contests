@@ -1,0 +1,446 @@
+/* ===== 首页 Bento 封面（无全局表头、单屏不滚动、严格按图排版）===== */
+body[data-active-page="top"] > header { display:none !important; }
+
+html:has(body[data-active-page="top"]),
+body[data-active-page="top"] {
+  height:100vh; height:100dvh; overflow:hidden;
+}
+body[data-active-page="top"] #mainView {
+  height:100vh; height:100dvh; min-height:0; padding:0 !important; overflow:hidden;
+}
+
+.home-bento {
+  height:100%; max-width:1440px; margin:0 auto;
+  padding:clamp(10px, 1.4vh, 18px) clamp(12px, 1.6vw, 22px);
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  grid-template-rows:minmax(0, 36.5%) minmax(0, 63.5%);
+  gap:clamp(10px, 1.3vh, 16px);
+  box-sizing:border-box;
+}
+
+.bento-card {
+  position:relative; overflow:hidden; min-height:0;
+  border:1px solid #ecd9d2; border-radius:20px;
+  background:linear-gradient(155deg,#fffdfa 0%,#fff8f4 58%,#f9eee8 100%);
+  box-shadow:0 14px 32px -22px rgba(110,36,42,.22),0 2px 8px -2px rgba(110,36,42,.06),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.bento-eyebrow {
+  display:inline-flex; align-items:center; gap:7px;
+  margin:0 0 4px; color:#a47f86;
+  font-size:10px; font-weight:650; letter-spacing:.11em; text-transform:uppercase;
+}
+.bento-eyebrow::before { content:""; width:14px; height:1px; background:#c9989e; }
+
+/* ----- 1. 左上：封面主卡（内嵌品牌与快捷导航） ----- */
+.bento-hero {
+  grid-column:span 6;
+  padding:clamp(14px, 1.8vh, 22px) clamp(18px, 2vw, 26px) clamp(12px, 1.5vh, 18px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:6px;
+}
+.bento-hero-bg {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.bento-hero-bg::before {
+  content:""; position:absolute; top:-8%; right:-4%; width:64%; height:116%;
+  background:url('assets/sjtu-campus.jpg') center / cover no-repeat;
+  opacity:.35; filter:sepia(.28) saturate(.8) brightness(1.06) contrast(.94);
+  -webkit-mask-image:radial-gradient(ellipse 84% 92% at 78% 48%, #000 18%, rgba(0,0,0,.55) 52%, transparent 86%);
+  mask-image:radial-gradient(ellipse 84% 92% at 78% 48%, #000 18%, rgba(0,0,0,.55) 52%, transparent 86%);
+}
+.bento-hero-bg::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(96deg, rgba(255,252,249,.94) 0%, rgba(255,249,245,.86) 48%, rgba(250,237,230,.16) 100%);
+}
+.bento-hero-motto {
+  position:absolute; right:16px; bottom:14px; z-index:2;
+  writing-mode:vertical-rl; letter-spacing:.2em;
+  color:rgba(130,86,92,.52); font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:10px; line-height:1.7; pointer-events:none; user-select:none;
+}
+
+/* 卡片内置表头 */
+.bento-hero-topbar {
+  position:relative; z-index:3;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.bento-brand {
+  display:inline-flex; align-items:center; gap:8px; color:#2b1f25;
+}
+.bento-brand .brandmark {
+  width:28px; height:28px; border-radius:8px;
+  display:grid; place-items:center;
+  background:var(--red); color:#fff;
+  font-family:"Noto Serif SC","Songti SC",serif; font-size:14px; font-weight:700;
+}
+.bento-brand span { display:flex; flex-direction:column; line-height:1.1; }
+.bento-brand strong { font-size:14px; font-weight:750; color:#2b1f25; }
+.bento-brand small { font-size:7.5px; letter-spacing:.12em; color:#9e8188; font-weight:650; }
+
+.bento-fav-pill {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 13px; border:1px solid #e7d2cb; border-radius:999px;
+  background:rgba(255,255,255,.92); color:#4a343d;
+  font-size:11.5px; font-weight:650;
+  box-shadow:0 2px 8px -3px rgba(110,36,42,.12);
+  transition:border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.bento-fav-pill i { width:5px; height:5px; border-radius:50%; background:var(--red); }
+.bento-fav-pill:hover { border-color:var(--red); color:var(--red-deep); transform:translateY(-1px); }
+
+.bento-hero-inner { position:relative; z-index:2; max-width:390px; }
+.bento-hero h1 {
+  margin:2px 0 6px; color:#2b1f25;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(24px, 2.7vw, 38px); font-weight:700; line-height:1.14;
+}
+.bento-hero h1:focus { outline:none; }
+.bento-hero h1 small {
+  display:block; margin-bottom:1px;
+  font-size:clamp(16px, 1.65vw, 22px); font-weight:600; color:#3d2b33; letter-spacing:.04em;
+}
+.bento-hero h1 em { font-style:normal; color:var(--red); }
+.bento-hero-sub {
+  margin:0 0 clamp(8px, 1.2vh, 14px); color:#6f565f; font-size:12.5px; line-height:1.5;
+}
+.bento-hero-actions {
+  display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+}
+.bento-btn-primary {
+  display:inline-flex; align-items:center; gap:7px;
+  height:clamp(34px, 4vh, 40px); padding:0 16px; border-radius:10px;
+  color:#fff; background:linear-gradient(180deg,#b81a24,#92121b);
+  font-size:12.5px; font-weight:650; letter-spacing:.03em;
+  box-shadow:0 8px 18px -10px rgba(162,18,27,.72);
+  transition:transform .2s ease,filter .2s ease;
+}
+.bento-btn-primary:hover { filter:brightness(1.06); transform:translateY(-1px); }
+.bento-btn-ghost {
+  display:inline-flex; align-items:center; gap:6px;
+  height:clamp(34px, 4vh, 40px); padding:0 15px; border:1px solid #e5ccc5; border-radius:10px;
+  color:#3c2a32; background:rgba(255,255,255,.88);
+  font-size:12.5px; font-weight:600;
+  transition:border-color .2s ease,background-color .2s ease,transform .2s ease;
+}
+.bento-btn-ghost:hover { border-color:#d19c96; background:#fff; transform:translateY(-1px); }
+
+.bento-hero-stats {
+  position:relative; z-index:2;
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  padding-top:8px; border-top:1px solid rgba(226,200,192,.6);
+  color:#8f727a; font-size:11.5px; font-variant-numeric:tabular-nums;
+}
+.bento-hero-stats span { display:inline-flex; align-items:baseline; gap:4px; }
+.bento-hero-stats strong { color:#2d1f25; font-size:13.5px; font-weight:750; }
+.bento-hero-stats i { width:1px; height:10px; background:#dfc8c0; }
+
+/* ----- 2. 右上：日期 / 近期赛事 ----- */
+.bento-calendar {
+  grid-column:span 6;
+  padding:clamp(14px, 1.8vh, 22px) clamp(18px, 2vw, 26px) clamp(12px, 1.5vh, 18px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+}
+.bento-cal-head {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+}
+.bento-cal-title { display:flex; align-items:baseline; gap:10px; margin:0; }
+.bento-cal-title strong {
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(20px, 2.2vw, 26px); font-weight:700; color:#2b1f25; line-height:1.1;
+}
+.bento-cal-title span {
+  padding-left:10px; border-left:1px solid #dfc8c0;
+  color:#7c616a; font-size:13px; font-weight:550;
+}
+.bento-month-pill {
+  flex:none; display:inline-flex; align-items:center; gap:6px;
+  padding:4px 11px; border:1px solid #e7d2cb; border-radius:999px;
+  background:rgba(255,255,255,.85); color:#7d6069;
+  font-size:11px; font-weight:600; font-variant-numeric:tabular-nums;
+}
+.bento-month-pill:hover { border-color:var(--red); color:var(--red-deep); }
+.bento-month-pill::after { content:""; width:5px; height:5px; border-radius:50%; background:var(--red); }
+
+.bento-cal-body {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  min-height:0;
+}
+.bento-cal-focus { flex:1; min-width:0; }
+.bento-cal-tag {
+  display:inline-flex; align-items:center; gap:6px;
+  margin-bottom:4px; color:#9e7b82; font-size:10px; font-weight:650; letter-spacing:.08em;
+}
+.bento-cal-tag::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--red); }
+.bento-cal-name {
+  display:block; margin:0 0 6px; color:#2a1e24;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(16px, 1.6vw, 21px); font-weight:700; line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento-cal-name:hover { color:var(--red); }
+.bento-cal-countdown {
+  display:flex; align-items:baseline; gap:7px; margin-bottom:2px;
+  color:#856871; font-size:12px;
+}
+.bento-cal-countdown b {
+  color:var(--red); font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(28px, 3vw, 40px); font-weight:700; line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.bento-cal-note {
+  margin:0; color:#8d7179; font-size:11px; line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.bento-date-card {
+  flex:none; width:clamp(92px, 8.5vw, 112px); border-radius:13px; overflow:hidden;
+  border:1px solid #ead8d2; background:#fff;
+  box-shadow:0 14px 24px -14px rgba(120,24,30,.34),0 3px 8px -2px rgba(120,24,30,.08);
+  transition:transform .22s ease;
+}
+.bento-date-card:hover { transform:translateY(-2px); }
+.bento-date-card-top {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:6px 10px; color:#fff;
+  background:linear-gradient(135deg,#9f1621,#7a111a);
+  font-size:9.5px; font-weight:700; letter-spacing:.08em; font-variant-numeric:tabular-nums;
+}
+.bento-date-card-body { padding:8px 9px 9px; text-align:center; }
+.bento-date-card-body b {
+  display:block; color:#291d23;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(28px, 2.8vw, 36px); font-weight:700; line-height:1.05; font-variant-numeric:tabular-nums;
+}
+.bento-date-card-body span {
+  display:block; margin-top:3px; color:#9a7e85;
+  font-size:8.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+}
+.bento-date-card-body em {
+  display:block; margin-top:2px; font-style:normal;
+  color:var(--red); font-size:10px; font-weight:700;
+}
+
+.bento-cal-upcoming {
+  display:flex; flex-wrap:nowrap; align-items:center; gap:14px; overflow:hidden;
+  padding-top:8px; border-top:1px solid rgba(226,200,192,.6);
+  font-size:11px; color:#8d7179;
+}
+.bento-cal-upcoming > span { flex:none; color:#a98d93; font-size:10.5px; }
+.bento-cal-upcoming a {
+  display:inline-flex; align-items:baseline; gap:5px; min-width:0;
+  color:#4f3a43; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento-cal-upcoming a:hover { color:var(--red); }
+.bento-cal-upcoming a b { color:#2b1f25; font-weight:700; font-variant-numeric:tabular-nums; }
+.bento-cal-upcoming a small { color:#9c7f86; font-size:10.5px; }
+
+/* ----- 3. 左下：赛事目录速览 ----- */
+.bento-directory {
+  grid-column:span 4;
+  padding:clamp(14px, 1.8vh, 22px) clamp(16px, 1.6vw, 22px) clamp(12px, 1.4vh, 16px);
+  display:flex; flex-direction:column; gap:10px;
+}
+.bento-dir-head {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+}
+.bento-dir-head h2 {
+  margin:0; color:#2b1f25;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(20px, 2vw, 25px); font-weight:700; line-height:1.15;
+}
+.bento-dir-head p { margin:3px 0 0; color:#8d7179; font-size:11px; }
+.bento-dir-count {
+  flex:none; display:inline-flex; align-items:baseline; gap:3px;
+  color:#9c7f86; font-size:11px; font-variant-numeric:tabular-nums;
+}
+.bento-dir-count b {
+  color:var(--red); font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:20px; font-weight:700;
+}
+
+.bento-dir-search {
+  flex:none; display:flex; align-items:center; gap:8px;
+  padding:0 11px; height:34px;
+  border:1px solid #e7d4ce; border-radius:10px;
+  background:rgba(255,255,255,.92);
+}
+.bento-dir-search svg { flex:none; color:#a98b92; }
+.bento-dir-search input {
+  width:100%; border:0; outline:0; background:transparent;
+  color:var(--ink); font-size:12px;
+}
+.bento-dir-search:focus-within { border-color:var(--red); box-shadow:0 0 0 3px rgba(200,22,30,.08); }
+
+.bento-dir-chips { flex:none; display:flex; flex-wrap:wrap; gap:5px; }
+.bento-dir-chip {
+  padding:3px 9px; border:1px solid #ead8d2; border-radius:999px;
+  background:rgba(255,255,255,.82); color:#745963;
+  font-size:10.5px; font-weight:600; cursor:pointer;
+  transition:all .18s ease;
+}
+.bento-dir-chip:hover { border-color:#d8a39d; color:var(--red-deep); }
+.bento-dir-chip.is-active {
+  border-color:var(--red); background:var(--red); color:#fff;
+  box-shadow:0 4px 10px -4px rgba(200,22,30,.55);
+}
+
+.bento-dir-list {
+  flex:1; min-height:0; overflow-y:auto;
+  margin-inline:-6px; padding:2px 6px 8px;
+  scrollbar-width:thin; scrollbar-color:#e4c5bc transparent;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+}
+.bento-dir-row {
+  position:relative; display:flex; align-items:center; gap:9px;
+  padding:9px 8px 9px 11px; border-radius:10px;
+  border-bottom:1px solid rgba(235,216,210,.55);
+  color:var(--ink); transition:background-color .18s ease,transform .18s ease;
+}
+.bento-dir-row:hover { background:rgba(255,242,237,.92); transform:translateX(2px); }
+.bento-dir-row.is-first::before,
+.bento-dir-row:hover::before {
+  content:""; position:absolute; left:0; top:10px; bottom:10px;
+  width:2.5px; border-radius:4px; background:var(--red);
+}
+.bento-dir-num {
+  flex:none; min-width:17px; color:#c0a6ac;
+  font-size:10px; font-weight:700; font-variant-numeric:tabular-nums;
+}
+.bento-dir-row.is-first .bento-dir-num,
+.bento-dir-row:hover .bento-dir-num { color:var(--red); }
+.bento-dir-info { flex:1; min-width:0; }
+.bento-dir-info strong {
+  display:block; color:#2f2128; font-size:12.5px; font-weight:650; line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento-dir-row.is-first .bento-dir-info strong,
+.bento-dir-row:hover .bento-dir-info strong { color:var(--red-deep); }
+.bento-dir-info small {
+  display:block; margin-top:1px; color:#9a7e85; font-size:10px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento-dir-arrow { flex:none; color:#bfa2a8; font-size:12px; transition:transform .18s ease,color .18s ease; }
+.bento-dir-row:hover .bento-dir-arrow { color:var(--red); transform:translate(2px,-2px); }
+
+.bento-dir-foot {
+  flex:none; display:flex; align-items:center; justify-content:space-between;
+  padding-top:8px; border-top:1px solid rgba(226,200,192,.6);
+  font-size:11px; color:#987b83;
+}
+.bento-dir-foot span { display:inline-flex; align-items:center; gap:6px; }
+.bento-dir-foot span::before { content:""; width:5px; height:5px; border-radius:50%; background:#caa49e; }
+.bento-dir-foot a { color:var(--red-deep); font-weight:650; }
+.bento-dir-foot a:hover { color:var(--red); }
+
+/* ----- 4. 右下：美化版六瓣径向竞赛地图 ----- */
+.bento-compass {
+  grid-column:span 8;
+  padding:clamp(14px, 1.8vh, 22px) clamp(18px, 2vw, 26px) clamp(12px, 1.4vh, 16px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:6px;
+  background:
+    radial-gradient(circle at 52% 54%, rgba(255,244,238,.92) 0%, rgba(255,251,248,.96) 52%, rgba(249,237,231,.94) 100%);
+}
+.bento-compass-head {
+  flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+}
+.bento-compass-head h2 {
+  margin:0; color:#2b1f25;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(20px, 2.1vw, 26px); font-weight:700; line-height:1.15;
+}
+.bento-compass-side {
+  margin-top:4px; color:#a5878e; font-size:11px; letter-spacing:.08em; white-space:nowrap;
+}
+
+.bento-wheel-stage {
+  position:relative; flex:1; min-height:0;
+  display:grid; place-items:center;
+}
+.bento-wheel-wrap {
+  position:relative; height:100%; max-height:100%; max-width:100%; aspect-ratio:1;
+  display:grid; place-items:center;
+}
+.bento-wheel-svg {
+  width:100%; height:100%; overflow:visible; user-select:none;
+}
+
+.compass-orbit-outer { fill:none; stroke:#e6d2cb; stroke-width:1; stroke-dasharray:3 4; }
+.compass-orbit-inner { fill:none; stroke:#ecdcd5; stroke-width:1; }
+.compass-spoke { stroke:#ebd9d2; stroke-width:1; opacity:.75; }
+.compass-tick { stroke:#d4b7b0; stroke-width:1.1; stroke-linecap:round; }
+
+.compass-petal {
+  cursor:pointer; outline:none;
+  transform-box:view-box; transform-origin:220px 220px;
+  transition:transform .38s cubic-bezier(.25,.8,.25,1), filter .34s ease;
+}
+.compass-petal-shape {
+  stroke:rgba(255,255,255,.88); stroke-width:2;
+  transition:stroke .25s ease;
+}
+.compass-petal:hover,
+.compass-petal:focus-visible {
+  transform:scale(1.042);
+  filter:drop-shadow(0 14px 22px rgba(130,52,58,.18));
+}
+.compass-petal:hover .compass-petal-shape,
+.compass-petal:focus-visible .compass-petal-shape {
+  stroke:#fff; stroke-width:2.5;
+}
+.compass-petal-num {
+  font-size:8.5px; font-weight:700; letter-spacing:.12em;
+  fill:rgba(66,44,52,.62); text-anchor:middle;
+}
+.compass-petal-title {
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:13.5px; font-weight:700; fill:#2a1d24; text-anchor:middle;
+}
+.compass-petal-sub {
+  font-size:9.5px; font-weight:500; fill:rgba(68,46,54,.7); text-anchor:middle;
+}
+
+/* 中心交大校徽立体徽章（按罗盘容器等比缩放） */
+.compass-hub {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:29.5%; aspect-ratio:1; border-radius:50%;
+  display:grid; place-items:center; pointer-events:none;
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fffaf7 68%, #f4e6e0 100%);
+  border:1.5px solid #e6cec6;
+  box-shadow:
+    0 14px 30px -10px rgba(120,30,36,.28),
+    0 0 0 6px rgba(255,252,250,.85),
+    0 0 0 7px rgba(226,200,192,.7),
+    inset 0 2px 6px rgba(255,255,255,.95);
+}
+.compass-hub img {
+  width:78%; height:78%; object-fit:contain;
+  filter:drop-shadow(0 2px 4px rgba(130,22,28,.16));
+}
+
+.bento-compass-foot {
+  flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-top:8px; border-top:1px solid rgba(226,200,192,.55);
+  font-size:11px; color:#8f727a;
+}
+.bento-compass-caption {
+  display:inline-flex; align-items:center; gap:7px; min-height:18px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bento-compass-caption i { flex:none; width:6px; height:6px; border-radius:50%; background:var(--red); opacity:.75; }
+.bento-compass-meta {
+  flex:none; color:#b1949a; font-size:9.5px; font-weight:650; letter-spacing:.12em; white-space:nowrap;
+}
+
+/* 窄屏适配：允许小屏幕优雅回退 */
+@media (max-width:760px) {
+  html:has(body[data-active-page="top"]),
+  body[data-active-page="top"],
+  body[data-active-page="top"] #mainView { height:auto; overflow:auto; }
+  .home-bento { height:auto; grid-template-rows:auto; }
+  .bento-hero, .bento-calendar, .bento-directory, .bento-compass { grid-column:span 12; }
+  .bento-directory { max-height:420px; }
+  .bento-wheel-wrap { width:min(100%, 340px); height:auto; }
+  .bento-compass-side { display:none; }
+}

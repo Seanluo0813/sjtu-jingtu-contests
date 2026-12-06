@@ -7,257 +7,398 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const before = document.createElement('div');
   before.className = 'contest-list catalog-copy';
-  before.setAttribute('aria-hidden','true');
+  before.setAttribute('aria-hidden', 'true');
   const after = before.cloneNode(false);
   list.before(before);
   list.after(after);
-  let period = 0, signature = '', pinnedId = '', ring = [], pendingTop;
-  let exchanging = false, motion = null;
-  let visible = false, touching = false, heldPointer = null, wakeTimer = 0, frame = 0;
+
+  let period = 0, signature = '', expandedId = '', collapsedManual = false, pendingCenter = false;
+  let visible = false, touching = false, hovering = false, heldPointer = null;
+  let wakeTimer = 0, syncFrame = 0, settleTimer = 0;
+  let autoFocusHandler = null;
+
+  // Arcade fan wheel (Version C · 拱廊扇面 — always auto-scroll by default)
+  const bar = document.createElement('div');
+  bar.className = 'catalog-wheel-bar';
+  bar.innerHTML =
+    '<div class="catalog-wheel-meta">' +
+      '<span class="catalog-wheel-focus-tag"><i aria-hidden="true"></i>聚焦赛事</span>' +
+      '<span class="catalog-wheel-count" aria-live="off"><b>01</b> / <span>01</span></span>' +
+    '</div>';
+  viewport.before(bar);
+
+  const foot = document.createElement('div');
+  foot.className = 'catalog-wheel-foot';
+  foot.innerHTML = '<span>上下滚动自动展开 · <b id="wheelFootCount">25</b> 项赛事</span>';
+  viewport.after(foot);
+
+  const countNow = bar.querySelector('.catalog-wheel-count b');
+  const countAll = bar.querySelector('.catalog-wheel-count span');
+  const footCount = foot.querySelector('#wheelFootCount');
+
+  let cards = [], fanFrame = 0, focusEl = null;
+  let wheelRemain = 0, wheelFrame = 0;
+
+  const cardId = node => node?.dataset?.select || node?.dataset?.catalogMirrorId || '';
+
+  function stopSync() {
+    if (syncFrame) { cancelAnimationFrame(syncFrame); syncFrame = 0; }
+  }
 
   function stop() {
     clearTimeout(wakeTimer);
-    cancelAnimationFrame(frame);
-    frame = 0;
+    wakeTimer = 0;
   }
+
   function mayPlay() {
     const focus = document.activeElement;
-    return period && visible && !motion && !exchanging && !reduced.matches && heldPointer === null && !touching &&
-      !(viewport.contains(focus) && focus.matches(':focus-visible')) && !document.hidden && !dialog.open;
+    return period && visible && !hovering && !wheelFrame && !syncFrame && !reduced.matches &&
+      heldPointer === null && !touching &&
+      !(viewport.contains(focus) && focus.matches(':focus-visible')) &&
+      !document.hidden && !dialog.open;
   }
-  function playAfter(delay = 180) {
+
+  function playAfter(delay = 3200) {
     stop();
     if (!mayPlay()) return;
     wakeTimer = setTimeout(() => {
-      let last = performance.now(), fraction = 0;
-      function step(now) {
-        if (!mayPlay()) { frame = 0; return; }
-        const movement = Math.min(now-last,70) * .021 + fraction;
-        const pixels = Math.floor(movement);
-        fraction = movement - pixels;
-        if (pixels) viewport.scrollTop += pixels;
-        last = now;
-        frame = requestAnimationFrame(step);
-      }
-      frame = requestAnimationFrame(step);
-    },delay);
+      wakeTimer = 0;
+      if (!mayPlay()) return;
+      advanceNext();
+    }, delay);
   }
 
-  // Only the middle copy contains links. The bookends preserve card heights
-  // at either seam and forward a tap to the corresponding real entry.
   function copyRows() {
     const fragment = document.createDocumentFragment();
     for (const row of list.querySelectorAll('[data-select]')) {
       const mirror = document.createElement('div');
       mirror.className = row.className;
+      mirror.classList.remove('is-wheel-focus');
       mirror.dataset.catalogMirrorId = row.dataset.select;
+      if (row.dataset.index) mirror.dataset.index = row.dataset.index;
+      if (row.style.getPropertyValue('--wf-media')) {
+        mirror.style.setProperty('--wf-media', row.style.getPropertyValue('--wf-media'));
+      }
       for (const child of row.children) mirror.append(child.cloneNode(true));
       fragment.append(mirror);
     }
     before.replaceChildren(fragment.cloneNode(true));
     after.replaceChildren(fragment);
   }
+
+  function exactPeriod() {
+    const a = before.firstElementChild, b = list.firstElementChild;
+    if (a && b) {
+      const d = b.getBoundingClientRect().top - a.getBoundingClientRect().top;
+      if (d > 20) return d;
+    }
+    const h = list.getBoundingClientRect().height;
+    return h > 20 ? h : period;
+  }
+
   function wrap() {
     if (!period) return;
-    // Scroll positions may be rounded even when the matching card bands have fractional heights.
-    const first = Math.round(period);
-    const span = Math.round(2 * period) - first;
-    const offset = viewport.scrollTop - first;
+    period = exactPeriod();
+    const span = Math.round(period);
+    if (span <= 0) return;
+    // Keep scrollTop cleanly inside the middle band [span * 0.5, span * 2.5)
+    // so the infinite loop never hits either seam during upward or downward travel.
+    const offset = viewport.scrollTop - span;
     if (offset < 0 || offset >= span) {
-      viewport.scrollTop = first + ((offset % span) + span) % span;
+      viewport.scrollTop = span + ((offset % span) + span) % span;
     }
   }
-  function measure(top) {
-    // A hidden feature page reports zero height and scrollTop. Leave the loop
-    // intact so the browser can restore its position when the catalog returns.
+
+  function collect() {
+    const vRect = viewport.getBoundingClientRect();
+    const sTop = viewport.scrollTop;
+    cards = [...viewport.querySelectorAll('.contest-item')].map(el => {
+      const r = el.getBoundingClientRect();
+      return {
+        el,
+        top: r.top - vRect.top - viewport.clientTop + sTop,
+        h: r.height
+      };
+    });
+    scheduleFan();
+  }
+
+  function scheduleFan() {
+    if (!fanFrame) fanFrame = requestAnimationFrame(fan);
+  }
+
+  function fan() {
+    fanFrame = 0;
+    const H = viewport.clientHeight, W = viewport.clientWidth;
+    if (!H || !W) return;
+    const scroll = viewport.scrollTop;
+    const mid = scroll + H / 2;
+    const k = Math.min(1, W / 340);
+    let best = null, bestD = Infinity;
+
+    for (const c of cards) {
+      const center = c.top + c.h / 2;
+      const d = center - mid;
+      const absD = Math.abs(d);
+      if (absD < bestD) { bestD = absD; best = c; }
+      if (c.top + c.h < scroll - 140 || c.top > scroll + H + 140) continue;
+
+      const isExpanded = c.el.classList.contains('is-expanded');
+      if (isExpanded && absD < H * 0.34) {
+        c.el.style.translate = '0px 0px';
+        c.el.style.rotate = '0deg';
+        c.el.style.scale = '1';
+        c.el.style.opacity = '1';
+        continue;
+      }
+
+      const norm = Math.min(1, absD / (H * 0.56 + c.h * 0.4));
+      const e = norm < 0.08 ? 0 : (norm - 0.08) / 0.92;
+      const shiftX = k * (e < 0.4 ? 26 * (e / 0.4) : 26 + 38 * ((e - 0.4) / 0.6));
+      const rot = Math.sign(d) * (e * 2.1);
+      const scale = Math.max(0.78, 1 - 0.18 * Math.pow(e, 1.2));
+      const opacity = Math.max(0.24, 1 - 0.64 * Math.pow(e, 1.45));
+
+      c.el.style.translate = shiftX.toFixed(1) + 'px 0px';
+      c.el.style.rotate = rot.toFixed(2) + 'deg';
+      c.el.style.scale = scale.toFixed(4);
+      c.el.style.opacity = opacity.toFixed(3);
+    }
+
+    const el = best?.el || null;
+    if (el !== focusEl) {
+      focusEl?.classList.remove('is-wheel-focus');
+      el?.classList.add('is-wheel-focus');
+      focusEl = el;
+    }
+
+    const total = list.querySelectorAll('[data-select]').length;
+    const idx = el?.dataset?.index ? Number(el.dataset.index) : 1;
+    countNow.textContent = String(Math.max(idx, 1)).padStart(2, '0');
+    countAll.textContent = String(Math.max(total, 1)).padStart(2, '0');
+    footCount.textContent = String(total);
+  }
+
+  function nearestNodeFor(id) {
+    const key = CSS.escape(id);
+    const nodes = [...viewport.querySelectorAll('[data-select="' + key + '"],[data-catalog-mirror-id="' + key + '"]')];
+    if (!nodes.length) return null;
+    const vRect = viewport.getBoundingClientRect();
+    const mid = vRect.top + viewport.clientTop + viewport.clientHeight / 2;
+    return nodes.reduce((best, n) => {
+      const r = n.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      return !best || d < best.d ? {n, d} : best;
+    }, null).n;
+  }
+
+  // Track the unfolding/folding CSS grid animation frame-by-frame while smoothly
+  // gliding the target card to exact vertical center in one synchronized motion.
+  // Re-resolves the nearest copy dynamically so wrapping across the loop seam is invisible.
+  function runSyncTrack(targetId, center = true, duration = 600, onDone) {
+    stopSync();
+    const startTime = performance.now();
+    let lastTime = startTime;
+    function tick(now) {
+      const dt = Math.min(40, now - lastTime);
+      lastTime = now;
+      if (center && targetId) {
+        const node = nearestNodeFor(targetId);
+        if (node) {
+          const vRect = viewport.getBoundingClientRect();
+          const r = node.getBoundingClientRect();
+          const delta = (r.top + r.height / 2) - (vRect.top + viewport.clientTop + viewport.clientHeight / 2);
+          const factor = reduced.matches ? 1 : 1 - Math.exp(-dt * 0.008);
+          if (Math.abs(delta) > 0.35) {
+            viewport.scrollTop += delta * factor;
+          }
+        }
+      }
+      wrap();
+      collect();
+      if (!reduced.matches && now - startTime < duration) {
+        syncFrame = requestAnimationFrame(tick);
+      } else {
+        syncFrame = 0;
+        if (center && targetId) {
+          const node = nearestNodeFor(targetId);
+          if (node) {
+            const vRect = viewport.getBoundingClientRect();
+            const r = node.getBoundingClientRect();
+            const delta = (r.top + r.height / 2) - (vRect.top + viewport.clientTop + viewport.clientHeight / 2);
+            if (Math.abs(delta) > 0.4) viewport.scrollTop += delta;
+          }
+        }
+        wrap();
+        collect();
+        onDone?.();
+      }
+    }
+    syncFrame = requestAnimationFrame(tick);
+  }
+
+  // Synchronously toggle .is-expanded in place (no DOM rebuild) and glide into center
+  function expandId(id, { center = true, resume = true } = {}) {
+    if (!id) return;
+    if (id === expandedId && !collapsedManual) {
+      if (center) {
+        stop();
+        runSyncTrack(id, true, 520, () => { if (resume) playAfter(3800); });
+      }
+      return;
+    }
+
+    expandedId = id;
+    collapsedManual = false;
+    autoFocusHandler?.(id, false);
+
+    for (const n of viewport.querySelectorAll('.contest-item')) {
+      n.classList.toggle('is-expanded', cardId(n) === id);
+    }
+
+    if (center) stop();
+    runSyncTrack(id, center, 600, () => {
+      if (resume) playAfter(3800);
+    });
+  }
+
+  function centerSelected(smooth = false) {
+    if (!viewport.clientHeight) { pendingCenter = true; return; }
+    const active = list.querySelector('[data-select].is-expanded') ||
+      list.querySelector('[data-select].active') ||
+      list.querySelector('[data-select]');
+    if (!active) return;
+    if (smooth) {
+      stop();
+      runSyncTrack(cardId(active), true, 420, () => playAfter(3200));
+    } else {
+      stopSync();
+      const vRect = viewport.getBoundingClientRect();
+      const r = active.getBoundingClientRect();
+      const delta = (r.top - vRect.top - viewport.clientTop + r.height / 2) - viewport.clientHeight / 2;
+      viewport.scrollTop += delta;
+      wrap();
+      collect();
+    }
+  }
+
+  // Auto-scroll: unfold the next card AND glide it into center simultaneously (seamless wrap 25 -> 01!)
+  function advanceNext() {
+    const rows = [...list.querySelectorAll('[data-select]')];
+    if (rows.length <= 1) return;
+    const curIdx = rows.findIndex(r => r.dataset.select === expandedId);
+    const nextRow = rows[(curIdx + 1) % rows.length];
+    if (!nextRow) return;
+    expandId(nextRow.dataset.select, { center: true, resume: true });
+  }
+
+  function measure(shouldCenter = false) {
     if (!viewport.clientWidth) {
-      if (top !== undefined) pendingTop = top;
+      if (shouldCenter) pendingCenter = true;
       stop();
       return;
     }
-    top = pendingTop ?? top;
-    pendingTop = undefined;
-    const previous = period;
-    // Use the measured band height so fractional row heights stay aligned at the seam.
+    const centerNow = pendingCenter || shouldCenter;
+    pendingCenter = false;
+
+    const rows = list.querySelectorAll('[data-select]');
     const height = list.getBoundingClientRect().height;
-    period = list.querySelectorAll('[data-select]').length > 1 && height > viewport.clientHeight + 1 ? height : 0;
+    const previous = period;
+    period = rows.length > 2 && height > viewport.clientHeight + 20 ? height : 0;
+
     if (period && (!previous || !before.childElementCount)) copyRows();
     if (!period) { before.replaceChildren(); after.replaceChildren(); }
-    if (top !== undefined || previous !== period) {
-      const offset = top ?? (previous ? viewport.scrollTop - previous : 0);
-      viewport.scrollTop = period ? period + Math.max(0, Math.min(offset, period - 1)) : 0;
-    }
-    playAfter();
-  }
-  function refresh() {
-    if (!exchanging) motion?.finish(false);
-    const rows = new Map([...list.children].filter(row => row.dataset.select).map(row => [row.dataset.select,row]));
-    const next = catalog.querySelector('.catalog-pinned [data-select]')?.dataset.select || '';
-    const key = [...rows.keys(),next].sort().join('|');
-    const retain = key === signature && (next === pinnedId || exchanging);
-    let top;
-    if (!retain) top = 0;
-    else if (period && viewport.clientWidth) top = viewport.scrollTop - period;
-    if (retain && next) {
-      // Exchange positions in the current circuit. This also preserves that
-      // circuit when saving or comparing a contest causes another render.
-      ring = ring.map(id => id === next ? pinnedId : id);
-      list.replaceChildren(...ring.map(id => rows.get(id)));
+
+    bar.hidden = rows.length === 0;
+    foot.hidden = rows.length <= 1;
+
+    if (centerNow) {
+      centerSelected(false);
+    } else if (previous !== period) {
+      viewport.scrollTop = period ? period : 0;
+      collect();
     } else {
-      ring = [...rows.keys()];
+      collect();
     }
-    pinnedId = next;
+    playAfter(3000);
+  }
+
+  function refresh() {
+    const rows = [...list.querySelectorAll('[data-select]')];
+    const nextExpanded = list.querySelector('[data-select].is-expanded')?.dataset.select || '';
+    const key = rows.map(r => r.dataset.select).join('|');
+    const changedList = key !== signature;
+    const changedExpanded = nextExpanded && nextExpanded !== expandedId;
     signature = key;
+    if (nextExpanded) { expandedId = nextExpanded; collapsedManual = false; }
     if (period) copyRows();
-    measure(top);
+    measure(changedList || changedExpanded);
   }
-  function rowsFor(id) {
-    const key = CSS.escape(id);
-    return [...catalog.querySelectorAll('[data-select="'+key+'"],[data-catalog-mirror-id="'+key+'"]')];
+
+  function reveal(id) {
+    expandId(id, { center: true, resume: true });
   }
+
   function offset(id) {
-    const top = viewport.getBoundingClientRect().top + viewport.clientTop;
-    const rects = rowsFor(id).map(el => el.getBoundingClientRect());
-    rects.sort((a,b) => Math.abs(a.top + a.height/2 - top - viewport.clientHeight/2)
-      - Math.abs(b.top + b.height/2 - top - viewport.clientHeight/2));
-    return rects.length ? rects[0].top - top : undefined;
+    const card = list.querySelector('[data-select="' + CSS.escape(id) + '"]');
+    if (!card) return undefined;
+    return card.getBoundingClientRect().top - viewport.getBoundingClientRect().top - viewport.clientTop;
   }
-  function reveal(id, pixelsFromTop) {
-    const card = list.querySelector('[data-select="'+CSS.escape(id)+'"]');
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const y = rect.top - viewport.getBoundingClientRect().top - viewport.clientTop;
-    const dest = Number.isFinite(pixelsFromTop) ? pixelsFromTop :
-      Math.max(0,Math.min(y, viewport.clientHeight - rect.height));
-    viewport.scrollTop += y - dest;
-    playAfter(4200);
-  }
-  const cardId = node => node.dataset.select || node.dataset.catalogMirrorId || node.dataset.flightId;
-  function relativeBox(node, frame) {
-    const r = node.getBoundingClientRect();
-    return {x:r.left-frame.left, y:r.top-frame.top, w:r.width, h:r.height};
-  }
-  function capture(frame) {
-    const clip = relativeBox(viewport,frame);
-    const entries = [];
-    const padding = 160;
-    for (const node of catalog.querySelectorAll('[data-select],[data-catalog-mirror-id],[data-flight-id]')) {
-      if (node.hasAttribute('data-flight-target')) continue;
-      const box = relativeBox(node,frame);
-      const inList = viewport.contains(node);
-      if (inList && (box.y + box.h < clip.y-padding || box.y > clip.y+clip.h+padding)) continue;
-      const tint = node.querySelector('.catalog-travel-tint');
-      const warmth = tint ? Number(getComputedStyle(tint).opacity) : Number(node.classList.contains('active'));
-      entries.push({node,id:cardId(node),box,warmth,clip:inList ? clip : null});
-    }
-    return entries;
-  }
-  function nearest(entries,id,y) {
-    return entries.filter(e => e.id === id).reduce((best,e) =>
-      !best || Math.abs(e.box.y-y) < Math.abs(best.box.y-y) ? e : best,null);
-  }
-  function clipped(box,clip) {
-    const top = clip ? Math.max(0, clip.y-box.y) : 0;
-    const bottom = clip ? Math.max(0, box.y+box.h-clip.y-clip.h) : 0;
-    return 'inset('+top+'px 0 '+bottom+'px 0 round 9px)';
-  }
+
   function select(source, update) {
-    const next = cardId(source), old = pinnedId;
-    const frame = catalog.getBoundingClientRect();
-    const previous = capture(frame);
-    const sourceY = relativeBox(source,frame).y;
-    const from = nearest(previous,next,sourceY), outgoing = nearest(previous,old,0);
-    const continuing = new Set(motion?.travellers || []);
-    motion?.finish(false);
     stop();
-    exchanging = true;
-    try { update(); } finally { exchanging = false; }
-    if (!from || !outgoing || next === old || pinnedId !== next || !catalog.isConnected) {
-      playAfter(); return Promise.resolve(true);
-    }
-
-    // The former pin fills the tapped slot, including when the visible slot was
-    // in a seam copy. Scroll only the inner list, before this frame is painted.
-    const base = list.querySelector('[data-select="'+CSS.escape(old)+'"]');
-    const newFrame = catalog.getBoundingClientRect();
-    if (base) {
-      viewport.scrollTop += relativeBox(base,newFrame).y - from.box.y;
-      wrap();
-    }
-    if (reduced.matches || document.hidden || !Element.prototype.animate || !base) {
-      playAfter(); return Promise.resolve(true);
-    }
-    const afterLayout = capture(newFrame);
-    const landing = nearest(afterLayout,old,from.box.y);
-    const pin = afterLayout.find(e => e.id === next && !e.clip);
-    if (!landing || !pin) { playAfter(); return Promise.resolve(true); }
-
-    const stage = document.createElement('div');
-    stage.className = 'catalog-exchange'; stage.setAttribute('aria-hidden','true'); stage.inert = true;
-    catalog.append(stage);
-    const animations = [], hidden = [], travellers = new Set([old,next,...continuing]);
-    const timing = {duration:410,easing:'cubic-bezier(.36,0,.22,1)',fill:'both'};
-    let resolve;
-    const completed = new Promise(done => { resolve = done; });
-    const listeners = new AbortController();
-    const exchange = {travellers,finish(done) {
-      if (motion !== exchange) return;
-      motion = null; listeners.abort(); stage.remove();
-      for (const animation of animations) animation.cancel();
-      for (const node of hidden) node.removeAttribute('data-flight-target');
-      playAfter(400); resolve(done);
-    }};
-    motion = exchange;
-    for (const id of travellers) {
-      const start = id === next ? from : id === old ? outgoing : previous.find(e => e.id === id && e.node.dataset.flightId);
-      if (!start) continue;
-      const end = id === next ? pin : id === old ? landing : nearest(afterLayout,id,start.box.y);
-      if (!end) continue;
-      for (const node of rowsFor(id)) { node.setAttribute('data-flight-target',''); hidden.push(node); }
-      const face = document.createElement('div');
-      face.className = 'contest-item catalog-traveller'; face.dataset.flightId = id;
-      for (const child of end.node.children) face.append(child.cloneNode(true));
-      const a = start.box, b = end.box;
-      Object.assign(face.style,{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px',zIndex:id === next ? '2' : '1'});
-      stage.append(face);
-      const tint = document.createElement('i');
-      tint.className = 'contest-item active catalog-travel-tint';
-      face.prepend(tint);
-      animations.push(tint.animate([{opacity:start.warmth},{opacity:id === next ? 1 : 0}],timing));
-      const title = face.querySelector('.item-title');
-      if (title) animations.push(title.animate([
-        {color:id===old ? 'var(--red)' : 'var(--ink)'}, {color:id===next ? 'var(--red)' : 'var(--ink)'}
-      ],timing));
-      animations.push(face.animate([
-        {transform:'translate(0,0)',height:a.h+'px',width:a.w+'px',clipPath:clipped(a,start.clip)},
-        {transform:'translate('+(b.x-a.x)+'px,'+(b.y-a.y)+'px)',height:b.h+'px',width:b.w+'px',clipPath:clipped(b,end.clip)}
-      ],timing));
-    }
-    // Neighbours only move by the difference between the two card heights.
-    for (const end of afterLayout) {
-      if (!end.clip || travellers.has(end.id)) continue;
-      const start = nearest(previous,end.id,end.box.y);
-      if (!start) continue;
-      const dy = start.box.y-end.box.y;
-      if (Math.abs(dy) > .5 && Math.abs(dy) < end.box.h*2)
-        animations.push(end.node.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],timing));
-    }
-    const stopMotion = () => exchange.finish(false);
-    viewport.addEventListener('wheel',stopMotion,{passive:true,signal:listeners.signal});
-    viewport.addEventListener('touchmove',stopMotion,{passive:true,signal:listeners.signal});
-    window.addEventListener('resize',stopMotion,{signal:listeners.signal});
-    reduced.addEventListener('change',stopMotion,{signal:listeners.signal});
-    document.addEventListener('visibilitychange',stopMotion,{signal:listeners.signal});
-    Promise.all(animations.map(a => a.finished)).then(() => exchange.finish(true),stopMotion);
-    return completed;
+    stopSync();
+    clearTimeout(settleTimer);
+    update();
+    if (catalog.isConnected) centerSelected(true);
+    return Promise.resolve(true);
   }
-  viewport.addEventListener('scroll',wrap,{passive:true});
-  viewport.addEventListener('click', event => {
-    const mirror = event.target.closest('[data-catalog-mirror-id]');
-    if (!mirror || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const id = mirror.dataset.catalogMirrorId;
-    window.JingtuRouter.go('#contest/' + encodeURIComponent(id),mirror);
+
+  function wheelStep() {
+    const size = Math.max(1, Math.round(Math.abs(wheelRemain) * 0.13));
+    const move = Math.sign(wheelRemain) * Math.min(size, Math.abs(wheelRemain));
+    viewport.scrollTop += move;
+    wheelRemain -= move;
+    wrap();
+    collect();
+
+    // Synchronize unfold/fold while decelerating into the centered card
+    const focused = cardId(focusEl);
+    if (focused && focused !== expandedId && Math.abs(wheelRemain) < 75) {
+      expandId(focused, { center: false, clickedEl: focusEl, resume: false });
+    }
+
+    wheelFrame = Math.abs(wheelRemain) >= 1 ? requestAnimationFrame(wheelStep) : 0;
+    if (!wheelFrame) {
+      wheelRemain = 0;
+      const settleId = cardId(focusEl);
+      if (settleId) {
+        expandId(settleId, { center: true, clickedEl: focusEl, resume: true });
+      }
+    }
+  }
+
+  viewport.addEventListener('scroll', () => {
+    wrap();
+    collect();
+    if (!syncFrame && !wheelFrame) {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        settleTimer = 0;
+        if (touching || heldPointer !== null || wheelFrame || syncFrame) return;
+        const settleId = cardId(focusEl);
+        if (settleId && settleId !== expandedId) {
+          expandId(settleId, { center: true, clickedEl: focusEl, resume: true });
+        }
+      }, 120);
+    }
+  }, {passive: true});
+
+  viewport.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovering = true; stop(); }
+  });
+  viewport.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') { hovering = false; playAfter(1200); }
   });
   viewport.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch' || !e.isPrimary || e.button !== 0) return;
@@ -267,36 +408,60 @@
   function releasePointer(e) {
     if (heldPointer !== e.pointerId) return;
     heldPointer = null;
-    playAfter();
+    playAfter(1600);
   }
-  window.addEventListener('pointerup',releasePointer,true);
-  window.addEventListener('pointercancel',releasePointer,true);
-  viewport.addEventListener('touchstart', () => {touching = true; stop();},{passive:true});
+  window.addEventListener('pointerup', releasePointer, true);
+  window.addEventListener('pointercancel', releasePointer, true);
+
+  viewport.addEventListener('touchstart', () => {
+    touching = true; stop(); stopSync(); clearTimeout(settleTimer);
+  }, {passive: true});
   function releaseTouch(e) {
     touching = e.touches.length > 0;
-    if (!touching) playAfter(1100);
+    if (!touching) {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        const settleId = cardId(focusEl);
+        if (settleId) expandId(settleId, { center: true, clickedEl: focusEl, resume: true });
+      }, 140);
+    }
   }
-  viewport.addEventListener('touchend',releaseTouch,{passive:true});
-  viewport.addEventListener('touchcancel',releaseTouch,{passive:true});
-  viewport.addEventListener('wheel',() => {
-    if (getComputedStyle(viewport).overflowY === 'auto') playAfter(1100);
-  },{passive:true});
-  viewport.addEventListener('focusin',() => playAfter());
-  viewport.addEventListener('focusout',() => queueMicrotask(() => playAfter()));
-  window.addEventListener('blur',() => {
+  viewport.addEventListener('touchend', releaseTouch, {passive: true});
+  viewport.addEventListener('touchcancel', releaseTouch, {passive: true});
+
+  viewport.addEventListener('wheel', e => {
+    if (!period || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    stopSync();
+    clearTimeout(settleTimer);
+    const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? viewport.clientHeight : 1;
+    wheelRemain += e.deltaY * unit;
+    stop();
+    if (!wheelFrame) wheelFrame = requestAnimationFrame(wheelStep);
+  }, {passive: false});
+
+  viewport.addEventListener('focusin', () => stop());
+  viewport.addEventListener('focusout', () => queueMicrotask(() => playAfter(1400)));
+  window.addEventListener('blur', () => {
     if (heldPointer === null && !touching) return;
     heldPointer = null; touching = false;
-    playAfter();
+    playAfter(1400);
   });
-  reduced.addEventListener('change', () => playAfter());
-  document.addEventListener('visibilitychange', () => playAfter());
-  document.addEventListener('close',() => playAfter(),true);
+  reduced.addEventListener('change', () => { playAfter(800); });
+  document.addEventListener('visibilitychange', () => playAfter(1000));
+  document.addEventListener('close', () => playAfter(1000), true);
+
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    playAfter();
+    if (visible && pendingCenter) measure(true);
+    else playAfter(2400);
   }).observe(viewport);
-  const resize = new ResizeObserver(() => measure());
-  resize.observe(list);
+
+  const resize = new ResizeObserver(() => { if (!syncFrame) collect(); });
   resize.observe(viewport);
-  window.JingtuContestList = {refresh,reveal,offset,select};
+
+  window.JingtuContestList = {
+    refresh, reveal, offset, select, centerSelected, expandId,
+    setAutoFocus(fn) { autoFocusHandler = fn; }
+  };
 })();

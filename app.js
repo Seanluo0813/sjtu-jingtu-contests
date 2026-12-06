@@ -736,6 +736,7 @@
   cloudViewport.addEventListener('lostpointercapture', endDrag);
   cloudViewport.addEventListener('pointerleave', event => {
     if (drag && !drag.active) endDrag(event);
+    courseLens.leave?.();
   });
   cloudViewport.addEventListener('click', event => {
     if (suppressPointerClick && event.detail > 0) {

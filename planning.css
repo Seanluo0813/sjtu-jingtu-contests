@@ -30,70 +30,141 @@
 .relation-diagram {
   position:relative; isolation:isolate; display:grid; align-items:center;
   grid-template-columns:minmax(0, .85fr) minmax(0, 1.2fr);
-  gap:clamp(64px,10vw,160px);
-  padding:clamp(20px,3vw,38px) clamp(20px,5vw,72px);
-  border:1px solid #e9d7ce; border-radius:12px;
-  background-color:#fffaf6;
-  background-image:radial-gradient(circle,#e6d6cd 0.8px,transparent 1px);
-  background-size:18px 18px;
+  gap:clamp(64px,10vw,152px);
+  padding:clamp(24px,3.2vw,42px) clamp(24px,5vw,68px);
+  border:1px solid rgba(226,198,190,.88);
+  border-radius:16px;
+  background:
+    radial-gradient(circle, rgba(168,118,124,.18) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(ellipse 72% 80% at 32% 50%, #fffdf9 0%, #faf1ec 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 24px -18px rgba(110,36,42,.18);
+  overflow:hidden;
 }
 .relation-edges {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
-  fill:none; stroke:#a66b73; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  fill:none; stroke:rgba(166,107,115,.52); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.relation-edges path {
+  transition:stroke 220ms ease, stroke-width 220ms ease, opacity 220ms ease, filter 220ms ease;
+}
+.relation-diagram.has-hover .relation-edges path:not(.is-active) {
+  opacity:.24;
+}
+.relation-edges path.is-active {
+  stroke:#c8161e;
+  stroke-width:2.5;
+  opacity:1;
+  filter:drop-shadow(0 2px 5px rgba(190,28,40,.22));
 }
 .relation-origin,.relation-node {
   position:relative; min-width:0; overflow-wrap:anywhere;
 }
 .relation-origin {
-  width:min(100%,320px); justify-self:end;
-  padding:clamp(16px,2.3vw,30px);
-  border-radius:12px; background:#87253b; color:#fff;
+  width:min(100%,324px); justify-self:end;
+  padding:clamp(18px,2.4vw,30px);
+  border:1px solid rgba(255,235,230,.18);
+  border-radius:14px;
+  background:linear-gradient(145deg,#9b1d2a 0%,#731420 100%);
+  color:#fff;
+  box-shadow:
+    0 18px 34px -16px rgba(115,20,30,.52),
+    0 4px 10px -4px rgba(115,20,30,.22),
+    inset 0 1px 0 rgba(255,240,235,.18);
+  overflow:visible;
+}
+.relation-origin::before {
+  content:""; position:absolute; inset:6px; border-radius:10px;
+  border:1px solid rgba(255,240,235,.12); pointer-events:none;
 }
 .relation-kind {
-  display:block; margin-bottom:6px;
-  color:#f9dbdb; font-size:13px; font-weight:700;
+  display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;
+  padding:2px 9px; border-radius:6px;
+  background:rgba(255,245,242,.14); border:1px solid rgba(255,245,242,.2);
+  color:#fde2e0; font-size:11.5px; font-weight:700; letter-spacing:.06em;
 }
 .relation-name {
-  margin:0; color:#fff; font:700 clamp(21px,2.3vw,31px)/1.4 var(--serif);
+  margin:0; color:#fff; font:700 clamp(21px,2.3vw,30px)/1.35 var(--serif); letter-spacing:.02em;
 }
 .relation-count {
-  margin:10px 0 0; color:#ffe8e7;
-  font-size:14px; font-weight:600; line-height:1.55;
+  margin:10px 0 0; color:#f9d7d5;
+  font-size:13.5px; font-weight:600; line-height:1.55;
+  font-variant-numeric:tabular-nums;
 }
 .relation-detail {
-  display:inline-flex; align-items:center; min-height:40px; margin:10px 0 -4px;
-  color:white; text-decoration:underline; text-underline-offset:4px;
-  font-size:14px; font-weight:700;
+  display:inline-flex; align-items:center; gap:4px; min-height:36px; margin:12px 0 -4px;
+  padding:0 12px; border-radius:8px;
+  background:rgba(255,250,248,.14); border:1px solid rgba(255,250,248,.24);
+  color:white; text-decoration:none;
+  font-size:13px; font-weight:650;
+  transition:background-color 180ms ease, transform 200ms ease;
 }
+.relation-detail:hover { filter:none; background:rgba(255,250,248,.24); transform:translateX(2px); }
 .relation-detail:focus-visible {outline-color:white;}
 .relation-neighbors {
-  display:grid; gap:7px; width:100%; max-width:540px;
+  display:grid; gap:9px; width:100%; max-width:540px;
   list-style:none; margin:0; padding:0;
 }
 .relation-neighbors li {min-width:0;}
-.relation-node {
-  width:100%; min-height:46px; display:grid; align-items:center; justify-items:start;
-  padding:8px 32px 8px 16px;
-  border:1px solid #d9bdb8; border-radius:8px;
-  color:var(--ink); background:#fff; text-align:left;
+@keyframes relationNodeIn {
+  from { opacity:0; transform:translateX(10px); }
+  to   { opacity:1; transform:translateX(0); }
 }
+.relation-node {
+  width:100%; min-height:48px; display:grid; align-items:center; justify-items:start; gap:2px;
+  padding:10px 34px 10px 18px;
+  border:1px solid rgba(226,198,190,.88); border-radius:11px;
+  color:var(--ink); background:rgba(255,253,251,.96); text-align:left;
+  box-shadow:0 3px 10px -6px rgba(110,36,42,.12), inset 0 1px 0 #fff;
+  animation:relationNodeIn 340ms cubic-bezier(.22,1,.36,1) both;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 240ms cubic-bezier(.22,1,.36,1),
+    box-shadow 220ms ease,
+    opacity 200ms ease;
+}
+.relation-neighbors li:nth-child(1) .relation-node { animation-delay:0ms; }
+.relation-neighbors li:nth-child(2) .relation-node { animation-delay:25ms; }
+.relation-neighbors li:nth-child(3) .relation-node { animation-delay:50ms; }
+.relation-neighbors li:nth-child(4) .relation-node { animation-delay:75ms; }
+.relation-neighbors li:nth-child(5) .relation-node { animation-delay:100ms; }
+.relation-neighbors li:nth-child(n+6) .relation-node { animation-delay:125ms; }
+.relation-diagram.has-hover .relation-node:not(:hover):not(:focus-visible) { opacity:.62; }
 .relation-node::after {
   content:""; position:absolute; right:14px; top:50%; width:6px; height:6px;
-  border:solid #a57278; border-width:1.5px 1.5px 0 0; transform:translateY(-50%) rotate(45deg);
+  border:solid #b27e85; border-width:1.5px 1.5px 0 0; transform:translateY(-50%) rotate(45deg);
+  transition:transform 200ms ease, border-color 200ms ease;
 }
-.relation-node-name {font-size:15px; line-height:1.45; font-weight:700;}
-.relation-node-meta {color:#715d65; font-size:12px; font-weight:600; line-height:1.5;}
+.relation-node-name {font-size:14.5px; line-height:1.4; font-weight:700; color:#2f2027;}
+.relation-node-meta {
+  display:inline-block; margin-top:2px; padding:1px 7px; border-radius:6px;
+  background:#f8ede8; color:#7e5c66; font-size:11px; font-weight:600; line-height:1.45;
+}
 .relation-port {
-  position:absolute; top:50%; width:9px; height:9px;
-  border:2px solid #a25764; border-radius:50%; background:#fffaf6; pointer-events:none;
+  position:absolute; top:50%; width:10px; height:10px;
+  border:2px solid #b5737c; border-radius:50%; background:#fffaf6; pointer-events:none;
+  transition:background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 .relation-origin > .relation-port {
-  right:0; transform:translate(50%,-50%); border-color:#87253b; background:#f9dfd7;
+  right:0; transform:translate(50%,-50%);
+  border-color:#9b1d2a; background:#fff5f1;
+  box-shadow:0 0 0 4px rgba(155,29,42,.18);
 }
 .relation-node > .relation-port {left:0; transform:translate(-50%,-50%);}
 @media(hover:hover) {
-  .relation-node:hover {filter:none; background:#fff3ed; border-color:#ad6d78;}
-  .relation-node:hover .relation-port {background:#a25764;}
+  .relation-node:hover,
+  .relation-node:focus-visible {
+    filter:none; background:#fff; border-color:rgba(190,40,50,.48);
+    transform:translateX(4px);
+    box-shadow:0 10px 22px -14px rgba(145,28,38,.28), inset 0 1px 0 #fff;
+  }
+  .relation-node:hover .relation-node-name { color:#8e1723; }
+  .relation-node:hover::after { border-color:var(--red); transform:translate(2px,-50%) rotate(45deg); }
+  .relation-node:hover .relation-port,
+  .relation-node:focus-visible .relation-port {
+    border-color:var(--red); background:var(--red);
+    box-shadow:0 0 0 4px rgba(200,22,30,.15);
+  }
 }
 .relation-note {
   margin:12px 0 0; padding:9px 14px; border-left:3px solid #cc8a90;

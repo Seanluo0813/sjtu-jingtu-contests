@@ -30,28 +30,108 @@
   box-shadow: 0 1px 3px #78343a0d;
   font-weight: 700;
 }
-#courseRank { max-width: 770px; margin: 20px auto 8px; }
+#courseRank { max-width: 780px; margin: 20px auto 12px; display: flex; flex-direction: column; gap: 4px; }
+@keyframes rankRowIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes rankBarGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
 .rank-row {
   display: grid;
-  grid-template-columns: minmax(105px, 1fr) minmax(40px, 3fr) 4ch;
+  grid-template-columns: minmax(110px, 1fr) minmax(40px, 3fr) 4.2ch;
   align-items: center;
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   gap: 16px;
-  padding: 6px;
-  color: #4e3540;
-  border: 0;
-  border-radius: 6px;
+  padding: 7px 14px;
+  color: #46303a;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
   font: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   text-align: left;
   cursor: pointer;
+  animation: rankRowIn 380ms cubic-bezier(.22, 1, .36, 1) both;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 240ms cubic-bezier(.22, 1, .36, 1),
+    opacity 200ms ease,
+    box-shadow 220ms ease;
 }
-.rank-row:hover { background: #faf2ef; }
-.rank-track { height: 12px; border-radius: 4px; background: #f3e7e4; overflow: hidden; }
-.rank-track i { display: block; height: 100%; background: #b9505e; border-radius: inherit; }
-.rank-row b { white-space: nowrap; text-align: right; font-size: 14px; }
+.rank-row:nth-child(1)  { animation-delay: 0ms; }
+.rank-row:nth-child(2)  { animation-delay: 24ms; }
+.rank-row:nth-child(3)  { animation-delay: 48ms; }
+.rank-row:nth-child(4)  { animation-delay: 72ms; }
+.rank-row:nth-child(5)  { animation-delay: 96ms; }
+.rank-row:nth-child(6)  { animation-delay: 120ms; }
+.rank-row:nth-child(7)  { animation-delay: 144ms; }
+.rank-row:nth-child(8)  { animation-delay: 168ms; }
+.rank-row:nth-child(n+9){ animation-delay: 190ms; }
+#courseRank:has(.rank-row:hover) .rank-row:not(:hover) { opacity: .66; }
+.rank-row:hover {
+  filter: none;
+  background: rgba(255, 246, 242, .95);
+  border-color: rgba(224, 186, 176, .85);
+  box-shadow: 0 6px 16px -12px rgba(130, 28, 36, .22), inset 0 1px 0 rgba(255, 255, 255, .95);
+  transform: translateX(4px);
+}
+.rank-row:active { transform: translateX(2px) scale(.995); }
+.rank-row > span:first-child { transition: color 180ms ease; }
+.rank-row:hover > span:first-child { color: #8f1723; }
+.rank-track {
+  position: relative;
+  height: 13px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #efe2dd, #f7ede9);
+  box-shadow: inset 0 1px 2px rgba(110, 36, 42, .08);
+  overflow: hidden;
+}
+.rank-track i {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #9d1a26 0%, #c42e3b 62%, #dd656e 100%);
+  border-radius: inherit;
+  transform-origin: left center;
+  animation: rankBarGrow 540ms cubic-bezier(.22, 1, .36, 1) both;
+  transition: filter 220ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1);
+}
+.rank-track i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, .36) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(.22, 1, .36, 1);
+}
+.rank-row:hover .rank-track i {
+  filter: brightness(1.06);
+  transform: scaleY(1.1);
+}
+.rank-row:hover .rank-track i::after {
+  transform: translateX(120%);
+}
+.rank-row b {
+  white-space: nowrap;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #6b4e58;
+  transition: color 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.rank-row:hover b {
+  color: var(--red);
+  transform: scale(1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rank-row, .rank-track i { animation: none !important; }
+  .rank-row:hover, .rank-row:hover .rank-track i, .rank-row:hover b { transform: none !important; }
+}
 .compare-overlap summary {
   min-height: 38px;
   padding: 9px 0;

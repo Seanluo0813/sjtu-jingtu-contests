@@ -53,6 +53,27 @@
       });
       edges.setAttribute('viewBox',`0 0 ${bounds.width} ${bounds.height}`);
       edges.replaceChildren(...paths);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        paths.forEach((path, idx) => {
+          const len = path.getTotalLength();
+          path.style.strokeDasharray = `${len}`;
+          path.style.strokeDashoffset = `${len}`;
+          path.animate(
+            [{strokeDashoffset: len}, {strokeDashoffset: 0}],
+            {duration: 420, delay: Math.min(idx * 24, 160), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards'}
+          ).onfinish = () => {
+            path.style.strokeDasharray = '';
+            path.style.strokeDashoffset = '';
+          };
+        });
+      }
+    }
+
+    function setActiveEdge(target) {
+      diagram.classList.toggle('has-hover', Boolean(target));
+      for (const path of edges.querySelectorAll('path')) {
+        path.classList.toggle('is-active', Boolean(target) && path.dataset.relationEdge === target);
+      }
     }
 
     function render() {
@@ -118,6 +139,16 @@
         }
       }
     });
+    list.addEventListener('pointerover', event => {
+      const node = event.target.closest('[data-relation-target]');
+      if (node) setActiveEdge(node.dataset.relationTarget);
+    });
+    list.addEventListener('pointerleave', () => setActiveEdge(''));
+    list.addEventListener('focusin', event => {
+      const node = event.target.closest('[data-relation-target]');
+      if (node) setActiveEdge(node.dataset.relationTarget);
+    });
+    list.addEventListener('focusout', () => setActiveEdge(''));
     select.addEventListener('change',() => { focus[mode]=select.value; render(); });
     const observer = new ResizeObserver(drawEdges);
     for (const el of [diagram,origin,list]) observer.observe(el);

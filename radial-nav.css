@@ -12,7 +12,7 @@
 .radial-nav-hub {
   position:fixed; top:16px; left:20px; z-index:4;
   height:36px; padding:0 14px; cursor:pointer;
-  border:1px solid rgba(231,210,203,.95); border-radius:999px;
+  border:1px solid rgba(231,210,203,.95); border-radius:10px;
   display:inline-flex; align-items:center; gap:7px;
   background:rgba(255,252,250,.92); color:#4a343d;
   font-size:12.5px; font-weight:650; letter-spacing:.03em;

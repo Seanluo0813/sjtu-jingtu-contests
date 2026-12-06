@@ -41,7 +41,7 @@ body:not([data-active-page="top"]) > header {
 }
 header a.edition {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 999px;
+  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 10px;
   background: rgba(255,255,255,.92); color: #4a343d;
   font-size: 12.5px; font-weight: 650;
   box-shadow: 0 2px 8px -3px rgba(110,36,42,.12);
@@ -62,7 +62,7 @@ header .brandmark {
 header nav { margin-left: auto; }
 header .nav-directory summary {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 999px;
+  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 10px;
   background: rgba(255,255,255,.92); color: #4a343d;
   font-size: 13px; font-weight: 650;
   box-shadow: 0 2px 8px -3px rgba(110,36,42,.12);
@@ -152,6 +152,7 @@ button.closebutton:hover {
 
 /* ----- 赛事目录筛选条（#explore） ----- */
 #explore .filterbar {
+  padding: 14px 18px;
   border: 1px solid var(--border-hairline);
   border-radius: 18px;
   background: var(--surface-card);
@@ -174,6 +175,7 @@ button.closebutton:hover {
 
 /* ----- 右侧赛事详情面板（#detail） ----- */
 .detail {
+  padding: 30px 36px;
   border: 1px solid var(--border-hairline);
   border-radius: 22px;
   background: var(--surface-card);
@@ -182,7 +184,7 @@ button.closebutton:hover {
 }
 .detail .detail-category {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 11px; border: 1px solid #ecd4cd; border-radius: 999px;
+  padding: 4px 11px; border: 1px solid #ecd4cd; border-radius: 8px;
   background: rgba(255,248,244,.92);
 }
 .detail h2 {
@@ -214,12 +216,12 @@ button.closebutton:hover {
 .detail .course-chip,
 .detail [data-save],
 .detail [data-compare] {
-  border-radius: 999px;
+  border-radius: 8px;
   transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease;
 }
 .detail .contest-keywords span {
   border: 1px solid #edd9d2;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(255,255,255,.88);
   padding: 3px 10px;
 }
@@ -232,11 +234,11 @@ button.closebutton:hover {
   box-shadow: var(--shadow-card);
 }
 #calendar .date-tabs {
-  padding: 3px; border: 1px solid #ead8d2; border-radius: 999px;
+  padding: 3px; border: 1px solid #ead8d2; border-radius: 10px;
   background: rgba(249,238,233,.75);
 }
 #calendar .date-tabs button {
-  border-radius: 999px; border: 0;
+  border-radius: 8px; border: 0;
   transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 #calendar .date-tabs button[aria-pressed="true"] {
@@ -274,11 +276,11 @@ button.closebutton:hover {
   box-shadow: var(--shadow-card);
 }
 #analysis #courseViewSwitch {
-  padding: 3px; border: 1px solid #ead8d2; border-radius: 999px;
+  padding: 3px; border: 1px solid #ead8d2; border-radius: 10px;
   background: rgba(249,238,233,.75);
 }
 #analysis #courseViewSwitch button {
-  border-radius: 999px; border: 0;
+  border-radius: 8px; border: 0;
   transition: background-color .2s ease, color .2s ease;
 }
 #analysis #courseViewSwitch button[aria-pressed="true"] {
@@ -286,7 +288,7 @@ button.closebutton:hover {
   box-shadow: 0 4px 12px -4px rgba(160,20,28,.6);
 }
 #analysis .course-cloud button {
-  border-radius: 999px;
+  border-radius: 8px;
   border-color: #e9d5ce;
   background: rgba(255,255,255,.92);
   box-shadow: 0 4px 12px -6px rgba(110,36,42,.12);
@@ -363,7 +365,7 @@ dialog::backdrop {
   backdrop-filter: blur(5px);
 }
 #toast {
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(43,31,37,.92);
   backdrop-filter: blur(8px);
   box-shadow: 0 12px 28px -10px rgba(43,31,37,.45);

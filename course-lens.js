@@ -140,17 +140,25 @@
     function aim(px, py, immediate = false) {
       targetX = px;
       targetY = py;
+      if (immediate) {
+        cancelAnimationFrame(tracking);
+        tracking = 0;
+        x = px;
+        y = py;
+        draw();
+        return;
+      }
       targetHover = 1;
       if (!active && hoverPower < .01) {
         x = px;
         y = py;
       }
-      if (immediate || reducedMotion.matches) {
+      if (reducedMotion.matches) {
         cancelAnimationFrame(tracking);
         tracking = 0;
         x = px;
         y = py;
-        hoverPower = reducedMotion.matches ? 0 : 1;
+        hoverPower = 0;
         draw();
       } else {
         startTrack();

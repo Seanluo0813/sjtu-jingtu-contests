@@ -37,7 +37,7 @@
   const footCount = foot.querySelector('#wheelFootCount');
 
   let cards = [], fanFrame = 0, focusEl = null;
-  let wheelRemain = 0, wheelFrame = 0;
+  let wheelRemain = 0, wheelFrame = 0, wheelLastTime = 0, wheelCarry = 0, wheelSettleTimer = 0;
 
   const cardId = node => node?.dataset?.select || node?.dataset?.catalogMirrorId || '';
 
@@ -348,33 +348,55 @@
   function select(source, update) {
     stop();
     stopSync();
+    cancelWheel();
     clearTimeout(settleTimer);
     update();
     if (catalog.isConnected) centerSelected(true);
     return Promise.resolve(true);
   }
 
-  function wheelStep() {
-    const size = Math.max(1, Math.round(Math.abs(wheelRemain) * 0.13));
-    const move = Math.sign(wheelRemain) * Math.min(size, Math.abs(wheelRemain));
-    viewport.scrollTop += move;
-    wheelRemain -= move;
-    wrap();
-    collect();
+  function cancelWheel() {
+    if (wheelFrame) { cancelAnimationFrame(wheelFrame); wheelFrame = 0; }
+    clearTimeout(wheelSettleTimer);
+    wheelSettleTimer = 0;
+    wheelRemain = 0;
+    wheelCarry = 0;
+  }
 
-    // Synchronize unfold/fold while decelerating into the centered card
-    const focused = cardId(focusEl);
-    if (focused && focused !== expandedId && Math.abs(wheelRemain) < 75) {
-      expandId(focused, { center: false, clickedEl: focusEl, resume: false });
-    }
-
-    wheelFrame = Math.abs(wheelRemain) >= 1 ? requestAnimationFrame(wheelStep) : 0;
-    if (!wheelFrame) {
-      wheelRemain = 0;
+  function scheduleWheelSettle() {
+    clearTimeout(wheelSettleTimer);
+    wheelSettleTimer = setTimeout(() => {
+      wheelSettleTimer = 0;
+      if (wheelFrame || touching || heldPointer !== null) return;
       const settleId = cardId(focusEl);
       if (settleId) {
         expandId(settleId, { center: true, clickedEl: focusEl, resume: true });
       }
+    }, 145);
+  }
+
+  function wheelStep(now) {
+    const dt = Math.min(48, Math.max(4, now - wheelLastTime));
+    wheelLastTime = now;
+    const factor = 1 - Math.exp(-dt / 58);
+    const rawMove = wheelRemain * factor;
+    wheelRemain -= rawMove;
+    wheelCarry += rawMove;
+    const stepPx = Math.trunc(wheelCarry);
+    if (stepPx !== 0) {
+      viewport.scrollTop += stepPx;
+      wheelCarry -= stepPx;
+      wrap();
+      collect();
+    }
+
+    if (Math.abs(wheelRemain) >= 0.45) {
+      wheelFrame = requestAnimationFrame(wheelStep);
+    } else {
+      wheelFrame = 0;
+      wheelRemain = 0;
+      wheelCarry = 0;
+      scheduleWheelSettle();
     }
   }
 
@@ -404,6 +426,7 @@
     if (e.pointerType === 'touch' || !e.isPrimary || e.button !== 0) return;
     heldPointer = e.pointerId;
     stop();
+    cancelWheel();
   });
   function releasePointer(e) {
     if (heldPointer !== e.pointerId) return;
@@ -414,7 +437,7 @@
   window.addEventListener('pointercancel', releasePointer, true);
 
   viewport.addEventListener('touchstart', () => {
-    touching = true; stop(); stopSync(); clearTimeout(settleTimer);
+    touching = true; stop(); stopSync(); cancelWheel(); clearTimeout(settleTimer);
   }, {passive: true});
   function releaseTouch(e) {
     touching = e.touches.length > 0;
@@ -434,10 +457,29 @@
     e.preventDefault();
     stopSync();
     clearTimeout(settleTimer);
-    const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? viewport.clientHeight : 1;
-    wheelRemain += e.deltaY * unit;
+    clearTimeout(wheelSettleTimer);
+    wheelSettleTimer = 0;
+    const unit = e.deltaMode === 1 ? 20 : e.deltaMode === 2 ? viewport.clientHeight * 0.85 : 1;
+    const delta = e.deltaY * unit * 0.78;
+    // Reverse direction immediately without fighting leftover opposite momentum
+    if (wheelRemain !== 0 && Math.sign(delta) !== Math.sign(wheelRemain)) {
+      wheelRemain = 0;
+      wheelCarry = 0;
+    }
+    wheelRemain = Math.max(-420, Math.min(420, wheelRemain + delta));
     stop();
-    if (!wheelFrame) wheelFrame = requestAnimationFrame(wheelStep);
+    if (reduced.matches) {
+      viewport.scrollTop += wheelRemain;
+      wheelRemain = 0;
+      wrap();
+      collect();
+      scheduleWheelSettle();
+      return;
+    }
+    if (!wheelFrame) {
+      wheelLastTime = performance.now();
+      wheelFrame = requestAnimationFrame(wheelStep);
+    }
   }, {passive: false});
 
   viewport.addEventListener('focusin', () => stop());

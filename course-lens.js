@@ -20,6 +20,7 @@
       for (const item of [...front, ...back]) {
         item.el.style.removeProperty('translate');
         item.el.style.removeProperty('--lens-scale');
+        item.el.style.removeProperty('--lens-focus');
         item.el.style.removeProperty('filter');
       }
       for (const property of ['--lens-glow', '--lens-x', '--lens-y', '--lens-radius']) {
@@ -59,7 +60,7 @@
       const zoomStrength = zoom < .0003
         ? 0
         : Math.min(.78, (zoom / Math.max(.04, Math.min(.52, limit / home.scale - 1))) * .78);
-      const hoverStrength = reducedMotion.matches ? 0 : hoverPower * .46;
+      const hoverStrength = reducedMotion.matches ? 0 : hoverPower * .54;
       const strength = Math.max(zoomStrength, hoverStrength);
 
       if (strength < .0015) {
@@ -67,7 +68,7 @@
         return;
       }
 
-      const radius = Math.min(260, Math.max(135, Math.min(width, height) * .42));
+      const radius = Math.min(285, Math.max(150, Math.min(width, height) * .46));
       const fx = Math.min(width, Math.max(0, x));
       const fy = Math.min(height, Math.max(0, y));
 
@@ -81,13 +82,16 @@
         const dist2 = (cx - fx) ** 2 + (cy - fy) ** 2;
         const radial = Math.max(0, 1 - dist2 / (radius * radius));
         const bell = radial * radial * (3 - 2 * radial);
-        const targetMag = 1 + strength * 0.78 * bell;
+        const targetMag = 1 + strength * 0.86 * bell;
         const boxMag = Math.min((r - l) / (2 * hw), (b - t) / (2 * hh));
-        const magnification = Math.max(0.94, Math.min(boxMag, targetMag));
+        const magnification = Math.max(0.95, Math.min(boxMag, targetMag));
         const centerX = (l + r) / 2;
         const centerY = (t + b) / 2;
         item.el.style.translate = ((centerX - cx) / factor).toFixed(3) + 'px ' + ((centerY - cy) / factor).toFixed(3) + 'px';
         item.el.style.setProperty('--lens-scale', magnification.toFixed(5));
+        if (!depth) {
+          item.el.style.setProperty('--lens-focus', Math.min(1, bell * hoverPower).toFixed(3));
+        }
         if (depth) {
           const edge = Math.min(1, Math.hypot(2 * centerX / width - 1, 2 * centerY / height - 1));
           item.el.style.filter = 'blur(' + ((.7 + 2.2 * edge * edge) / (factor * magnification)).toFixed(2) + 'px)';
@@ -110,8 +114,8 @@
     function follow(time) {
       const dt = Math.min(64, Math.max(1, time - lastTime));
       lastTime = time;
-      const posStep = 1 - Math.exp(-dt / 72);
-      const powStep = 1 - Math.exp(-dt / 95);
+      const posStep = 1 - Math.exp(-dt / 68);
+      const powStep = 1 - Math.exp(-dt / (targetHover ? 85 : 135));
       x += (targetX - x) * posStep;
       y += (targetY - y) * posStep;
       hoverPower += (targetHover - hoverPower) * powStep;

@@ -299,6 +299,32 @@ button.closebutton:hover {
   border-color: var(--red);
   box-shadow: 0 10px 20px -12px rgba(160,20,28,.28);
 }
+/* 课程云图纯文字形态：无边框、无底盒、圆润字形、丝滑靠近放大 */
+#courseCloud .course-word,
+#courseCloud .course-word:hover,
+#courseCloud .course-word[aria-pressed="true"] {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Jingtu Sans", sans-serif;
+  font-weight: 500;
+  letter-spacing: .025em;
+  scale: 1 !important;
+  will-change: transform, translate;
+  transition: color 240ms cubic-bezier(.22, 1, .36, 1);
+  color: color-mix(in srgb, #b81a24 calc((var(--weight, .3) * 55% + var(--lens-focus, 0) * 45%)), #6d535c);
+}
+#courseCloud .course-word sup {
+  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Jingtu Sans", sans-serif;
+  font-weight: 500;
+  opacity: calc(.62 + var(--lens-focus, 0) * .38);
+  transition: opacity 220ms ease;
+}
+#courseCloud .course-word:hover {
+  color: #b81a24;
+}
 
 /* ----- 多课程匹配（#learningMatch）、年级路线 & 收藏（#planning） ----- */
 #learningMatch .match-panel,

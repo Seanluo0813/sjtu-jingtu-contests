@@ -43,21 +43,18 @@ body[data-active-page="top"] #mainView {
   position:absolute; inset:0; pointer-events:none; overflow:hidden;
 }
 .bento-hero-bg::before {
-  content:""; position:absolute; top:-8%; right:-4%; width:64%; height:116%;
-  background:url('assets/sjtu-campus.jpg') center / cover no-repeat;
-  opacity:.35; filter:sepia(.28) saturate(.8) brightness(1.06) contrast(.94);
-  -webkit-mask-image:radial-gradient(ellipse 84% 92% at 78% 48%, #000 18%, rgba(0,0,0,.55) 52%, transparent 86%);
-  mask-image:radial-gradient(ellipse 84% 92% at 78% 48%, #000 18%, rgba(0,0,0,.55) 52%, transparent 86%);
+  content:""; position:absolute; top:0; right:0; width:56%; height:100%;
+  background:url('assets/sjtu-campus.jpg') 76% 48% / cover no-repeat;
+  opacity:.52; filter:sepia(.16) saturate(.9) brightness(1.02) contrast(1.03);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.85) 18%, #000 32%, #000 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.85) 18%, #000 32%, #000 100%);
 }
 .bento-hero-bg::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(96deg, rgba(255,252,249,.94) 0%, rgba(255,249,245,.86) 48%, rgba(250,237,230,.16) 100%);
+  background:linear-gradient(90deg, rgba(255,252,249,.98) 0%, rgba(255,249,245,.94) 42%, rgba(250,237,230,.12) 54%, transparent 66%);
 }
 .bento-hero-motto {
-  position:absolute; right:16px; bottom:14px; z-index:2;
-  writing-mode:vertical-rl; letter-spacing:.2em;
-  color:rgba(130,86,92,.52); font-family:"Noto Serif SC","Songti SC",serif;
-  font-size:10px; line-height:1.7; pointer-events:none; user-select:none;
+  display:none;
 }
 
 /* 卡片内置表头 */
@@ -109,7 +106,7 @@ body[data-active-page="top"] #mainView {
 }
 .bento-btn-primary {
   display:inline-flex; align-items:center; gap:7px;
-  height:clamp(34px, 4vh, 40px); padding:0 16px; border-radius:10px;
+  height:clamp(34px, 4vh, 40px); padding:0 18px; border-radius:999px;
   color:#fff; background:linear-gradient(180deg,#b81a24,#92121b);
   font-size:12.5px; font-weight:650; letter-spacing:.03em;
   box-shadow:0 8px 18px -10px rgba(162,18,27,.72);
@@ -401,17 +398,17 @@ body[data-active-page="top"] #mainView {
   font-size:9.5px; font-weight:500; fill:rgba(68,46,54,.7); text-anchor:middle;
 }
 
-/* 中心交大校徽立体徽章（按罗盘容器等比缩放） */
+/* 中心交大校徽立体徽章（与六瓣内圆保持呼吸间距，不直接相连） */
 .compass-hub {
   position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:29.5%; aspect-ratio:1; border-radius:50%;
+  width:26.5%; aspect-ratio:1; border-radius:50%;
   display:grid; place-items:center; pointer-events:none;
   background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fffaf7 68%, #f4e6e0 100%);
   border:1.5px solid #e6cec6;
   box-shadow:
-    0 14px 30px -10px rgba(120,30,36,.28),
-    0 0 0 6px rgba(255,252,250,.85),
-    0 0 0 7px rgba(226,200,192,.7),
+    0 12px 26px -10px rgba(120,30,36,.24),
+    0 0 0 5px rgba(255,252,250,.88),
+    0 0 0 6px rgba(226,200,192,.65),
     inset 0 2px 6px rgba(255,255,255,.95);
 }
 .compass-hub img {

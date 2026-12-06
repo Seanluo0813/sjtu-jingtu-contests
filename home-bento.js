@@ -155,9 +155,13 @@
         desc: '查看 2026 年度全国竞赛成绩发布与官方章程来源清单。', c1: '#f8dac3', c2: '#efbe9a' }
     ];
 
-    const cx = 220, cy = 220, rIn = 68, rOut = 186, gapDeg = 3.2;
+    const cx = 220, cy = 220, rIn = 78, rOut = 188, gapDeg = 3.5, crOut = 18, crIn = 10;
     const rad = d => d * Math.PI / 180;
     const pt = (r, deg) => [cx + r * Math.cos(rad(deg)), cy + r * Math.sin(rad(deg))];
+    const dOut = Math.asin(crOut / (rOut - crOut)) * 180 / Math.PI;
+    const rSideOut = Math.sqrt((rOut - crOut) ** 2 - crOut ** 2);
+    const dIn = Math.asin(crIn / (rIn + crIn)) * 180 / Math.PI;
+    const rSideIn = Math.sqrt((rIn + crIn) ** 2 - crIn ** 2);
 
     const defs = entries.map((e, i) => {
       const mid = -90 + i * 60;
@@ -185,12 +189,20 @@
       const a0 = -120 + i * 60 + gapDeg;
       const a1 = -60 + i * 60 - gapDeg;
       const mid = (a0 + a1) / 2;
-      const [ox0, oy0] = pt(rOut, a0), [ox1, oy1] = pt(rOut, a1);
-      const [ix1, iy1] = pt(rIn, a1), [ix0, iy0] = pt(rIn, a0);
-      const d = `M ${ox0.toFixed(1)} ${oy0.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${ox1.toFixed(1)} ${oy1.toFixed(1)} ` +
-        `L ${ix1.toFixed(1)} ${iy1.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${ix0.toFixed(1)} ${iy0.toFixed(1)} Z`;
+      const [sx0, sy0] = pt(rSideOut, a0), [ox0, oy0] = pt(rOut, a0 + dOut);
+      const [ox1, oy1] = pt(rOut, a1 - dOut), [sx1, sy1] = pt(rSideOut, a1);
+      const [si1, syi1] = pt(rSideIn, a1), [ix1, iy1] = pt(rIn, a1 - dIn);
+      const [ix0, iy0] = pt(rIn, a0 + dIn), [si0, syi0] = pt(rSideIn, a0);
+      const d = `M ${sx0.toFixed(1)} ${sy0.toFixed(1)} ` +
+        `A ${crOut} ${crOut} 0 0 1 ${ox0.toFixed(1)} ${oy0.toFixed(1)} ` +
+        `A ${rOut} ${rOut} 0 0 1 ${ox1.toFixed(1)} ${oy1.toFixed(1)} ` +
+        `A ${crOut} ${crOut} 0 0 1 ${sx1.toFixed(1)} ${sy1.toFixed(1)} ` +
+        `L ${si1.toFixed(1)} ${syi1.toFixed(1)} ` +
+        `A ${crIn} ${crIn} 0 0 1 ${ix1.toFixed(1)} ${iy1.toFixed(1)} ` +
+        `A ${rIn} ${rIn} 0 0 0 ${ix0.toFixed(1)} ${iy0.toFixed(1)} ` +
+        `A ${crIn} ${crIn} 0 0 1 ${si0.toFixed(1)} ${syi0.toFixed(1)} Z`;
 
-      const [tx, ty] = pt((rIn + rOut) / 2 + 4, mid);
+      const [tx, ty] = pt((rIn + rOut) / 2 + 2, mid);
       const titleY0 = e.title.length > 1 ? ty - 2 : ty + 4;
       const titleSvg = e.title.map((line, li) =>
         `<tspan x="${tx.toFixed(1)}" y="${(titleY0 + li * 16.5).toFixed(1)}">${esc(line)}</tspan>`

@@ -63,6 +63,7 @@
 
   function syncActive() {
     const page = document.body.dataset.activePage || 'top';
+    if (page === 'top' && open) setOpen(false);
     for (const a of nodes) {
       a.classList.toggle('is-current', a.hash.slice(1) === page);
     }

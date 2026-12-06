@@ -22,8 +22,9 @@
   transition:opacity .28s ease, transform .34s cubic-bezier(.16,1,.3,1),
     background-color .24s ease, color .24s ease, border-color .24s ease, box-shadow .28s ease;
 }
-body[data-active-page="top"] .radial-nav:not(.is-open):not(:hover) .radial-nav-hub {
-  opacity:0; transform:translateY(-4px);
+/* 首页完全隐藏功能导航，仅在各功能子页展示 */
+body[data-active-page="top"] .radial-nav {
+  display:none !important;
 }
 .radial-nav-hub svg { width:14px; height:14px; transition:transform .34s cubic-bezier(.16,1,.3,1); }
 .radial-nav:hover .radial-nav-hub,

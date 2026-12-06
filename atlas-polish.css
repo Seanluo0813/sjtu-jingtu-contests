@@ -211,10 +211,13 @@ button.closebutton:hover {
 .detail .prep-card,
 .detail .question-panel,
 .detail .course-card {
-  border-color: var(--border-sub);
+  border: 1px solid var(--border-sub);
   border-radius: 15px;
   background: var(--surface-subtle);
   box-shadow: var(--shadow-sub);
+}
+.detail .detail-section {
+  padding: 20px 24px;
 }
 .detail .detail-grid > * {
   transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
@@ -233,11 +236,15 @@ button.closebutton:hover {
   border-radius: 8px;
   transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease;
 }
+.detail .contest-keywords {
+  gap: 10px 20px;
+  margin-top: 12px;
+}
 .detail .contest-keywords span {
-  border: 1px solid #edd9d2;
-  border-radius: 8px;
-  background: rgba(255,255,255,.88);
-  padding: 3px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 
 /* ----- 报名与比赛日历（#calendar） ----- */

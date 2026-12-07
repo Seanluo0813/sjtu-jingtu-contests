@@ -3,6 +3,12 @@
   --jt-side: 236px;
 }
 
+/* 全站不显示顶部横栏（左侧栏已承载全部导航与收藏入口） */
+body > header {
+  display: none !important;
+}
+html { scroll-padding-top: 24px; }
+
 /* 首页完全隐藏左侧栏，保留单屏四宫格封面 */
 body[data-active-page="top"] .jt-sidebar,
 body[data-active-page="top"] .jt-scrim,
@@ -10,14 +16,14 @@ body[data-active-page="top"] .jt-menu-btn {
   display: none !important;
 }
 
-/* 非首页主区域与表头向右让出左侧栏宽度 */
-body:not([data-active-page="top"]) > header {
-  margin-left: var(--jt-side);
-  padding-inline: 28px !important;
-}
+/* 非首页主区域向右让出左侧栏宽度 */
 body:not([data-active-page="top"]) > main {
   margin-left: var(--jt-side);
   max-width: calc(var(--page-max-width, 1360px) + var(--jt-side));
+  padding-top: 28px;
+}
+body:not([data-active-page="top"]) .listpanel {
+  top: 24px;
 }
 body:not([data-active-page="top"]) .compare-tray {
   left: calc(50% + var(--jt-side) / 2);
@@ -161,14 +167,10 @@ body:not([data-active-page="top"]) .compare-tray {
 .jt-scrim { display: none; }
 
 @media (max-width: 980px) {
-  body:not([data-active-page="top"]) > header {
-    margin-left: 0;
-    padding-inline: 18px !important;
-    justify-content: space-between;
-  }
   body:not([data-active-page="top"]) > main {
     margin-left: 0;
     max-width: var(--page-max-width, 1360px);
+    padding-top: 64px;
   }
   body:not([data-active-page="top"]) .compare-tray {
     left: 50%;

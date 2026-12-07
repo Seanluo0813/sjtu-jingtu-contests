@@ -222,34 +222,68 @@
     const busiestMonth = Math.max(1,...monthCounts);
     $('#monthGrid').innerHTML = monthCounts.map((count,i) => {
       const month = i+1, selected = state.month===month;
-      const shade = 45 - 19*count/busiestMonth;
-      return `<button class="month-cell ${selected?'active':''} ${count?'has-records':''}" style="--month-fill:hsl(347 49% ${shade}%)" data-month="${month}" aria-pressed="${selected}"><span>${String(month).padStart(2,'0')} 月</span><strong>${count}</strong><small>${count?(competition?'项比赛':'项报名'):''}</small></button>`;
+      const ratio = count / busiestMonth;
+      return `<button class="month-cell ${selected?'active':''} ${count?'has-records':''} ${ratio>=0.55?'is-dark':''}" style="--month-a:${ratio.toFixed(3)}" data-month="${month}" aria-pressed="${selected}"><span>${String(month).padStart(2,'0')} 月</span><strong>${count}</strong><small>${count?(competition?'项比赛':'项报名'):''}</small></button>`;
     }).join('');
+    // 新版全年赛程甘特图
+    const ganttHost = $('#calendarGantt');
+    if (ganttHost) {
+      const catKey = {'算法编程':'algo','数据智能':'ai','硬件系统':'hw','工程开发':'eng','网络安全':'sec'};
+      const yStr = String(state.year);
+      const y0 = Date.parse(yStr + '-01-01'), y1 = Date.parse((state.year + 1) + '-01-01');
+      const pos = d => Math.max(0, Math.min(100, (Date.parse(d) - y0) / (y1 - y0) * 100));
+      const todayStr = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      const showToday = todayStr.startsWith(yStr);
+      const stageKind = (label, isReg) => {
+        if (isReg) return 'registration';
+        if (/提交|上传|作品|截稿/.test(label)) return 'submission';
+        if (/赛|决赛|答辩|初赛|复赛|省赛|国赛|评测/.test(label)) return 'competition';
+        return 'milestone';
+      };
+      const collectStages = c => {
+        const list = [];
+        const r = c.registration || {};
+        for (const w of [r, ...(r.additionalWindows || [])]) {
+          if (w.start || w.end) list.push({ start: w.start, end: w.end, label: w.label || '报名窗口', kind: 'registration' });
+        }
+        for (const d of (c.competitionDates || [])) {
+          if (d.start || d.end) list.push({ start: d.start, end: d.end, label: d.label || '比赛日期', kind: stageKind(d.label || '', false) });
+        }
+        return list.filter(s => {
+          const a = s.start || s.end, b = s.end || s.start;
+          return a.slice(0, 4) <= yStr && b.slice(0, 4) >= yStr;
+        });
+      };
+      const gRows = filtered.map(c => ({ c, st: collectStages(c) }))
+        .filter(r => r.st.length)
+        .sort((a, b) => (a.st[0].start || a.st[0].end).localeCompare(b.st[0].start || b.st[0].end));
+      ganttHost.innerHTML = gRows.length
+        ? `<div class="g-head"><span></span><div class="g-months">${Array.from({length:12},(_,i)=>`<span class="${state.month===i+1?'on':''}">${i+1}月</span>`).join('')}</div></div>` +
+          gRows.map(({c, st}) =>
+            `<div class="g-row"><a href="#contest/${encodeURIComponent(c.id)}" class="g-name" data-calendar-contest="${esc(c.id)}"><i class="dot-cat cat-${catKey[c.category]||'algo'}"></i>${esc(c.name)}</a>` +
+            `<div class="g-track">${state.month ? `<b class="g-mon" style="left:${(state.month-1)/12*100}%"></b>` : ''}` +
+            st.map(s => {
+              const a = pos(s.start || s.end), b = pos(s.end || s.start);
+              const rangeTxt = s.start && s.end && s.start !== s.end ? `${s.start} 至 ${s.end}` : (s.start || s.end);
+              return `<i class="g-bar k-${s.kind}${a === b ? ' pt' : ''}" style="left:${a}%;width:${Math.max(0, b - a)}%" title="${esc(s.label + ' · ' + rangeTxt)}"></i>`;
+            }).join('') +
+            `${showToday ? `<em class="g-today" style="left:${pos(todayStr)}%"></em>` : ''}</div></div>`
+          ).join('') +
+          (showToday ? `<p class="g-foot"><em class="g-today-key"></em>今天 ${todayStr}</p>` : '')
+        : '<div class="empty-state compact"><p>当前筛选下这一年没有赛程记录。</p></div>';
+    }
     const rows = entries.filter(row => matchesPeriod(row,state.month)).sort((a,b) =>
       (a.start || a.end).localeCompare(b.start || b.end));
-    const filterKey = JSON.stringify([calendarMode, state.year, state.month, state.category, state.grade, state.format, state.search, state.course, state.saved]);
-    if (filterKey !== calendarFilterKey) {
-      calendarPage = 1;
-      calendarFilterKey = filterKey;
-    }
-    const pageCount = Math.ceil(rows.length / calendarPageSize);
-    calendarPage = Math.min(calendarPage, Math.max(1, pageCount));
-    const first = (calendarPage - 1) * calendarPageSize;
-    const last = Math.min(first + calendarPageSize, rows.length);
-    const pager = pageCount > 1 ? `<div class="calendar-pager" role="group" aria-label="日历结果分页">
-      <span>第 ${first + 1}–${last} 条，共 ${rows.length} 条记录</span>
-      <div><button type="button" data-calendar-page="${calendarPage - 1}" aria-label="上一页日历记录" ${calendarPage === 1 ? 'disabled' : ''}>上一页</button>
-      <b aria-label="第 ${calendarPage} 页，共 ${pageCount} 页">${calendarPage} / ${pageCount}</b>
-      <button type="button" data-calendar-page="${calendarPage + 1}" aria-label="下一页日历记录" ${calendarPage === pageCount ? 'disabled' : ''}>下一页</button></div>
-    </div>` : '';
     const caption = `${state.year} 年${state.month?' '+state.month+' 月':''} · ${contestCount(rows)} 项赛事`;
     $('#clearMonth').textContent = state.month?'查看全年':'全年';
-    $('#calendarList').innerHTML = `<div class="calendar-caption">${caption}<span>当前筛选中，${contestCount(entries)} 项有${competition?'比赛日期':'报名日期'}记录</span></div>` +
-      pager + (rows.length ? rows.slice(first,last).map(({contest,start,end,label,sourceUrl}) => {
+    $('#calendarList').innerHTML = `<div class="calendar-caption"><h3>${caption}</h3><span>当前筛选中，${contestCount(entries)} 项有${competition?'比赛日期':'报名日期'}记录</span></div>` +
+      (rows.length ? `<ol class="cal-v2-list">${rows.map(({contest,start,end,label,sourceUrl}) => {
         const dateLabel = competition ? '比赛日期' : start && end ? '报名窗口' : end ? '报名截止' : '报名开始';
         const displayDate = start && end && start!==end ? `${start} 至 ${end}` : start || end;
-        return `<div class="calendar-entry"><div class="calendar-name"><strong>${esc(contest.name)}</strong><small>${esc(label)}</small></div><div class="calendar-date"><small>${dateLabel}</small>${esc(displayDate)}</div><div class="date-row-actions">${sourceUrl?`<a href="${safeUrl(sourceUrl)}" target="_blank" rel="noopener">赛程来源</a>`:''}<a href="#contest/${encodeURIComponent(contest.id)}" data-calendar-contest="${esc(contest.id)}">赛事详情</a></div></div>`;
-      }).join('') : '<div class="empty-state compact"><p>这段时间没有日期记录，可切换月份或查看全年。</p></div>');
+        return `<li><div class="cal-v2-date"><small>${dateLabel}</small><b>${esc(displayDate)}</b></div><div class="cal-v2-name"><strong>${esc(contest.name)}</strong><small>${esc(label)}</small></div><div class="cal-v2-act">${sourceUrl?`<a href="${safeUrl(sourceUrl)}" target="_blank" rel="noopener">赛程来源 ↗</a>`:''}<a href="#contest/${encodeURIComponent(contest.id)}" data-calendar-contest="${esc(contest.id)}">赛事详情 →</a></div></li>`;
+      }).join('')}</ol>` : '<div class="empty-state compact"><p>这段时间没有日期记录，可切换月份或查看全年。</p></div>');
     window.JingtuSelects?.refresh();
   }
   $('#calendarList').addEventListener('click', event => {

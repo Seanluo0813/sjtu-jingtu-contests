@@ -1,0 +1,426 @@
+/* =========================================================================
+   竞途 · 全站视觉统一美化（暖宣纸 × 交大绛红 × 浅玫瑰霜）
+   统一方案 C（拱廊扇面）与 Bento 封面的设计语言至全站所有页面与细节
+   ========================================================================= */
+
+:root {
+  --surface-card: linear-gradient(155deg, #fffdfa 0%, #fff8f4 58%, #f9eee8 100%);
+  --surface-subtle: linear-gradient(180deg, rgba(255,255,255,.94), rgba(253,246,242,.92));
+  --border-hairline: rgba(224, 194, 184, .90);
+  --border-sub: rgba(232, 206, 198, .78);
+  --border-divider: rgba(226, 200, 192, .45);
+  --border-strong: rgba(190, 40, 50, .44);
+  --shadow-card:
+    0 0 0 1px rgba(130,38,44,.035),
+    0 14px 32px -22px rgba(110,36,42,.20),
+    0 2px 8px -2px rgba(110,36,42,.05),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 0 0 1px rgba(255,252,249,.55);
+  --shadow-sub:
+    0 3px 10px -6px rgba(110,36,42,.10),
+    inset 0 1px 0 rgba(255,255,255,.94);
+  --shadow-lift:
+    0 0 0 1px rgba(155,34,42,.06),
+    0 16px 34px -18px rgba(130,28,32,.26),
+    0 4px 12px -4px rgba(130,28,32,.08),
+    inset 0 1px 0 rgba(255,255,255,.98);
+  --grad-crimson: linear-gradient(180deg, #b81a24, #8c141d);
+}
+
+/* ----- 全局宣纸底色与柔和滚动条 ----- */
+body {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(255,245,240,.92) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(246,225,218,.52) 0%, transparent 68%),
+    linear-gradient(180deg, #fdf7f4 0%, #f7ece7 100%);
+  color: #2b1f25;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e2c5bc transparent;
+}
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: #e2c5bc; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #cca39a; }
+
+/* ----- 全局毛玻璃表头（非首页） ----- */
+body:not([data-active-page="top"]) > header {
+  justify-content: flex-end;
+  background: rgba(255,251,248,.86);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid rgba(232,208,200,.82);
+  box-shadow: 0 6px 22px -18px rgba(110,36,42,.22);
+}
+header a.edition {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 10px;
+  background: rgba(255,255,255,.92); color: #4a343d;
+  font-size: 12.5px; font-weight: 650;
+  box-shadow: 0 2px 8px -3px rgba(110,36,42,.12);
+  transition: border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+header a.edition::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red);
+}
+header a.edition:hover {
+  border-color: var(--red); color: var(--red-deep); transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(160,20,28,.26);
+}
+header .brandmark {
+  border-radius: 10px;
+  background: var(--grad-crimson);
+  box-shadow: 0 6px 14px -8px rgba(160,20,28,.75);
+}
+header nav { margin-left: auto; }
+header .nav-directory summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border: 1px solid #e7d2cb; border-radius: 10px;
+  background: rgba(255,255,255,.92); color: #4a343d;
+  font-size: 13px; font-weight: 650;
+  box-shadow: 0 2px 8px -3px rgba(110,36,42,.12);
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease, transform .2s ease;
+}
+header .nav-directory summary:hover,
+header .nav-directory[open] summary {
+  border-color: var(--red); color: var(--red-deep);
+  background: #fff; box-shadow: 0 6px 16px -8px rgba(160,20,28,.26);
+}
+header .nav-directory summary.route-parent {
+  box-shadow: 0 2px 8px -3px rgba(110,36,42,.12);
+  border-color: #dfb8ae; color: var(--red-deep);
+}
+header .directory-menu {
+  right: 0; left: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  background: rgba(255,252,250,.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 44px -18px rgba(105,30,36,.28), 0 4px 12px -4px rgba(105,30,36,.08);
+  padding: 6px;
+}
+header .directory-menu a {
+  border-radius: 10px;
+  transition: background-color .18s ease, color .18s ease;
+}
+main h1[tabindex="-1"]:focus,
+main h2[tabindex="-1"]:focus,
+#detail[tabindex="-1"]:focus,
+main section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ----- 全站 Eyebrow 与章节标题统一 ----- */
+main .sectionhead .eyebrow,
+.sources .eyebrow,
+.compare-dialog .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #a47f86; font-size: 10.5px; font-weight: 650; letter-spacing: .12em;
+}
+main .sectionhead .eyebrow::before,
+.sources .eyebrow::before,
+.compare-dialog .eyebrow::before {
+  content: ""; width: 14px; height: 1px; background: #c9989e;
+}
+main .sectionhead h2 {
+  font-family: "Noto Serif SC","Songti SC",serif;
+  color: #2b1f25; letter-spacing: .01em;
+}
+
+/* ----- 全站按钮体系 ----- */
+.primary,
+button.primary,
+a.primary {
+  border-radius: 11px;
+  background: var(--grad-crimson);
+  box-shadow: 0 10px 20px -12px rgba(160,20,28,.75);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.primary:hover,
+button.primary:hover,
+a.primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -12px rgba(160,20,28,.85);
+}
+.textbutton,
+.ghost,
+.secondary,
+button.closebutton {
+  border-color: #e5cfc8;
+  border-radius: 11px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 2px 6px -3px rgba(110,36,42,.08);
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.textbutton:hover,
+.ghost:hover,
+.secondary:hover,
+button.closebutton:hover {
+  border-color: #d49f98;
+  background: #fff;
+  color: var(--red-deep);
+  transform: translateY(-1px);
+}
+
+/* ----- 赛事目录筛选条（#explore） ----- */
+#explore .filterbar {
+  padding: 14px 18px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+#explore .filterbar .search,
+#explore .filterbar select,
+#explore .filterbar .custom-select-trigger {
+  border-color: #e7d4ce;
+  border-radius: 12px;
+  background: rgba(255,255,255,.92);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#explore .filterbar .search:focus-within,
+#explore .filterbar select:focus,
+#explore .filterbar .custom-select-trigger[aria-expanded="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(200,22,30,.08);
+}
+
+/* ----- 右侧赛事详情面板（#detail） ----- */
+.detail {
+  padding: 30px 36px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--red);
+}
+.detail .detail-category {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border: 1px solid #ecd4cd; border-radius: 8px;
+  background: rgba(255,248,244,.92);
+}
+.detail h2 {
+  font-family: "Noto Serif SC","Songti SC",serif;
+  color: #281c22;
+}
+.detail .detail-grid > *,
+.detail .advisor-grid > article,
+.detail .detail-section,
+.detail .prep-card,
+.detail .question-panel,
+.detail .course-card {
+  border: 1px solid var(--border-sub);
+  border-radius: 15px;
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-sub);
+}
+.detail .detail-section {
+  padding: 20px 24px;
+}
+.detail .detail-grid > * {
+  transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.detail .detail-grid > *:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -14px rgba(120,30,36,.18), inset 0 1px 0 #fff;
+}
+.detail .pill,
+.detail .tag,
+.detail .meta-pill,
+.detail .course-chip,
+.detail [data-save],
+.detail [data-compare] {
+  border-radius: 8px;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.detail .contest-keywords {
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+.detail .contest-keywords span {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* ----- 报名与比赛日历（#calendar） ----- */
+#calendar .calendarbox {
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+#calendar .date-tabs {
+  padding: 3px; border: 1px solid #ead8d2; border-radius: 10px;
+  background: rgba(249,238,233,.75);
+}
+#calendar .date-tabs button {
+  border-radius: 8px; border: 0;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+#calendar .date-tabs button[aria-pressed="true"] {
+  background: var(--grad-crimson); color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(160,20,28,.65);
+}
+#calendar .month-grid button,
+#calendar .month-cell {
+  border-radius: 14px;
+  border-color: var(--border-sub);
+  box-shadow: var(--shadow-sub);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#calendar .month-grid button:hover,
+#calendar .month-cell:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 20px -14px rgba(140,25,32,.28), inset 0 1px 0 #fff;
+}
+#calendar .calendar-list article,
+#calendar .calendar-list .calendar-entry,
+#calendar .calendar-list a {
+  border-radius: 14px;
+  border-color: var(--border-sub);
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-sub);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#calendar .calendar-list .calendar-entry:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 22px -16px rgba(130,28,32,.22), inset 0 1px 0 #fff;
+}
+#calendar .calendar-list a:hover {
+  border-color: var(--red); transform: translateX(2px);
+}
+
+/* ----- 课程与赛事分布（#analysis） ----- */
+#analysis .coursebox {
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+#analysis #courseViewSwitch {
+  padding: 3px; border: 1px solid #ead8d2; border-radius: 10px;
+  background: rgba(249,238,233,.75);
+}
+#analysis #courseViewSwitch button {
+  border-radius: 8px; border: 0;
+  transition: background-color .2s ease, color .2s ease;
+}
+#analysis #courseViewSwitch button[aria-pressed="true"] {
+  background: var(--grad-crimson); color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(160,20,28,.6);
+}
+#analysis .course-cloud button:not(.course-word) {
+  border-radius: 8px;
+  border-color: #e9d5ce;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 4px 12px -6px rgba(110,36,42,.12);
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+#analysis .course-cloud button:not(.course-word):hover {
+  transform: translateY(-2px);
+  border-color: var(--red);
+  box-shadow: 0 10px 20px -12px rgba(160,20,28,.28);
+}
+/* 课程云图纯文字形态：无边框、无底盒、圆润字形、丝滑靠近放大 */
+#courseCloud .course-word,
+#courseCloud .course-word:hover,
+#courseCloud .course-word[aria-pressed="true"] {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Jingtu Sans", sans-serif;
+  font-weight: 500;
+  letter-spacing: .025em;
+  scale: 1 !important;
+  will-change: transform, translate;
+  transition: color 240ms cubic-bezier(.22, 1, .36, 1);
+  color: color-mix(in srgb, #b81a24 calc((var(--weight, .3) * 55% + var(--lens-focus, 0) * 45%)), #6d535c);
+}
+#courseCloud .course-word sup {
+  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Jingtu Sans", sans-serif;
+  font-weight: 500;
+  opacity: calc(.62 + var(--lens-focus, 0) * .38);
+  transition: opacity 220ms ease;
+}
+#courseCloud .course-word:hover {
+  color: #b81a24;
+}
+
+/* ----- 多课程匹配（#learningMatch）、年级路线 & 收藏（#planning） ----- */
+#learningMatch .match-panel,
+#learningMatch .match-card,
+#learningMatch .match-result-card,
+#learningMatch section > div,
+#planning .route-card,
+#planning .saved-card,
+#planning .planning-panel,
+#planning article {
+  border-color: var(--border-hairline);
+  border-radius: 18px;
+}
+#learningMatch button[aria-pressed="true"],
+#planning button[aria-pressed="true"] {
+  background: var(--grad-crimson);
+  border-color: var(--red-deep);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(160,20,28,.7);
+}
+
+/* ----- 全国成绩（#participation）、交大参考（#sjtuGuide）、资料来源（#sources） ----- */
+#participation .participation-grid,
+#sjtuGuide .school-resource-links a,
+#sjtuGuide article,
+#sources .source-card {
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+#participation .participation-grid article {
+  padding: 18px 20px; border: 1px solid #f0dfd9; border-radius: 15px;
+  background: rgba(255,255,255,.78);
+}
+#participation .participation-grid strong {
+  font-family: "Noto Serif SC","Songti SC",serif;
+  font-variant-numeric: tabular-nums;
+}
+#sjtuGuide .school-resource-links a {
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#sjtuGuide .school-resource-links a:hover {
+  transform: translateY(-2px); border-color: var(--red); box-shadow: var(--shadow-lift);
+}
+
+/* ----- 底部对比托盘、弹窗 & Toast ----- */
+.compare-tray {
+  border: 1px solid #e4bcb2;
+  border-radius: 18px;
+  background: rgba(255,251,248,.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -16px rgba(110,28,34,.34);
+}
+dialog.compare-dialog,
+dialog#questionDialog {
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  background: var(--surface-card);
+  box-shadow: 0 28px 64px -20px rgba(80,20,26,.38);
+}
+dialog::backdrop {
+  background: rgba(44,24,30,.36);
+  backdrop-filter: blur(5px);
+}
+#toast {
+  border-radius: 10px;
+  background: rgba(43,31,37,.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px -10px rgba(43,31,37,.45);
+}

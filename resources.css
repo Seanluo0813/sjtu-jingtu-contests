@@ -1,0 +1,57 @@
+.contest-resources {
+  margin: 24px 0;
+  border-block: 1px solid #e7d7d2;
+}
+.contest-resources summary {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  color: #55343c;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.contest-resources summary::-webkit-details-marker {display: none}
+.contest-resources summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.contest-resources[open] summary::after {transform: rotate(225deg);margin-bottom:-4px}
+.contest-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 22px;
+  padding: 6px 2px 18px;
+}
+.contest-resources-grid h4 {margin: 0 0 8px;color:#482932;font-size:15px}
+.contest-resources-grid p {margin: 0 0 7px;color:#4e4246;line-height:1.65;font-size:14px}
+.contest-resources-grid .resource-scope {color:#65585d;font-size:13px}
+.contest-resources-grid a {
+  display: block;
+  width: fit-content;
+  max-width:100%;
+  margin-block: 6px;
+  padding-block: 2px;
+  color: #9b2339;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap:anywhere;
+  text-decoration: underline;
+  text-decoration-color: #dcb3ba;
+  text-underline-offset: 3px;
+}
+.contest-resources-grid a:hover {text-decoration-color: currentColor}
+.contest-resources-grid small {display: block;color: #67575e;font-size:12px;line-height:1.55}
+.contest-resources :is(summary,a):focus-visible {outline: 2px solid #bf374d;outline-offset: 2px}
+@media(max-width: 750px) {
+  .contest-resources-grid {grid-template-columns: minmax(0, 1fr);gap: 18px}
+}

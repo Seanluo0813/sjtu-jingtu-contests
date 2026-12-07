@@ -1,0 +1,224 @@
+#planning {padding: 0}
+#planning .coursebox {margin: 0 0 24px; padding: clamp(20px, 3vw, 36px); min-width: 0}
+#planning h2 {margin: 0 0 5px; font-size: clamp(20px, 2vw, 27px); line-height: 1.45}
+#planning h3 {margin: 14px 0 8px; font-size: 18px}
+#planning p {margin: 7px 0 16px; color: #59434a; line-height: 1.65}
+#planning :where(a, button, input, select, summary):focus-visible {outline: 2px solid #a51c30; outline-offset: 2px}
+#planning [hidden] {display: none}
+
+.relation-toolbar {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px;
+  margin:0 0 16px;
+}
+.relation-modes {
+  display:inline-flex; gap:2px; padding:3px;
+  border:1px solid #e5d5d0; border-radius:9px; background:#f8f1ec;
+}
+.relation-modes button {
+  border:0; border-radius:6px; min-height:38px; padding:6px 13px;
+  background:transparent; color:#6b555c; font-size:14px; font-weight:600;
+}
+.relation-modes button[aria-pressed="true"] {
+  color:#fff; background:var(--red-deep);
+}
+.relation-picker {
+  display:flex; align-items:center; gap:10px; min-width:0;
+  font-size:14px; font-weight:600; color:var(--muted);
+}
+.relation-picker :is(select,.custom-select) {width:clamp(190px,29vw,370px);}
+.relation-picker .select-trigger {min-height:44px; font-size:14px; font-weight:600;}
+.relation-diagram {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  grid-template-columns:minmax(0, .85fr) minmax(0, 1.2fr);
+  gap:clamp(64px,10vw,152px);
+  padding:clamp(24px,3.2vw,42px) clamp(24px,5vw,68px);
+  border:1px solid rgba(226,198,190,.88);
+  border-radius:16px;
+  background:
+    radial-gradient(circle, rgba(168,118,124,.18) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(ellipse 72% 80% at 32% 50%, #fffdf9 0%, #faf1ec 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 24px -18px rgba(110,36,42,.18);
+  overflow:hidden;
+}
+.relation-edges {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  fill:none; stroke:rgba(166,107,115,.52); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.relation-edges path {
+  transition:stroke 220ms ease, stroke-width 220ms ease, opacity 220ms ease, filter 220ms ease;
+}
+.relation-diagram.has-hover .relation-edges path:not(.is-active) {
+  opacity:.24;
+}
+.relation-edges path.is-active {
+  stroke:#c8161e;
+  stroke-width:2.5;
+  opacity:1;
+  filter:drop-shadow(0 2px 5px rgba(190,28,40,.22));
+}
+.relation-origin,.relation-node {
+  position:relative; min-width:0; overflow-wrap:anywhere;
+}
+.relation-origin {
+  width:min(100%,324px); justify-self:end;
+  padding:clamp(18px,2.4vw,30px);
+  border:1px solid rgba(255,235,230,.18);
+  border-radius:14px;
+  background:linear-gradient(145deg,#9b1d2a 0%,#731420 100%);
+  color:#fff;
+  box-shadow:
+    0 18px 34px -16px rgba(115,20,30,.52),
+    0 4px 10px -4px rgba(115,20,30,.22),
+    inset 0 1px 0 rgba(255,240,235,.18);
+  overflow:visible;
+}
+.relation-origin::before {
+  content:""; position:absolute; inset:6px; border-radius:10px;
+  border:1px solid rgba(255,240,235,.12); pointer-events:none;
+}
+.relation-kind {
+  display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;
+  padding:2px 9px; border-radius:6px;
+  background:rgba(255,245,242,.14); border:1px solid rgba(255,245,242,.2);
+  color:#fde2e0; font-size:11.5px; font-weight:700; letter-spacing:.06em;
+}
+.relation-name {
+  margin:0; color:#fff; font:700 clamp(21px,2.3vw,30px)/1.35 var(--serif); letter-spacing:.02em;
+}
+.relation-count {
+  margin:10px 0 0; color:#f9d7d5;
+  font-size:13.5px; font-weight:600; line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
+.relation-detail {
+  display:inline-flex; align-items:center; gap:4px; min-height:36px; margin:12px 0 -4px;
+  padding:0 12px; border-radius:8px;
+  background:rgba(255,250,248,.14); border:1px solid rgba(255,250,248,.24);
+  color:white; text-decoration:none;
+  font-size:13px; font-weight:650;
+  transition:background-color 180ms ease, transform 200ms ease;
+}
+.relation-detail:hover { filter:none; background:rgba(255,250,248,.24); transform:translateX(2px); }
+.relation-detail:focus-visible {outline-color:white;}
+.relation-neighbors {
+  display:grid; gap:9px; width:100%; max-width:540px;
+  list-style:none; margin:0; padding:0;
+}
+.relation-neighbors li {min-width:0;}
+@keyframes relationNodeIn {
+  from { opacity:0; transform:translateX(10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+.relation-node {
+  width:100%; min-height:48px; display:grid; align-items:center; justify-items:start; gap:2px;
+  padding:10px 34px 10px 18px;
+  border:1px solid rgba(226,198,190,.88); border-radius:11px;
+  color:var(--ink); background:rgba(255,253,251,.96); text-align:left;
+  box-shadow:0 3px 10px -6px rgba(110,36,42,.12), inset 0 1px 0 #fff;
+  animation:relationNodeIn 340ms cubic-bezier(.22,1,.36,1) both;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 240ms cubic-bezier(.22,1,.36,1),
+    box-shadow 220ms ease,
+    opacity 200ms ease;
+}
+.relation-neighbors li:nth-child(1) .relation-node { animation-delay:0ms; }
+.relation-neighbors li:nth-child(2) .relation-node { animation-delay:25ms; }
+.relation-neighbors li:nth-child(3) .relation-node { animation-delay:50ms; }
+.relation-neighbors li:nth-child(4) .relation-node { animation-delay:75ms; }
+.relation-neighbors li:nth-child(5) .relation-node { animation-delay:100ms; }
+.relation-neighbors li:nth-child(n+6) .relation-node { animation-delay:125ms; }
+.relation-diagram.has-hover .relation-node:not(:hover):not(:focus-visible) { opacity:.62; }
+.relation-node::after {
+  content:""; position:absolute; right:14px; top:50%; width:6px; height:6px;
+  border:solid #b27e85; border-width:1.5px 1.5px 0 0; transform:translateY(-50%) rotate(45deg);
+  transition:transform 200ms ease, border-color 200ms ease;
+}
+.relation-node-name {font-size:14.5px; line-height:1.4; font-weight:700; color:#2f2027;}
+.relation-node-meta {
+  display:inline-block; margin-top:2px; padding:1px 7px; border-radius:6px;
+  background:#f8ede8; color:#7e5c66; font-size:11px; font-weight:600; line-height:1.45;
+}
+.relation-port {
+  position:absolute; top:50%; width:10px; height:10px;
+  border:2px solid #b5737c; border-radius:50%; background:#fffaf6; pointer-events:none;
+  transition:background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.relation-origin > .relation-port {
+  right:0; transform:translate(50%,-50%);
+  border-color:#9b1d2a; background:#fff5f1;
+  box-shadow:0 0 0 4px rgba(155,29,42,.18);
+}
+.relation-node > .relation-port {left:0; transform:translate(-50%,-50%);}
+@media(hover:hover) {
+  .relation-node:hover,
+  .relation-node:focus-visible {
+    filter:none; background:#fff; border-color:rgba(190,40,50,.48);
+    transform:translateX(4px);
+    box-shadow:0 10px 22px -14px rgba(145,28,38,.28), inset 0 1px 0 #fff;
+  }
+  .relation-node:hover .relation-node-name { color:#8e1723; }
+  .relation-node:hover::after { border-color:var(--red); transform:translate(2px,-50%) rotate(45deg); }
+  .relation-node:hover .relation-port,
+  .relation-node:focus-visible .relation-port {
+    border-color:var(--red); background:var(--red);
+    box-shadow:0 0 0 4px rgba(200,22,30,.15);
+  }
+}
+.relation-note {
+  margin:12px 0 0; padding:9px 14px; border-left:3px solid #cc8a90;
+  color:#634550; background:#fff6f0; font-size:14px; line-height:1.65;
+}
+.relation-note strong {color:var(--red-deep);}
+@media(max-width:640px) {
+  .relation-toolbar {align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:12px;}
+  .relation-picker {width:100%;}
+  .relation-picker :is(select,.custom-select) {flex:1; width:auto; min-width:0;}
+  .relation-diagram {grid-template-columns:minmax(0,1fr); gap:19px; padding:14px 10px;}
+  .relation-origin {width:100%; justify-self:stretch; padding:13px 16px; border-radius:8px;}
+  .relation-name {font-size:21px;}
+  .relation-count {margin-top:5px;}
+  .relation-origin > .relation-port {top:auto; bottom:0; left:18px; right:auto; transform:translate(-50%,50%);}
+  .relation-neighbors {width:auto; max-width:none; margin-left:38px;}
+  .relation-node {padding:8px 22px 8px 11px;}
+  .relation-node::after {right:9px;}
+  .relation-node-name {font-size:14px;}
+}
+#planning .saved-row a:hover, #planning .route-cards a:hover {color:#a41c30; text-decoration:underline}
+
+#planning .grade-tabs {display:inline-flex; gap:3px; background:#f7efed; border-radius:10px; padding:4px}
+#planning .grade-tabs button {min-width:65px; padding:8px 14px; border:0; border-radius:7px; background:transparent; color:#51383f; font-weight:600}
+#planning .grade-tabs [aria-pressed=true] {color:#fff; background:#a52a3b}
+#planning .route-steps {display:flex; flex-wrap:wrap; gap:5px 18px; padding:0; margin:0 0 16px; list-style:none; counter-reset:step; font-size:14px; color:#513a40}
+#planning .route-steps li {display:inline-flex; align-items:center; gap:6px; counter-increment:step}
+#planning .route-steps li::before {content:counter(step); display:grid; place-items:center; width:20px; height:20px; border:1px solid #e6c9c9; border-radius:50%; font-size:12px; color:#8b2434}
+#planning .plan-fields {display:flex; gap:10px 18px; flex-wrap:wrap; margin:16px 0}
+#planning .plan-fields > :is(label,.plan-field) {display:grid; gap:3px; min-width:160px; color:#523840; font-size:14px; font-weight:600}
+#planning .plan-fields :is(input,select) {box-sizing:border-box; min-height:42px; width:100%; border:1px solid #dbcbca; border-radius:8px; padding:7px 12px; background:#fff; color:#34282b; font:inherit; font-weight:400}
+#planning #routeCount, #planning #savedCount, #planning .plan-footnote {color:#655059; font-size:14px}
+#planning .route-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+#planning .route-cards article {min-width:0; display:flex; flex-direction:column; padding:16px; background:#fffdfb; border:1px solid #e6d7d2; border-radius:10px}
+#planning .route-cards h4 {margin:4px 0; font-size:16px; line-height:1.5}
+#planning .plan-meta {font-size:13px; color:#8b3341}
+#planning .plan-window {display:grid; gap:2px; border-top:1px solid #ede0dd; padding-top:10px; margin-top:auto; color:#503e44; font-size:14px}
+#planning .plan-window b {font-size:13px}
+#planning .plan-more {margin-top:12px}
+#planning .plan-more summary {cursor:pointer; padding:6px 0; color:#932337; width:max-content; max-width:100%; font-weight:600}
+#planning .plan-more[open] summary {margin-bottom:8px}
+#planning .plan-footnote {margin-bottom:0}
+#planning .plan-action {border:1px solid #dfc4c4; border-radius:7px; background:#fff8f6; padding:6px 12px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; color:#902439; font-size:14px; white-space:nowrap}
+#planning .plan-action[aria-pressed=true] {border-color:#a82436; background:#f6e4e4}
+#planning .saved-group h3 {color:#672636; font-size:16px}
+#planning .saved-group h3 small {color:#786367; font-weight:400}
+#planning .saved-row {align-items:center; padding:10px 0; border-color:#eadedb}
+#planning .saved-row small {display:block; font-size:13px; color:#635057}
+@media(max-width:760px) {
+  #planning .route-cards {grid-template-columns:1fr}
+  #planning .grade-tabs {display:flex}
+  #planning .grade-tabs button {min-width:0; flex:1; padding:9px 5px}
+  #planning .plan-fields {gap:8px}
+  #planning .plan-fields > :is(label,.plan-field) {min-width:0; flex:1 1 125px}
+}
+
+#planning .plan-field .select-trigger { min-height:44px; font-size:14px; }

@@ -1,66 +1,136 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#C8161E">
-<meta name="description" content="竞途：面向计算机与信息类本科生的学科竞赛导航，探索赛事、报名窗口与课程关联。">
-<title>竞途 · 本科生竞赛导航</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var t=JSON.parse(localStorage.getItem('jingtu.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css?v=2">
-</head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
-
-<header class="topbar">
-  <button type="button" class="icon-btn" data-menu aria-label="打开导航"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="#"><b class="brandmark">竞</b><span><strong>竞途</strong><small>CONTEST ATLAS</small></span></a>
-  <button type="button" class="icon-btn" data-palette aria-label="搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-</header>
-
-<aside class="sidebar" id="sidebar" aria-label="主导航">
-  <a class="brand" href="#"><b class="brandmark">竞</b><span><strong>竞途</strong><small>CONTEST ATLAS · 2026</small></span></a>
-  <button type="button" class="search-trigger" data-palette><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索赛事、课程…</span><kbd class="kbd-k">⌘K</kbd></button>
-  <nav id="nav"></nav>
-  <div class="sidebar-foot">
-    <button type="button" class="theme-btn" data-theme-toggle><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>外观：跟随系统</span></button>
-    <p>课程作品 · 非学校官方服务</p>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#C8161E"><meta name="description" content="竞途：面向计算机与信息类本科生的学科竞赛导航，探索赛事、报名窗口与课程关联。"><title>竞途 · 本科生竞赛导航</title><script>if (location.hash.length > 1 && location.hash !== '#top') document.documentElement.classList.add('opening-feature');</script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/noto-serif-sc-bold.woff2?v=10" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=20261204integrated"><link rel="stylesheet" href="learning-match.css?v=20261204complete"><link rel="stylesheet" href="preparation.css?v=20261203classic"><link rel="stylesheet" href="guide.css?v=20261204panels"><link rel="stylesheet" href="planning.css?v=20261206relations2"><link rel="stylesheet" href="compare-charts.css?v=20261206charts2"><link rel="stylesheet" href="resources.css?v=20261203atlas"><link rel="stylesheet" href="atlas-theme.css?v=20261204integrated"><link rel="stylesheet" href="route.css?v=20261206arcade15"><link rel="stylesheet" href="cloud-transition.css?v=20261204catalog"><link rel="stylesheet" href="contest-questions.css?v=20261204paper"><link rel="stylesheet" href="advisor.css?v=20261204integrated"><link rel="stylesheet" href="atlas-polish.css?v=20261206polish12"><link rel="stylesheet" href="home-bento.css?v=20261206bento9"><link rel="stylesheet" href="radial-nav.css?v=20261206radial8"></head>
+<body id="top">
+<header><a class="edition" href="#savedContests">我的收藏</a></header>
+<main id="mainView" tabindex="-1">
+<section data-feature-page="top" class="home-bento" aria-labelledby="atlasTitle">
+  <div class="bento-card bento-hero">
+    <div class="bento-hero-bg" aria-hidden="true"></div>
+    <span class="bento-hero-motto" aria-hidden="true">学海砺羽<br>赛场亮剑</span>
+    <div class="bento-hero-topbar">
+      <a class="bento-brand" href="#top" aria-label="竞途首页"><b class="brandmark">竞</b><span><strong>竞途</strong><small>CONTEST ATLAS</small></span></a>
+      <a class="bento-fav-pill" href="#savedContests"><i aria-hidden="true"></i>我的收藏</a>
+    </div>
+    <div class="bento-hero-inner">
+      <p class="bento-eyebrow">2026 学年 · 本科生学科竞赛导航</p>
+      <h1 id="atlasTitle"><small>本科生</small>学科竞赛<em>导览</em></h1>
+      <p class="bento-hero-sub">从竞赛溯源课程，由课程走向竞赛</p>
+      <div class="bento-hero-actions">
+        <a class="bento-btn-primary" href="#learningMatch">用已学课程匹配赛事 <span aria-hidden="true">→</span></a>
+        <a class="bento-btn-ghost" href="#explore">浏览赛事目录</a>
+      </div>
+    </div>
+    <div class="bento-hero-stats" aria-label="当前数据概况">
+      <span><strong id="statTotal">25</strong> 项赛事</span>
+      <i aria-hidden="true"></i>
+      <span><strong id="statCourses">31</strong> 门课程</span>
+      <i aria-hidden="true"></i>
+      <span><strong>6</strong> 个入口</span>
+      <span hidden><strong id="statCategories">5</strong><strong id="statTeam">23</strong></span>
+    </div>
   </div>
+
+  <div class="bento-card bento-calendar" aria-label="报名日历与近期赛事">
+    <div class="bento-cal-head">
+      <div>
+        <p class="bento-eyebrow">REGISTRATION / 报名日历</p>
+        <p class="bento-cal-title"><strong>日期</strong><span>近期赛事</span></p>
+      </div>
+      <a class="bento-month-pill" id="bentoMonthPill" href="#calendar">2026 十二月</a>
+    </div>
+    <div class="bento-cal-body">
+      <div class="bento-cal-focus">
+        <span class="bento-cal-tag" id="bentoCalTag">NEXT DEADLINE / 临近节点</span>
+        <a class="bento-cal-name" id="bentoCalName" href="#calendar">加载近期赛事…</a>
+        <div class="bento-cal-countdown" id="bentoCalCountdown"></div>
+        <p class="bento-cal-note" id="bentoCalNote"></p>
+      </div>
+      <a class="bento-date-card" href="#calendar" aria-label="查看完整报名日历">
+        <div class="bento-date-card-top" id="bentoDateTop"><span>DEC</span><span>2026</span></div>
+        <div class="bento-date-card-body">
+          <b id="bentoDateDay">--</b>
+          <span id="bentoDateWeek">DATE</span>
+          <em id="bentoDateKind">报名日历</em>
+        </div>
+      </a>
+    </div>
+    <div class="bento-cal-upcoming" id="bentoCalUpcoming"></div>
+  </div>
+
+  <div class="bento-card bento-directory" aria-label="赛事目录速览">
+    <div class="bento-dir-head">
+      <div>
+        <p class="bento-eyebrow">CONTEST DIRECTORY / 目录</p>
+        <h2>赛事目录</h2>
+        <p>按方向、学科与年级，找到适合你的赛道。</p>
+      </div>
+      <span class="bento-dir-count"><b id="bentoDirCount">25</b> 项赛事</span>
+    </div>
+    <label class="bento-dir-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="bentoDirSearch" type="search" placeholder="搜索赛事名称 / 关键词" aria-label="快速搜索赛事">
+    </label>
+    <div class="bento-dir-chips" id="bentoDirChips" role="group" aria-label="按方向快速筛选"></div>
+    <div class="bento-dir-list" id="bentoDirList"></div>
+    <div class="bento-dir-foot">
+      <span>已收录 <b id="bentoDirFootCount">25</b> 项赛事</span>
+      <a href="#explore">查看全部 ↗</a>
+    </div>
+  </div>
+
+  <div class="bento-card bento-compass" aria-label="六个功能入口地图">
+    <div class="bento-compass-head">
+      <div>
+        <p class="bento-eyebrow">EXPLORE BY NEED / 功能导航</p>
+        <h2>六个入口，一张竞赛地图</h2>
+      </div>
+      <span class="bento-compass-side">按需出发 — 找到你的赛场</span>
+    </div>
+    <div class="bento-wheel-stage">
+      <div class="bento-wheel-wrap">
+        <svg id="bentoWheelSvg" class="bento-wheel-svg" viewBox="0 0 440 440" role="img" aria-label="六个竞赛功能入口径向地图"></svg>
+        <div class="compass-hub" aria-hidden="true">
+          <img src="assets/sjtu-emblem.png" width="120" height="120" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="bento-compass-foot">
+      <span class="bento-compass-caption" id="bentoCompassCaption"><i aria-hidden="true"></i>从一门课出发，找到属于你的赛场。</span>
+      <span class="bento-compass-meta">SIX HUES · SIX WAYS · 2026</span>
+    </div>
+  </div>
+</section>
+<section id="explore" data-feature-page="explore" hidden class="explore"><div class="sectionhead"><div><p class="eyebrow">01 / EXPLORE</p><h2>赛事目录</h2></div><button id="reset" class="textbutton">重置筛选 <img src="assets/icons/reset.svg" width="16" height="16" alt=""></button></div>
+<div class="filterbar"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索赛事、课程或关键词…" aria-label="搜索赛事、课程或关键词"></label><select id="category" aria-label="竞赛方向"><option value="">所有方向</option></select><select id="grade" aria-label="适合年级"><option value="">所有年级</option><option value="1">大一</option><option value="2">大二</option><option value="3">大三</option><option value="4">大四</option></select><select id="format" aria-label="参赛形式"><option value="">所有形式</option><option value="个人">个人</option><option value="团队">团队</option></select><label class="check"><input type="checkbox" id="savedOnly"> 仅看收藏</label></div>
+<div id="activeCourse" class="active-course" hidden><span>课程筛选</span><button id="clearCourse" class="course-chip" aria-label="清除课程筛选"></button></div>
+<p id="resultStatus" class="status" role="status" aria-live="polite"></p>
+<div class="workspace"><aside class="listpanel" aria-label="赛事目录"><div class="listroot"><b aria-hidden="true">竞</b><div>赛事列表<small>选择赛事，展开备赛路径</small></div><span class="listroot-count" id="listRootCount"><b>25</b><small>项赛事</small></span></div><div id="contestList" aria-label="赛事列表"><div class="catalog-pinned" hidden></div><div class="catalog-cycle-viewport" role="region" aria-label="赛事目录拱廊滚轮，可上下滚动"><div class="contest-list catalog-rows"></div></div></div>
 </aside>
-<div class="scrim" id="scrim"></div>
-
-<main id="main" tabindex="-1"></main>
-
-<div id="tray" class="tray" hidden role="region" aria-label="赛事对比">
-  <div class="tray-label"><strong>赛事对比</strong><span id="trayCount"></span></div>
-  <div class="tray-names" id="trayNames"></div>
-  <button type="button" class="btn btn-ghost btn-sm" id="clearCompare">清空</button>
-  <button type="button" class="btn btn-primary btn-sm" data-open-compare>查看对比 <span aria-hidden="true">↗</span></button>
-</div>
-
-<dialog id="compareDialog" class="sheet" aria-labelledby="compareTitle">
-  <div class="sheet-head"><div><p class="eyebrow">COMPARE / YOUR CHOICES</p><h2 id="compareTitle">并排看，选得更清楚。</h2></div><button type="button" class="btn btn-ghost" data-close-dialog aria-label="关闭赛事对比">关闭 ×</button></div>
-  <div id="compareBody" class="sheet-body"></div>
-</dialog>
-
-<dialog id="palette" class="palette" aria-label="快速搜索">
-  <div class="pal-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-    <input id="palInput" type="search" placeholder="搜索赛事、课程或页面…" autocomplete="off" role="combobox" aria-controls="palList" aria-expanded="true"><kbd>Esc</kbd></div>
-  <ul id="palList" role="listbox" aria-label="搜索结果"></ul>
-  <p class="pal-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 打开 · <kbd>/</kbd> 随时唤起</p>
-</dialog>
-
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script src="data/contests.js?v=20261204integrated"></script>
-<script src="data/sjtu-evidence.js?v=20261204complete"></script>
-<script src="data/past-questions.js?v=20261204paper"></script>
-<script src="data/editorial.js?v=2"></script>
-<script src="js/core.js?v=2"></script>
-<script src="js/components.js?v=2"></script>
-<script src="js/views-main.js?v=2"></script>
-<script src="js/views-more.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
-</body>
-</html>
+<article id="detail" class="detail" tabindex="-1" aria-label="赛事详情"></article></div></section>
+<section id="learningMatch" data-feature-page="learningMatch" hidden aria-label="我的课程匹配"></section>
+<section id="calendar" data-feature-page="calendar" hidden><div class="sectionhead"><div><p class="eyebrow">02 / CALENDAR</p><h2>报名与比赛日历</h2></div><select id="calendarYear" aria-label="报名参考届次"></select></div><div class="calendarbox"><div class="charthead"><div class="date-tabs" role="group" aria-label="日历内容"><button type="button" id="registrationDates" aria-pressed="true">报名时间</button><button type="button" id="competitionDates" aria-pressed="false">比赛时间</button></div><button id="clearMonth" class="textbutton">全年</button></div><p class="calendar-scale-note">颜色越深，当月赛事越多</p><div id="monthGrid" class="month-grid" aria-label="按月查看赛事日期"></div><div id="calendarList" class="calendar-list" aria-live="polite"></div></div></section>
+<section id="analysis" data-feature-page="analysis" hidden><div class="sectionhead"><div><p class="eyebrow">03 / OBSERVE</p><h2>课程与赛事分布</h2></div><span class="muted">统计随赛事目录筛选更新</span></div><div class="coursebox"><div class="charthead"><h3>从课程走向赛场</h3></div><p class="cloud-touch-hint">单指上下滑动页面，双指缩放或移动云图。</p><div id="courseCloudViewport" tabindex="0" role="region" aria-label="课程云图，点选课程查看关联。单指上下滑动页面，双指平移或缩放云图。鼠标可拖动、滚轮可缩放。"><div id="courseCloudStage"><div id="courseCloud" class="course-cloud"></div></div></div></div>
+</section>
+<div id="planning" data-feature-page="gradeRoutes savedContests" hidden></div>
+<section id="participation" data-feature-page="participation" hidden><div class="sectionhead"><div><h2>全国竞赛成绩发布</h2></div><span class="muted">2026 年度</span></div>
+<div class="participation-grid"><article><h3>数学建模国赛公布正式获奖名单</h3>
+<p><strong>89,543 队</strong>报名参加 2026 年高教社杯全国大学生数学建模竞赛。</p>
+<p>12 月 1 日公布的名单中，本科组一等奖 300 队、二等奖 1,194 队。高职高专组一等奖 104 队、二等奖 394 队。</p>
+<div><a href="https://www.mcm.edu.cn/" target="_blank" rel="noopener">组委会报名统计</a> · <a href="https://www.mcm.edu.cn/html_cn/node/47aec5bdb067c99dd06221e9f7462d61.html" target="_blank" rel="noopener">组委会正式获奖名单</a></div></article>
+<article><h3>程序设计天梯赛公布三组团队排名</h3>
+<p><strong>1,822 支团队</strong>列入第十一届团体程序设计天梯赛官方团队榜。</p>
+<p>“珠峰争鼎”组最高 2,705 分，“华山论剑”组最高 2,503 分，“沧海竞舟”组最高 2,371 分。</p>
+<div><a href="https://static.pintia.cn/assets/gplt/rank-page-archive-2026/team.html" target="_blank" rel="noopener">天梯赛官方团队榜</a></div></article></div></section>
+<section id="sjtuGuide" data-feature-page="sjtuGuide" aria-labelledby="sjtuGuideTitle" hidden>
+  <div class="sectionhead"><h2 id="sjtuGuideTitle">交大参赛参考</h2></div>
+  <nav class="school-resource-links" aria-label="校内参赛与推免政策"></nav>
+  <div id="advisorAwards"></div>
+</section>
+<section id="sources" data-feature-page="sources" hidden class="sources"><img class="source-watermark" src="assets/sjtu-emblem.png" width="2805" height="2806" alt="" aria-hidden="true"><div><p class="eyebrow">04 / EVIDENCE</p><h2>每一个选择，<br>都有据可查。</h2><p>查阅 2026 届赛事的报名通知、竞赛章程<br>和各赛区的赛程安排。</p><button id="export" class="primary">导出当前筛选 CSV <img src="assets/icons/download.svg" width="17" height="17" alt=""></button></div><div class="source-card"><h3>资料来源与收录范围</h3><div id="sourceSummary"></div><a href="sources.md" target="_blank" rel="noopener" class="source-link">查看完整资料清单 <img src="assets/icons/external.svg" width="15" height="15" alt=""></a><a href="data.json" download class="source-link">下载结构化赛事数据 <img src="assets/icons/download.svg" width="15" height="15" alt=""></a></div></section>
+</main>
+<div id="compareTray" class="compare-tray" hidden><div><strong>赛事对比</strong><span id="compareCount"></span></div><div id="compareNames"></div><button id="clearCompare" class="textbutton">清空</button><button id="openCompare" class="primary">查看对比 <span aria-hidden="true">↗</span></button></div>
+<dialog id="questionDialog" aria-labelledby="questionDialogTitle"><div class="question-head"><div><p>赛题与答案</p><h2 id="questionDialogTitle"></h2></div><button class="question-close" type="button">关闭</button></div><div class="question-body"></div></dialog>
+<dialog id="compareDialog" class="compare-dialog" aria-labelledby="compareTitle"><div class="dialog-head"><div><p class="eyebrow">COMPARE / YOUR CHOICES</p><h2 id="compareTitle">并排看，选得更清楚。</h2></div><button id="closeCompare" class="closebutton" aria-label="关闭赛事对比">关闭 ×</button></div><div id="compareTable" class="compare-table"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script src="data.js?v=20261204integrated"></script><script src="cloud-transition.js?v=20261204catalog"></script><script src="contest-info.js?v=20261204panels"></script><script src="resources.js?v=20261204copy"></script><script src="sjtu-evidence.js?v=20261204complete"></script><script src="advisor.js?v=20261206arcade3"></script><script src="learning-match.js?v=20261204complete"></script><script src="contest-preparation.js?v=20261204copy"></script><script src="route.js?v=20261206bento3"></script><script src="catalog-cycle.js?v=20261206arcade13"></script><script src="course-lens.js?v=20261206lens4"></script><script src="past-questions.js?v=20261204paper"></script><script src="contest-questions.js?v=20261204paper"></script><script src="course-relations.js?v=20261206relations2"></script><script src="app.js?v=20261206arcade14"></script><script src="home-bento.js?v=20261206bento3"></script><script src="radial-nav.js?v=20261206radial7"></script><script src="dropdowns.js?v=20261204integrated"></script>
+</body></html>

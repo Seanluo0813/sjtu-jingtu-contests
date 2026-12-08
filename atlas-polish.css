@@ -1,3 +1,4 @@
+@font-face{font-family:"Jingtu Cloud Rounded";src:url("assets/fonts/jingtu-cloud-rounded.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
 /* =========================================================================
    竞途 · 全站视觉统一美化（暖宣纸 × 交大绛红 × 浅玫瑰霜）
    统一方案 C（拱廊扇面）与 Bento 封面的设计语言至全站所有页面与细节
@@ -439,7 +440,7 @@ button.closebutton:hover {
   box-shadow: none !important;
   text-decoration: none !important;
   border-radius: 0 !important;
-  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Jingtu Sans", sans-serif;
+  font-family: "Jingtu Cloud Rounded", "Yuanti SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Jingtu Sans", sans-serif;
   font-weight: 500;
   letter-spacing: .025em;
   scale: 1 !important;
@@ -448,7 +449,7 @@ button.closebutton:hover {
   color: color-mix(in srgb, #b81a24 calc((var(--weight, .3) * 55% + var(--lens-focus, 0) * 45%)), #6d535c);
 }
 #courseCloud .course-word sup {
-  font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Jingtu Sans", sans-serif;
+  font-family: "Jingtu Cloud Rounded", "Yuanti SC", "YouYuan", "PingFang SC", "Jingtu Sans", sans-serif;
   font-weight: 500;
   opacity: calc(.62 + var(--lens-focus, 0) * .38);
   transition: opacity 220ms ease;

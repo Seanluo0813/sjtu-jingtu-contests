@@ -6,7 +6,19 @@
  box-shadow:0 18px 25px -12px #742a334a,inset 0 0 0 5px #fff1, inset 0 1px #e8b9a6;
  color:#fff4e4;
 }
-.catalog-cycle-viewport .is-expanded .wf-card-bg::before { width:100%;height:100%;top:0;right:0;opacity:.17;filter:sepia(1);mix-blend-mode:screen; }
+/* Academic editorial artwork: both directory wheels use the same card renderer. */
+.catalog-cycle-viewport .is-expanded .wf-card-bg::before {
+ width:100%;height:100%;top:0;right:0;
+ background-position:68% center;
+ opacity:.72;filter:saturate(.82);mix-blend-mode:normal;
+ -webkit-mask-image:linear-gradient(100deg,transparent 0%,#0009 38%,#000 100%);
+ mask-image:linear-gradient(100deg,transparent 0%,#0009 38%,#000 100%);
+}
+.catalog-cycle-viewport .is-expanded .wf-card-bg::after {
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#65252cb3 0%,#65252c70 50%,#65252c26 100%);
+}
+
 .catalog-cycle-viewport .is-expanded .wf-riding-badge { display:none; }
 .catalog-cycle-viewport .is-expanded .wf-mini-body .item-title { color:#fff5e8; }
 .catalog-cycle-viewport .is-expanded .wf-tags .category-label { color:#e8c2b1; }

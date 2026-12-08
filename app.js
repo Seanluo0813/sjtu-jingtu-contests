@@ -99,13 +99,24 @@
       }
     }
   }
+  // Subject illustrations shared by the home directory and full contest directory.
+  const contestArtwork = {
+    icpc:'algorithm', gplt:'algorithm', lanqiao:'algorithm', 'baidu-star':'algorithm', compiler26:'algorithm',
+    cumcm:'math',
+    smartcar:'robotics', robomaster:'robotics', 'robocup-china':'robotics', raicom:'robotics', craic:'robotics',
+    nuedc:'hardware', embedded:'hardware', cpu26:'hardware',
+    'global-ai':'ai', 'c4-bigdata':'ai', 'c4-ai':'ai',
+    'computer-design':'systems', 'software-cup':'systems', 'huawei-ict':'systems',
+    'system-design':'systems', 'datang-cup':'systems', outsourcing:'systems',
+    iscc:'security', 'digital-media':'digital'
+  };
   function contestCard(c, index) {
     const viewing = c.id === state.selected;
     const expanded = c.id === wheelExpandedId && !wheelCollapsed;
     const num = String(index + 1).padStart(2, '0');
     const gradeLabel = ["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)];
     const wm = window.JingtuAdvisor.wheelMeta(c);
-    const mediaUrl = 'assets/contest-media/' + encodeURIComponent(c.id) + '.webp?v=' + encodeURIComponent(data.meta?.socialChecked || '2026');
+    const mediaUrl = 'assets/contest-backgrounds/' + (contestArtwork[c.id] || 'systems') + '.webp?v=20261208art';
     const editionShort = String(c.registration?.edition || '2026 届').split('·')[0].trim().slice(0, 12);
     const ctaLabel = viewing ? '正在右侧查看 · 定位详情' : '查看此赛事详情';
     return `<div class="contest-item${viewing ? ' active' : ''}${expanded ? ' is-expanded' : ''}"${viewing ? ' aria-current="true"' : ''} data-select="${esc(c.id)}" data-index="${num}" style="--wf-media:url('${mediaUrl}')">` +

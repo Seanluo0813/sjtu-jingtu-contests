@@ -1,0 +1,44 @@
+/* Only the second level uses orbital geometry. The course overview stays a word cloud. */
+#courseCloudViewport.is-planetary { height:var(--planet-height,620px); }
+#courseCloud.planetary-cloud { --course-hover-scale:1; }
+.planetary-orbits { position:absolute;inset:0;pointer-events:none;overflow:visible; }
+.planetary-orbits ellipse { fill:none;stroke:#b65b5b;stroke-width:1; }
+.planetary-orbit-main { opacity:.32; }
+.planetary-orbit-outer { opacity:.13;stroke-dasharray:3 8; }
+.planetary-orbit-halo { opacity:.13;stroke-dasharray:2 7; }
+.planetary-dot { fill:#b48a5c;opacity:.8; }
+#courseCloud.planetary-cloud .course-word {
+ white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.65;
+ text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.025em;
+ z-index:1;padding:13px 12px;
+ border:1px solid #dcbcb270!important;border-radius:18px!important;
+ background:linear-gradient(135deg,#fffcf8f5,#f8eae4f5)!important;
+ box-shadow:0 5px 18px #7e30300b,inset 0 1px #fff9!important;
+ color:#834149;
+}
+#courseCloud.planetary-cloud button.course-word::before {
+ content:"";position:absolute;left:calc(50% - 4px);top:-5px;width:8px;height:8px;
+ border-radius:50%;background:linear-gradient(135deg,#eacda8,#a77759);
+ box-shadow:0 0 0 4px #fff7f1,0 0 12px #ad6d4130;
+}
+#courseCloud.planetary-cloud button.course-word:hover,
+#courseCloud.planetary-cloud button.course-word:focus-visible {
+ border-color:#b9786a!important;background:#fff9f0!important;color:#b12432;
+ box-shadow:0 7px 22px #8a3b3018!important;
+}
+#courseCloud.planetary-cloud .course-focus {
+ width:148px;height:148px;flex-direction:column;gap:6px;padding:20px;
+ border:1px solid #eac6a7!important;border-radius:50%!important;
+ color:#fff5e8;background:radial-gradient(circle at 32% 25%,#b75e53,#8d353c 60%,#642d38)!important;
+ box-shadow:0 0 0 10px #b86a5c0a,0 0 0 23px #ba765508,0 14px 40px #8d353c22,inset 0 1px #f7dbc44d!important;
+ line-height:1.35;font-weight:500;cursor:default;
+}
+#courseCloud.planetary-cloud .course-focus sup {
+ align-self:center;margin:0;font-size:11px;color:#f2d7be;opacity:1;font-weight:400;
+}
+#courseCloud.planetary-cloud .course-focus sup::after { content:" 项赛事"; }
+@media(max-width:700px) {
+ #courseCloud.planetary-cloud .course-word { padding:10px 8px;border-radius:14px!important;line-height:1.6; }
+ #courseCloud.planetary-cloud .course-focus { width:110px;height:110px;padding:12px;border-radius:50%!important; }
+ #courseCloud.planetary-cloud .course-focus sup { font-size:10px; }
+}

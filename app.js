@@ -477,20 +477,23 @@
   }
 
   let analysisView = 'cloud';
-  const courseViewRoutes = {cloud:'#analysis', bars:'#courseRank', matrix:'#courseMatrix'};
+  const courseViewRoutes = {cloud:'#analysis', bars:'#courseRank'};
   let companionCourse = '';
   function renderCourseDrill() {
     const panel = $('#courseDrill');
-    panel.hidden = !state.course || analysisView !== 'cloud';
+    panel.hidden = true;
     if (!state.course) companionCourse = '';
-    if (panel.hidden) return;
-    const paired = filtered.filter(c => c.courses.includes(companionCourse));
-    if (!paired.length) companionCourse = '';
-    const pairLabel = companionCourse ? `${esc(state.course)} × ${esc(companionCourse)}` : '';
-    panel.innerHTML = `<div class="course-drill-head"><div><p>关联课程云图</p><h4>${esc(state.course)}</h4></div>
-      <div class="course-drill-actions"><a href="#explore">查看 ${filtered.length} 项匹配赛事</a><button type="button" data-cloud-back>返回总云图</button></div></div>
-      <p class="drill-hint">点另一门课，查看哪些课程与它用于同一项赛事。</p>
-      ${pairLabel ? `<div class="course-pair-results"><h5>${pairLabel} · ${paired.length} 项赛事</h5><ul>${paired.map(c => `<li><button type="button" data-select="${esc(c.id)}">${esc(c.name)}</button></li>`).join('')}</ul></div>` : ''}`;
+    const title = $('#analysis .charthead h3');
+    title.textContent = state.course ? state.course + ' · 关联赛事' : '从课程走向赛场';
+    let back = document.getElementById('cloudBack');
+    if (!back) {
+      back = document.createElement('button');
+      back.id = 'cloudBack'; back.type = 'button'; back.className = 'textbutton';
+      back.textContent = '返回课程云图';
+      back.addEventListener('click', () => changeCloudFocus('', cloud.querySelector('.course-focus')));
+      title.after(back);
+    }
+    back.hidden = !state.course;
   }
 
   function changeCloudFocus(next, trigger) {
@@ -515,9 +518,7 @@
     const showCloud = view === 'cloud';
     $('#courseCloudViewport').hidden = !showCloud;
     $('#courseRank').hidden = view !== 'bars';
-    $('#courseMatrix').hidden = view !== 'matrix';
-    $('#analysis .sectionhead .muted').textContent = view === 'matrix'
-      ? `${allCourseNames.length} 门课程 · 全部 ${all.length} 项赛事` : '统计随赛事目录筛选更新';
+    $('#analysis .sectionhead .muted').textContent = '统计随赛事目录筛选更新';
     $('#courseViewSwitch').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     });
@@ -530,15 +531,13 @@
     controls.id = 'courseViewSwitch';
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', '课程与赛事视图');
-    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button><button type="button" data-view="matrix" aria-controls="courseMatrix" aria-pressed="false">关联图</button>';
+    controls.innerHTML = '<button type="button" data-view="cloud" aria-controls="courseCloudViewport" aria-pressed="true">课程云图</button><button type="button" data-view="bars" aria-controls="courseRank" aria-pressed="false">课程柱图</button>';
     controls.addEventListener('click', event => {
       const button = event.target.closest('button[data-view]');
       if (button) router.go(courseViewRoutes[button.dataset.view],button);
     });
     $('#analysis .coursebox .charthead').append(controls);
     $('#courseCloudViewport').insertAdjacentHTML('afterend', '<section id="courseDrill" tabindex="-1" aria-label="所选课程与关联赛事" hidden></section><div id="courseRank" hidden></div>');
-    $('#courseRank').insertAdjacentHTML('afterend','<section id="courseMatrix" aria-label="课程与赛事关联图" hidden></section>');
-    window.JingtuCourseRelations.mount($('#courseMatrix'), all, allCourseNames, coursePractice);
     $('#courseDrill').addEventListener('click', event => {
       if (event.target.closest('[data-cloud-back]')) changeCloudFocus('',cloud.querySelector('.course-focus'));
     });
@@ -560,7 +559,9 @@
     const noCourses = '<p class="muted">暂无课程关联</p>';
     setCourseBackdrop(entries);
     renderCourseDrill();
-    $('#courseCloud').innerHTML = courseWordMarkup(entries, state.course)
+    $('#courseCloud').innerHTML = state.course
+      ? courseWordMarkup([[state.course, filtered.length]], state.course) + filtered.map(c => `<button type="button" class="course-word" data-contest="${esc(c.id)}" data-course="${esc(c.name)}" style="--weight:${Math.max(.28,1-c.name.length*.012)}" title="${esc(c.name)}" aria-label="查看${esc(c.name)}详情">${esc(c.name)}</button>`).join('')
+      : courseWordMarkup(entries, state.course)
       || (state.course ? '<p class="muted">当前筛选下没有共同出现的其他课程</p>' : noCourses);
     const bars = entries.map(([name,n]) => `<button type="button" class="rank-row" data-course="${esc(name)}" aria-label="${esc(name)}：${n}项关联赛事，点击筛选"><span>${esc(name)}</span><span class="rank-track" aria-hidden="true"><i style="width:${n / peak * 100}%"></i></span><b>${n} 项</b></button>`);
     const rank = $('#courseRank');
@@ -774,6 +775,12 @@
     courseLens.leave?.();
   });
   cloudViewport.addEventListener('click', event => {
+    const contest = event.target.closest('[data-contest]');
+    if (contest && !suppressPointerClick) {
+      event.stopPropagation();
+      location.hash = '#contest/' + encodeURIComponent(contest.dataset.contest);
+      return;
+    }
     if (suppressPointerClick && event.detail > 0) {
       event.preventDefault();
       event.stopPropagation();
@@ -1258,6 +1265,7 @@
       syncControls();
       render(); router.go('#explore');
     }
+    else if(b.dataset.contest && b.closest('#courseCloud')) location.hash='#contest/'+encodeURIComponent(b.dataset.contest);
     else if(b.dataset.course && b.closest('#courseCloud')) changeCloudFocus(b.dataset.course,b);
     else if(b.dataset.course){companionCourse='';state.course=b.dataset.course;render();router.go('#explore');}
     else if(b.dataset.month){state.month=state.month===Number(b.dataset.month)?null:Number(b.dataset.month);renderCalendar();}

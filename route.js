@@ -23,7 +23,7 @@
     const key = hash.slice(1);
     if (key === 'personalMatch') return {page:'learningMatch'};
     if (key === 'nationalResults') return {page:'sjtuGuide'};
-    if (key === 'planning') return {page:'courseMatrix'};
+    if (key === 'planning' || key === 'courseMatrix') return {page:'analysis'};
     return Object.hasOwn(titles,key) || ['courseRank','courseMatrix','detail'].includes(key) ? {page:key} : null;
   }
   function showPage(page) {

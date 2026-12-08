@@ -2,7 +2,7 @@ window.CONTEST_DATA = {
   "meta": {
     "schemaVersion": 2,
     "referenceYear": 2026,
-    "accessed": "2026-12-04",
+    "accessed": "2026-12-08",
     "catalogYear": 2023,
     "catalogCount": 84,
     "catalogUrl": "https://cmsfiles.zhongkefu.com.cn/caheedu/gdjy/file/20230323/1679556185276507.pdf",
@@ -16,7 +16,7 @@ window.CONTEST_DATA = {
       "partial": "仅核到起日或截止日",
       "unknown": "对应届次完整报名日期未核实"
     },
-    "researchStatus": "已逐项确认2026届次；未核实的报名日期与人数不推测。",
+    "researchStatus": "2026-12-08 补入上海赛区、华东赛区及全国初赛/复赛节点；无法核实的日期仍保留空值。",
     "recordCount": 25,
     "uniqueCatalogItems": 21,
     "categories": [
@@ -138,6 +138,12 @@ window.CONTEST_DATA = {
           "end": "2026-11-01",
           "label": "第51届亚洲区域赛 · 武汉站",
           "sourceUrl": "https://icpc.pku.edu.cn/docs/2026-09/bb7392b3bfde45dda21e1975945e63bf.pdf"
+        },
+        {
+          "start": "2026-12-05",
+          "end": "2026-12-06",
+          "label": "第51届亚洲区域赛 · 上海站",
+          "sourceUrl": "https://www.jfdaily.com/sgh/detail?id=4107864"
         }
       ],
       "suggestedStartYear": 2,
@@ -750,6 +756,14 @@ window.CONTEST_DATA = {
           "coverIndex": 8,
           "imageSource": "https://i2.hdslb.com/bfs/archive/be2cf1ab9e15f166b8aeaf3500538b8a4a264d4e.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-07-29",
+          "end": "2026-08-01",
+          "label": "模拟电子系统设计专题赛 · 初赛",
+          "sourceUrl": "https://res.nuedc-training.com.cn/s/pdf/2026/07/25/file202607251656.pdf"
+        }
       ]
     },
     {
@@ -845,6 +859,12 @@ window.CONTEST_DATA = {
       "suggestedStartYear": 2,
       "gradeReason": "从传感器读数与闭环控制入手，逐步调试整车。",
       "competitionDates": [
+        {
+          "start": "2026-07-24",
+          "end": "2026-07-26",
+          "label": "华东赛区 · 复赛",
+          "sourceUrl": "https://zhuoqing.blog.csdn.net/article/details/162105738"
+        },
         {
           "start": "2026-08-21",
           "end": "2026-08-23",
@@ -1066,6 +1086,12 @@ window.CONTEST_DATA = {
       "gradeReason": "适合已有单模块经验后，进入战队参与软硬件联调。",
       "competitionDates": [
         {
+          "start": "2026-04-02",
+          "end": "2026-04-05",
+          "label": "高校联盟赛 · 上海站",
+          "sourceUrl": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1903"
+        },
+        {
           "start": "2026-05-29",
           "end": "2026-06-02",
           "label": "超级对抗赛北部区域赛 · 沈阳",
@@ -1276,6 +1302,18 @@ window.CONTEST_DATA = {
       "suggestedStartYear": 1,
       "gradeReason": "从一个小作品入手，练习功能实现与现场演示。",
       "competitionDates": [
+        {
+          "start": "2026-04-28",
+          "end": "2026-05-09",
+          "label": "上海市赛 · 初赛",
+          "sourceUrl": "https://infadm.shisu.edu.cn/_s107/1d/2f/c6353a204079/page.psp"
+        },
+        {
+          "start": "2026-05-16",
+          "end": "2026-05-17",
+          "label": "上海市赛 · 决赛",
+          "sourceUrl": "https://infadm.shisu.edu.cn/_s107/1d/2f/c6353a204079/page.psp"
+        },
         {
           "start": "2026-08-11",
           "end": "2026-08-15",
@@ -1739,6 +1777,12 @@ window.CONTEST_DATA = {
       "gradeReason": "从熟悉的编程语言入手，整理常见题型与测试用例。",
       "competitionDates": [
         {
+          "start": "2026-04-11",
+          "end": "2026-04-12",
+          "label": "省赛（上海赛区）",
+          "sourceUrl": "https://dasai.lanqiao.cn/notices/1831/"
+        },
+        {
           "start": "2026-06-06",
           "end": "2026-06-06",
           "label": "软件类全国总决赛 · 广西民族大学赛点",
@@ -2099,6 +2143,20 @@ window.CONTEST_DATA = {
           "count": 7800,
           "coverIndex": 8,
           "imageSource": "https://i0.hdslb.com/bfs/archive/2f8400b37ee7f26f37ee7cbc2239175fd862d63a.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-07-31",
+          "label": "初赛评审（7月）",
+          "sourceUrl": "https://jwc.tiangong.edu.cn/2026/0403/c1328a113836/page.htm"
+        },
+        {
+          "start": "2026-08-21",
+          "end": "2026-08-22",
+          "label": "全国总决赛",
+          "sourceUrl": "https://www.cnsoftbei.com/content-1-1357-1.html"
         }
       ]
     },
@@ -2516,6 +2574,26 @@ window.CONTEST_DATA = {
           "coverIndex": 8,
           "imageSource": "https://i0.hdslb.com/bfs/archive/d6425d7d45df37511a78ffea4261932d77f8b937.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-07-01",
+          "end": "2026-07-31",
+          "label": "分赛区复赛（7月）",
+          "sourceUrl": "https://test.fpgachina.cn/home"
+        },
+        {
+          "start": "2026-07-09",
+          "end": "2026-07-09",
+          "label": "初赛作品提交截止",
+          "sourceUrl": "https://test.fpgachina.cn/home"
+        },
+        {
+          "start": "2026-08-10",
+          "end": "2026-08-13",
+          "label": "全国总决赛 · 南京",
+          "sourceUrl": "https://test.fpgachina.cn/home"
+        }
       ]
     },
     {
@@ -2723,6 +2801,26 @@ window.CONTEST_DATA = {
           "count": 6774,
           "coverIndex": 9,
           "imageSource": "https://i0.hdslb.com/bfs/archive/768111c8a07a04ad38dd793638a9cc49dab92995.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-08-23",
+          "end": "2026-08-23",
+          "label": "省赛 · 第一场",
+          "sourceUrl": "https://www.matiji.net/exam/contest/astar?id=18"
+        },
+        {
+          "start": "2026-09-19",
+          "end": "2026-09-19",
+          "label": "省赛 · 第二场",
+          "sourceUrl": "https://www.matiji.net/exam/contest/astar?id=18"
+        },
+        {
+          "start": "2026-10-17",
+          "end": "2026-10-17",
+          "label": "全国总决赛",
+          "sourceUrl": "https://cs.njust.edu.cn/_t1193/b5/8b/c1817a374155/page.htm"
         }
       ]
     },
@@ -3126,6 +3224,14 @@ window.CONTEST_DATA = {
           "coverIndex": 6,
           "imageSource": "https://i2.hdslb.com/bfs/archive/dc2a6d2217a50801a2e2a56d329a9012f846de78.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-08-22",
+          "end": "2026-08-23",
+          "label": "全国赛",
+          "sourceUrl": "http://smve.cqjtu.edu.cn/info/1037/6028.htm"
+        }
       ]
     },
     {
@@ -3327,6 +3433,14 @@ window.CONTEST_DATA = {
           "count": 4431,
           "coverIndex": 8,
           "imageSource": "https://i2.hdslb.com/bfs/archive/f9d3b10ea7067ed21e9fb98cb31387657a5c671f.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-06-06",
+          "end": "2026-06-06",
+          "label": "上海市赛 · 上海工程技术大学",
+          "sourceUrl": "https://www.sues.edu.cn/86/15/c17466a296469/page.htm"
         }
       ]
     },
@@ -3707,6 +3821,14 @@ window.CONTEST_DATA = {
           "coverIndex": 6,
           "imageSource": "https://i1.hdslb.com/bfs/archive/f1d3cd1e290a57bd4317a5c942ff70bbc20af97e.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-06-07",
+          "end": "2026-06-07",
+          "label": "上海赛区省赛（6月7日前）",
+          "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzI2MDY1MzIwOQ==&mid=2247518940&idx=2&sn=00ffe9ae839a283200e4e835eab553d8"
+        }
       ]
     },
     {
@@ -3849,6 +3971,14 @@ window.CONTEST_DATA = {
           "count": 1565,
           "coverIndex": 2,
           "imageSource": "https://i0.hdslb.com/bfs/archive/1a49af20be66d337c1159eb2330e7e4408453892.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-05-01",
+          "end": "2026-05-18",
+          "label": "线上挑战赛",
+          "sourceUrl": "https://www.isclab.org.cn/2026/07/15/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e7%ba%bf%e4%b8%8a%e6%8c%91%e6%88%98%e8%b5%9b-6/"
         }
       ]
     },
@@ -4063,6 +4193,12 @@ window.CONTEST_DATA = {
         }
       ],
       "competitionDates": [
+        {
+          "start": "2026-11-02",
+          "end": "2026-11-15",
+          "label": "上海赛区选拔赛",
+          "sourceUrl": "https://www.cmit.cn/html/tongzhigonggao/show-144-45842-1.html"
+        },
         {
           "start": "2026-11-27",
           "end": "2026-11-29",
@@ -4285,6 +4421,20 @@ window.CONTEST_DATA = {
           "count": 4503,
           "coverIndex": 8,
           "imageSource": "https://i1.hdslb.com/bfs/archive/7c646222bdc9fb7d974498852d747e76928e6199.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-10-15",
+          "end": "2026-11-01",
+          "label": "省赛（上海赛区）",
+          "sourceUrl": "https://www.aicomp.cn/notice/notice-1/3618.html"
+        },
+        {
+          "start": "2026-11-15",
+          "end": "2026-11-30",
+          "label": "全国总决赛（11月中下旬）",
+          "sourceUrl": "https://www.aicomp.cn/notice/notice-1/3618.html"
         }
       ]
     },
@@ -4516,6 +4666,26 @@ window.CONTEST_DATA = {
           "coverIndex": 10,
           "imageSource": "https://i1.hdslb.com/bfs/archive/10cfc179e1bde2341240bcfe55f87b69c38439e9.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-04-15",
+          "end": "2026-04-15",
+          "label": "初赛作品提交截止",
+          "sourceUrl": "https://ai.njts.edu.cn/2026/0317/c5988a97704/page.htm"
+        },
+        {
+          "start": "2026-06-16",
+          "end": "2026-06-18",
+          "label": "复赛",
+          "sourceUrl": "https://www.fwwb.org.cn/attached/file/20260525/20260525143214_714.pdf"
+        },
+        {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "label": "全国决赛（8月 · 无锡）",
+          "sourceUrl": "https://ecei.hitsz.edu.cn/info/1127/5075.htm"
+        }
       ]
     },
     {
@@ -4612,6 +4782,12 @@ window.CONTEST_DATA = {
           "end": "2026-08-02",
           "label": "线上赛 · 按赛前公告日程",
           "sourceUrl": "https://sci.upc.edu.cn/2026/0323/c22611a490678/page.htm"
+        },
+        {
+          "start": "2026-08-29",
+          "end": "2026-08-29",
+          "label": "全国总决赛 · 北京",
+          "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzI1MjQ2OTQ3Ng==&mid=2247667143&idx=2&sn=4f8df9f085092f73fb2f437caf0192a1"
         }
       ],
       "suggestedStartYear": 3,
@@ -4884,6 +5060,26 @@ window.CONTEST_DATA = {
           "coverIndex": 7,
           "imageSource": "https://i1.hdslb.com/bfs/archive/4e464ab9087f433a7c9fdfbab8b0fb5d574d53cf.jpg"
         }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-07-26",
+          "end": "2026-07-26",
+          "label": "初赛作品提交截止",
+          "sourceUrl": "https://cxcy.sdut.edu.cn/article/1850"
+        },
+        {
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "label": "复赛作品提交截止",
+          "sourceUrl": "https://cxcy.sdut.edu.cn/article/1850"
+        },
+        {
+          "start": "2026-11-15",
+          "end": "2026-11-15",
+          "label": "全国总决赛",
+          "sourceUrl": "https://cxcy.sdut.edu.cn/article/1850"
+        }
       ]
     },
     {
@@ -4977,6 +5173,18 @@ window.CONTEST_DATA = {
       "suggestedStartYear": 3,
       "gradeReason": "学过编译原理后，从一个可测试的编译阶段入手。",
       "competitionDates": [
+        {
+          "start": "2026-04-29",
+          "end": "2026-08-05",
+          "label": "初赛作品提交",
+          "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzkyNTMwMjI2Mw==&mid=2247505788&idx=3&sn=16c1be5fb22fd4d775fa36f242654312"
+        },
+        {
+          "start": "2026-08-05",
+          "end": "2026-08-10",
+          "label": "初赛评审",
+          "sourceUrl": "http://mp.weixin.qq.com/s?__biz=MzkyNTMwMjI2Mw==&mid=2247505788&idx=3&sn=16c1be5fb22fd4d775fa36f242654312"
+        },
         {
           "start": "2026-08-18",
           "end": "2026-08-20",
@@ -5170,6 +5378,18 @@ window.CONTEST_DATA = {
       "suggestedStartYear": 3,
       "gradeReason": "学过计算机组成后，尝试实现并验证一个处理器模块。",
       "competitionDates": [
+        {
+          "start": "2026-08-05",
+          "end": "2026-08-05",
+          "label": "初赛作品提交截止",
+          "sourceUrl": "https://www.nscscc.com/wp-content/uploads/2026/03/2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）-章程.pdf"
+        },
+        {
+          "start": "2026-08-05",
+          "end": "2026-08-12",
+          "label": "初赛评审",
+          "sourceUrl": "https://www.nscscc.com/wp-content/uploads/2026/03/2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）-章程.pdf"
+        },
         {
           "start": "2026-08-22",
           "end": "2026-08-22",

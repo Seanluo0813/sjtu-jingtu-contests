@@ -269,9 +269,9 @@
               const rangeTxt = s.start && s.end && s.start !== s.end ? `${s.start} 至 ${s.end}` : (s.start || s.end);
               return `<i class="g-bar k-${s.kind}${a === b ? ' pt' : ''}" style="left:${a}%;width:${Math.max(0, b - a)}%" title="${esc(s.label + ' · ' + rangeTxt)}"></i>`;
             }).join('') +
-            `${showToday ? `<em class="g-today" style="left:${pos(todayStr)}%"></em>` : ''}</div></div>`
+            `</div></div>`
           ).join('') +
-          (showToday ? `<p class="g-foot"><em class="g-today-key"></em>今天 ${todayStr}</p>` : '')
+          (showToday ? `<p class="g-foot">今天 ${todayStr}</p>` : '')
         : '<div class="empty-state compact"><p>当前筛选下这一年没有赛程记录。</p></div>';
     }
     const rows = entries.filter(row => matchesPeriod(row,state.month)).sort((a,b) =>

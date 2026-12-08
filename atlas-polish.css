@@ -364,14 +364,10 @@ button.closebutton:hover {
   position: absolute; top: 0; bottom: 0; width: calc(100% / 12);
   background: rgba(200,22,30,.08);
 }
-#calendar .g-today {
-  position: absolute; top: -2px; bottom: -2px; width: 2px; background: #2b1f25; z-index: 3;
-}
 #calendar .g-foot {
   display: flex; align-items: center; gap: 8px; margin: 10px 0 0;
   font-size: 12px; color: #8c7078; font-variant-numeric: tabular-nums;
 }
-#calendar .g-today-key { display: inline-block; width: 2px; height: 12px; background: #2b1f25; }
 
 /* 新版赛程明细列表 */
 #calendar .calendar-list { margin-top: 0; }

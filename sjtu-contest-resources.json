@@ -1,0 +1,201 @@
+{
+  "checkedAt": "2026-12-08",
+  "scope": "仅上海交通大学发布或由交大秘书处承办的本赛事资料",
+  "contests": {
+    "icpc": {
+      "entries": [
+        {
+          "title": "上海交大学子获 ICPC 亚洲区域赛香港站冠军",
+          "url": "https://news.sjtu.edu.cn/zhxw/20230120/178542.html",
+          "publisher": "上海交通大学新闻学术网 · 致远学院",
+          "period": "2023-01-19",
+          "kind": "往届参赛报道"
+        }
+      ]
+    },
+    "cumcm": {
+      "entries": [
+        {
+          "title": "上海交通大学数学建模培训营 · 国赛入口",
+          "url": "https://anl.sjtu.edu.cn/mcm/",
+          "publisher": "上海交通大学数学建模培训营",
+          "period": "2026 国赛入口",
+          "kind": "校内培训平台"
+        },
+        {
+          "title": "关于举办2025年全国大学生数学建模竞赛赛前系列课程的通知",
+          "url": "https://www.jwc.sjtu.edu.cn/info/1027/121731.htm",
+          "publisher": "上海交通大学教务处",
+          "period": "2025 年",
+          "kind": "往届培训通知"
+        }
+      ]
+    },
+    "nuedc": {
+      "entries": [
+        {
+          "title": "2026年英特尔杯嵌入式AI专题赛颁奖典礼在上海交大举行",
+          "url": "https://news.sjtu.edu.cn/zhxw/20260728/225092.html",
+          "publisher": "上海交通大学新闻学术网",
+          "period": "2026-07-28",
+          "kind": "交大承办赛事报道"
+        },
+        {
+          "title": "2026年嵌入式AI专题赛报名方式",
+          "url": "https://nuedc.sjtu.edu.cn/CN/content.aspx?info_lb=10",
+          "publisher": "上海交通大学 · 嵌入式专题赛秘书处",
+          "period": "2026 年",
+          "kind": "交大承办赛事资料"
+        }
+      ]
+    },
+    "smartcar": {
+      "entries": [
+        {
+          "title": "第十四届全国大学生智能汽车竞赛校内报名通知",
+          "url": "https://www.jwc.sjtu.edu.cn/info/1026/3701.htm",
+          "publisher": "上海交通大学教务处",
+          "period": "2019-03-14",
+          "kind": "往届校内报名通知"
+        }
+      ],
+      "note": "已核实到往届交大校内赛宣讲资料；2026 届交大校内报名通知待补充。"
+    },
+    "robomaster": {
+      "entries": [
+        {
+          "title": "交大云汉交龙战队在RoboMaster 2025大赛再谱传奇，实现四冠王",
+          "url": "https://news.sjtu.edu.cn/jdyw/20250807/213490.html",
+          "publisher": "上海交通大学新闻学术网 · 学生创新中心",
+          "period": "2025-08-07",
+          "kind": "往届参赛报道"
+        }
+      ]
+    },
+    "computer-design": {
+      "entries": [
+        {
+          "title": "我院本科生团队于中国大学生计算机设计大赛中荣获一等奖",
+          "url": "https://infosec.sjtu.edu.cn/NewsDetail.aspx?id=1345",
+          "publisher": "上海交通大学网络空间安全学院",
+          "period": "2024 年",
+          "kind": "往届参赛报道"
+        }
+      ]
+    },
+    "gplt": {
+      "entries": []
+    },
+    "lanqiao": {
+      "entries": [
+        {
+          "title": "密院学子在第十四届蓝桥杯大赛中斩获多项荣誉",
+          "url": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2023-07-26/140227/",
+          "publisher": "上海交通大学浦江国际学院（原密西根学院）",
+          "period": "2023-07-26",
+          "kind": "往届软件赛报道"
+        }
+      ]
+    },
+    "software-cup": {
+      "entries": []
+    },
+    "huawei-ict": {
+      "entries": []
+    },
+    "embedded": {
+      "entries": [
+        {
+          "title": "上海交大学子获全国大学生嵌入式芯片与系统设计竞赛双一等奖",
+          "url": "https://news.sjtu.edu.cn/jdyw/20250826/213812.html",
+          "publisher": "上海交通大学新闻学术网 · 自动化与感知学院",
+          "period": "2025-08-26",
+          "kind": "往届应用赛道报道"
+        }
+      ]
+    },
+    "baidu-star": {
+      "entries": []
+    },
+    "system-design": {
+      "entries": [
+        {
+          "title": "吴银朋 · 操作系统内核实现赛道获奖记录",
+          "url": "https://ipads.sjtu.edu.cn/zh/pub/members/yinpeng_wu/",
+          "publisher": "上海交通大学并行与分布式系统研究所",
+          "period": "页面未标注获奖年份",
+          "kind": "交大成员公开资料"
+        }
+      ]
+    },
+    "robocup-china": {
+      "entries": [
+        {
+          "title": "四冠三亚！交大学子征战2026中国机器人大赛，多赛项全面开花",
+          "url": "https://www.si.sjtu.edu.cn/content/news-detail?menuIds=2%2C8%2C17&params=8f4665d0ab0046629c1109df9f825ccb",
+          "publisher": "上海交通大学学生创新中心",
+          "period": "2026-10-21",
+          "kind": "当届参赛报道"
+        }
+      ]
+    },
+    "raicom": {
+      "entries": [
+        {
+          "title": "我院学子荣获2026睿抗机器人开发者全国大赛金牌",
+          "url": "https://sais.sjtu.edu.cn/news/2035.html",
+          "publisher": "上海交通大学自动化与感知学院",
+          "period": "2026-12-03",
+          "kind": "当届参赛报道",
+          "accessNote": "学院原文跳转至官方微信，可能需要完成访问验证"
+        }
+      ]
+    },
+    "datang-cup": {
+      "entries": []
+    },
+    "craic": {
+      "entries": [
+        {
+          "title": "上海交大航模队在第二十六届中国机器人及人工智能大赛全国决赛中获两项一等奖",
+          "url": "https://news.sjtu.edu.cn/jdyw/20240908/201631.html",
+          "publisher": "上海交通大学新闻学术网 · 学生创新中心",
+          "period": "2024-09-08",
+          "kind": "往届参赛报道"
+        }
+      ]
+    },
+    "iscc": {
+      "entries": []
+    },
+    "digital-media": {
+      "entries": []
+    },
+    "global-ai": {
+      "entries": []
+    },
+    "outsourcing": {
+      "entries": [
+        {
+          "title": "计算机学院学子在第十七届中国大学生服务外包创新创业大赛斩获佳绩",
+          "url": "https://news.sjtu.edu.cn/jdyw/20260831/225599.html",
+          "publisher": "上海交通大学新闻学术网 · 计算机学院",
+          "period": "2026-08-31",
+          "kind": "当届参赛报道"
+        }
+      ]
+    },
+    "c4-bigdata": {
+      "entries": []
+    },
+    "c4-ai": {
+      "entries": []
+    },
+    "compiler26": {
+      "entries": []
+    },
+    "cpu26": {
+      "entries": []
+    }
+  }
+}

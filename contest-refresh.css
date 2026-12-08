@@ -1,0 +1,23 @@
+/* Consistent per-contest artwork for both folding directories and the detail panel. */
+#detail { position:relative;isolation:isolate;overflow:hidden; }
+.contest-detail-art {
+ position:absolute;z-index:-1;pointer-events:none;top:-28px;right:-36px;
+ width:min(70%,560px);height:370px;
+ background:var(--contest-art) 76% 38% / cover no-repeat;
+ filter:blur(6px) saturate(.9);opacity:.18;
+ -webkit-mask-image:radial-gradient(ellipse at 84% 12%,#000 12%,#0009 43%,transparent 75%);
+ mask-image:radial-gradient(ellipse at 84% 12%,#000 12%,#0009 43%,transparent 75%);
+}
+#detail .detail-heading::before { display:none; }
+.saved-heading { display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px; }
+.saved-heading h2 { margin:0; }
+#exportSaved { display:inline-flex;align-items:center;gap:10px; }
+#exportSaved:disabled { opacity:.45;cursor:not-allowed;box-shadow:none; }
+/* Leave breathing room inside the goal and experience controls. */
+#learningMatch .advisor-preferences { padding:18px 20px; }
+#learningMatch .advisor-preferences fieldset { padding-inline:0; }
+@media(max-width:700px) {
+ .contest-detail-art { width:90%;height:280px;right:-40px;opacity:.14;filter:blur(7px) saturate(.85); }
+ .saved-heading { align-items:flex-start;gap:12px; }
+ #learningMatch .advisor-preferences { padding:16px; }
+}

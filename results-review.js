@@ -16,13 +16,21 @@
   }
   search.addEventListener('input',draw);draw();
   const guide=document.querySelector('#sjtuGuide');
-  const coverage=document.createElement('section');coverage.className='school-coverage';
-  coverage.innerHTML=`<h3>25 项赛事的交大记录核对</h3><p class="advisor-note">重点查阅 2023—2026 年。下表列出全部收录赛事；“待核实”表示证据尚不完整，不表示未参赛或零获奖。学院、团队报道只统计明确提及的范围。</p><div class="coverage-list">${db.schoolCoverage.map(r=>{
-    const c=rows.find(c=>c.contestId===r.contestId);
-    return `<article><h4>${esc(c.name)}</h4><p><span class="result-status">${esc(r.status)}</span>${r.years.length?' · '+r.years.join('、'):''}</p><p>${esc(r.note)}</p><div class="result-links">${link(c.source,'官网成绩入口')}<a href="#contest/${encodeURIComponent(c.contestId)}">赛事详情 →</a></div></article>`;
-  }).join('')}</div>`;
-  guide.append(coverage);
-  const related=document.createElement('section');related.className='related-awards';
-  related.innerHTML=`<h3>相关赛道记录</h3><p class="advisor-note">以下记录属于同名赛事的其他赛道，单独展示，不计入目录所列赛道成绩。</p>${(db.relatedAwards||[]).map(r=>`<article class="result-card"><h4>${esc(r.year+' · '+r.name)}</h4><p>${esc(r.scope)}</p><p>${esc(r.breakdown)}</p>${link(r.source,'校方报道')}</article>`).join('')}`;
-  guide.append(related);
+  const verifiedRecords=(db.awards||[]).filter(record=>record.source && record.count>0);
+  const verifiedCoverage=(db.schoolCoverage||[]).filter(record=>record.status==='有核实记录' && verifiedRecords.some(award=>award.contestId===record.contestId));
+  if (verifiedCoverage.length) {
+    const coverage=document.createElement('section');coverage.className='school-coverage';
+    coverage.innerHTML=`<h3>已核实的交大参赛记录</h3><p class="advisor-note">以下 ${verifiedCoverage.length} 项赛事已有可追溯的交大记录。点击文章或名单查看原始依据；仅代表已核实的范围。</p><div class="coverage-list">${verifiedCoverage.map(record=>{
+      const contest=rows.find(item=>item.contestId===record.contestId);
+      const sources=[...new Map(verifiedRecords.filter(award=>award.contestId===record.contestId).map(award=>[award.source,award])).values()];
+      return `<article><h4>${esc(contest?.name||record.contestId)}</h4><p><span class="result-status">已核实</span> · ${record.years.join('、')}</p><p>${esc(record.note)}</p><div class="result-links">${sources.map(award=>link(award.source,award.year+' 年核实文章 / 名单')).join('')}<a href="#contest/${encodeURIComponent(record.contestId)}">赛事详情 →</a></div></article>`;
+    }).join('')}</div>`;
+    guide.append(coverage);
+  }
+  const relatedRecords=(db.relatedAwards||[]).filter(record=>record.source && record.count>0);
+  if (relatedRecords.length) {
+    const related=document.createElement('section');related.className='related-awards';
+    related.innerHTML=`<h3>已核实的相关赛道记录</h3><p class="advisor-note">以下属于同名赛事的其他赛道，单独展示，不计入目录所列赛道成绩。</p>${relatedRecords.map(record=>`<article class="result-card"><h4>${esc(record.year+' · '+record.name)}</h4><p>${esc(record.scope)}</p><p>${esc(record.breakdown)}</p>${link(record.source,'查看核实文章')}</article>`).join('')}`;
+    guide.append(related);
+  }
 })();

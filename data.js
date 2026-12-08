@@ -2580,19 +2580,19 @@ window.CONTEST_DATA = {
           "start": "2026-07-01",
           "end": "2026-07-31",
           "label": "分赛区复赛（7月）",
-          "sourceUrl": "https://test.fpgachina.cn/home"
+          "sourceUrl": "https://www.socchina.net/"
         },
         {
           "start": "2026-07-09",
           "end": "2026-07-09",
           "label": "初赛作品提交截止",
-          "sourceUrl": "https://test.fpgachina.cn/home"
+          "sourceUrl": "https://www.socchina.net/"
         },
         {
           "start": "2026-08-10",
           "end": "2026-08-13",
           "label": "全国总决赛 · 南京",
-          "sourceUrl": "https://test.fpgachina.cn/home"
+          "sourceUrl": "https://www.socchina.net/"
         }
       ]
     },
@@ -3638,6 +3638,14 @@ window.CONTEST_DATA = {
           "count": 20196,
           "coverIndex": 8,
           "imageSource": "https://i2.hdslb.com/bfs/archive/f38b0b8404612f386991a2fb01e0cabf38767f03.jpg"
+        }
+      ],
+      "competitionDates": [
+        {
+          "start": "2026-04-19",
+          "end": "2026-04-19",
+          "label": "上海市赛（工程实践赛 · 本科B组）",
+          "sourceUrl": "https://www.xiaohongshu.com/discovery/item/69df4f72000000002200fadf"
         }
       ]
     },

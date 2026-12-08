@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const catalog = document.getElementById('contestList');
+  function mount(catalog) {
+  if (!catalog) return null;
   const list = catalog.querySelector('.catalog-rows');
   const viewport = list.parentElement;
   const dialog = document.getElementById('compareDialog');
@@ -29,12 +30,12 @@
 
   const foot = document.createElement('div');
   foot.className = 'catalog-wheel-foot';
-  foot.innerHTML = '<span>上下滚动自动展开 · <b id="wheelFootCount">25</b> 项赛事</span>';
+  foot.innerHTML = '<span>上下滚动自动展开 · <b class="wheel-foot-count">25</b> 项赛事</span>';
   viewport.after(foot);
 
   const countNow = bar.querySelector('.catalog-wheel-count b');
   const countAll = bar.querySelector('.catalog-wheel-count span');
-  const footCount = foot.querySelector('#wheelFootCount');
+  const footCount = foot.querySelector('.wheel-foot-count');
 
   let cards = [], fanFrame = 0, focusEl = null;
   let wheelRemain = 0, wheelFrame = 0, wheelLastTime = 0, wheelCarry = 0, wheelSettleTimer = 0;
@@ -145,6 +146,7 @@
 
       const isExpanded = c.el.classList.contains('is-expanded');
       if (isExpanded && absD < H * 0.34) {
+        c.el.style.setProperty('--fold-angle', '0deg');
         c.el.style.translate = '0px 0px';
         c.el.style.rotate = '0deg';
         c.el.style.scale = '1';
@@ -154,8 +156,9 @@
 
       const norm = Math.min(1, absD / (H * 0.56 + c.h * 0.4));
       const e = norm < 0.08 ? 0 : (norm - 0.08) / 0.92;
-      const shiftX = k * (e < 0.4 ? 26 * (e / 0.4) : 26 + 38 * ((e - 0.4) / 0.6));
-      const rot = Math.sign(d) * (e * 2.1);
+      const shiftX = 0;
+      const rot = 0;
+      c.el.style.setProperty('--fold-angle', (Math.sign(d) * (14 + e * 20)).toFixed(2) + 'deg');
       const scale = Math.max(0.78, 1 - 0.18 * Math.pow(e, 1.2));
       const opacity = Math.max(0.24, 1 - 0.64 * Math.pow(e, 1.45));
 
@@ -502,8 +505,12 @@
   const resize = new ResizeObserver(() => { if (!syncFrame) collect(); });
   resize.observe(viewport);
 
-  window.JingtuContestList = {
+  const controller = {
     refresh, reveal, offset, select, centerSelected, expandId,
     setAutoFocus(fn) { autoFocusHandler = fn; }
   };
+  return controller;
+  }
+  window.JingtuMountContestWheel = mount;
+  window.JingtuContestList = mount(document.getElementById('contestList'));
 })();

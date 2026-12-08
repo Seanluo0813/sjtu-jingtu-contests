@@ -160,57 +160,58 @@
         `<span style="--word-size:${14+9*k.n/words[0].n}px">${escape(k.word)}<sup>${k.n}</sup></span>`).join('')}</div></section>`;
   }
 
-  const radarLabels=['课程广度','算法侧重','工程侧重','团队协作','获奖稀缺度'];
+  const radarLabels=['算法与逻辑深度','工程与代码量','数据与AI能力','硬件与底层控制','创意与产品设计','文档与答辩展示'];
+  const demandBase={算法编程:[90,50,25,15,35,45],数据智能:[70,65,90,25,60,70],硬件系统:[50,85,50,90,60,70],工程开发:[60,90,50,50,75,75],网络安全:[85,75,40,45,45,65]};
+  const demandTerms=[/算法|数据结构|离散|复杂度/,/软件|编程|系统|工程|开发/,/机器学习|人工智能|数据挖掘|深度学习|统计/,/嵌入式|电路|硬件|控制|组成|体系结构/,/交互|产品|创意|设计|创新/,/文档|论文|报告|答辩|展示/];
   function axes(c) {
-    return [Math.min(5,c.courses.length), c.category==='算法编程'?5:['数据智能','网络安全'].includes(c.category)?4:2,
-      ['硬件系统','工程开发'].includes(c.category)?5:c.category==='数据智能'?3:2,c.teamFormat.includes('团队')?4:1,awardScore(c)];
+    const base=demandBase[c.category]||[50,50,50,50,50,50];
+    const courses=c.courses||[], text=[c.summary,c.eligibility,c.deliveryMode].join(' ');
+    return base.map((n,i)=>Math.min(100,n+Math.min(10,courses.filter(t=>demandTerms[i].test(t)).length*3)+(demandTerms[i].test(text)?2:0)));
   }
   function radar(contests) {
-    const center=[200,153], radius=102;
-    const point=(i,v)=>{const a=i*Math.PI*2/5-Math.PI/2; return [center[0]+radius*v/5*Math.cos(a),center[1]+radius*v/5*Math.sin(a)];};
-    const grid=[1,2,3,4,5].map(v=>`<polygon points="${radarLabels.map((_,i)=>point(i,v).join(',')).join(' ')}"/>`).join('');
-    const labels=radarLabels.map((s,i)=>{
-      const [x,y]=point(i,6.4), [a,b]=point(i,5);
-      return `<line x1="200" y1="153" x2="${a}" y2="${b}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+    const cx=320,cy=300,r=205,labelR=240;
+    const point=(i,v,offset=0)=>{const a=i*Math.PI/3-Math.PI/2+offset;return [cx+r*v/100*Math.cos(a),cy+r*v/100*Math.sin(a)];};
+    const grid=[20,40,60,80,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${r*v/100}"/><text x="${cx+6}" y="${cy-r*v/100+14}" class="radar-tick">${v}</text>`).join('');
+    const labels=radarLabels.map((label,i)=>{
+      const angle=i*Math.PI/3-Math.PI/2, left=angle>0 && angle<Math.PI;
+      const mid=angle,half=.235,start=left?mid+half:mid-half,end=left?mid-half:mid+half;
+      const pt=a=>[cx+labelR*Math.cos(a),cy+labelR*Math.sin(a)];const [x,y]=pt(start),[u,v]=pt(end);const [ax,ay]=point(i,100);
+      return `<line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}"/><defs><path id="radar-label-${i}" d="M${x},${y} A${labelR},${labelR} 0 0 ${left?0:1} ${u},${v}"/></defs><text class="radar-axis-label"><textPath href="#radar-label-${i}" startOffset="50%" text-anchor="middle">${label}</textPath></text>`;
     }).join('');
-    const rows=contests.map((c,i)=>({c,v:axes(c),color:colors[i]}));
-    const lines=rows.map(({v,color})=>v.map((n,i)=>{
-      if (n===null) return '';
-      const [x,y]=point(i,n), next=(i+1)%5;
-      let line='';
-      if (v[next]!==null) {
-        const [a,b]=point(next,v[next]);
-        line=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${color}" stroke-width="2.3"/>`;
-      }
-      return line+`<circle cx="${x}" cy="${y}" r="3.8" fill="${color}"/>`;
-    }).join('')).join('');
-    return `<section class="radar-panel"><h3>赛事能力雷达</h3><svg viewBox="0 0 400 290" role="img" aria-label="五项指标对比，分值见下方数据表"><g class="advisor-radar-grid">${grid}${labels}</g>${lines}</svg>
+    const rows=contests.map((c,i)=>({c,v:axes(c),color:colors[i%colors.length],offset:(i-(contests.length-1)/2)*.04}));
+    const shapes=rows.map(({c,v,color,offset},i)=>{
+      const pts=v.map((n,j)=>point(j,n,offset));
+      return `<g><title>${escape(c.name)}：${v.join(' / ')}</title><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="2.3" stroke-linejoin="round"/>${pts.map(([x,y])=>i%2?`<path d="M${x},${y-4.5} l4.5,4.5 -4.5,4.5 -4.5,-4.5 Z" fill="${color}" stroke="white" stroke-width="1"/>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${color}" stroke="white" stroke-width="1"/>`).join('')}</g>`;
+    }).join('');
+    return `<section class="radar-panel"><h3>赛事能力雷达</h3><p class="advisor-note">六个维度 · 百分制参考分，数值越高代表该方向要求越强</p><svg viewBox="0 0 640 600" role="img" aria-label="六维赛事能力对比，具体数值与方法见下方"><g class="radar-grid-new">${grid}${labels}</g>${shapes}</svg>
       <div class="radar-legend">${rows.map(({c,color})=>`<span><i style="background:${color}"></i>${escape(c.name)}</span>`).join('')}</div>
-      <details><summary>查看雷达数据与计算方法</summary><div class="advisor-table-wrap"><table><thead><tr><th scope="col">赛事</th>${radarLabels.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(({c,v})=>`<tr><th scope="row">${escape(c.name)}</th>${v.map(n=>`<td>${n??'资料不足'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="advisor-note">课程广度按关联课程门数计，最高 5 分。算法侧重按算法方向 5 分、数据和安全方向 4 分、其余 2 分计算。工程侧重按工程和硬件方向 5 分、数据方向 3 分、其余 2 分计算。团队赛 4 分，个人赛 1 分。</p>
-      <p class="advisor-note">${awardScale} 缺少同口径数据时图中留空。</p></details></section>`;
+      <details><summary>查看雷达数据与计算方法</summary><div class="advisor-table-wrap"><table><thead><tr><th>赛事</th>${radarLabels.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map(({c,v})=>`<tr><th>${escape(c.name)}</th>${v.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="advisor-note">本站按赛事方向设定六维基础分，再依据关联课程及简介关键词，每门相关课程加3分（最多10分），简介命中加2分，上限100分。属于选赛参考估计，不是组委会评分或实测难度。</p><div class="advisor-table-wrap"><table><thead><tr><th>方向基础分</th>${radarLabels.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${Object.entries(demandBase).map(([cat,v])=>`<tr><th>${cat}</th>${v.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="advisor-note">关键词依次为：算法/数据结构/离散/复杂度；软件/编程/系统/工程/开发；机器学习/人工智能/数据挖掘/深度学习/统计；嵌入式/电路/硬件/控制/组成/体系结构；交互/产品/创意/设计/创新；文档/论文/报告/答辩/展示。</p></details>
+      <p class="advisor-note">折线按赛事顺序轻微错开角度，半径与数据保持一致；填色表示各维度参考轮廓。</p></section>`;
   }
 
   function mountAwards(host) {
     const records=db.awards||[], years=[...new Set(records.map(r=>r.year))].sort((a,b)=>b-a);
-    host.innerHTML=`<h3>交大历年全国竞赛成绩</h3><p class="advisor-note">收录 ${records.length} 条公开记录，按年份查看赛事、赛道及团队。</p>
+    host.innerHTML=`<h3>交大历年全国竞赛成绩</h3><p class="advisor-note">收录 ${records.length} 条可核实公开记录，按年份查看赛事、赛道及团队。各条仅覆盖指定报道或名单，不代表全校完整获奖总数。重点核对 2023—2026 年，保留 2021 年历史资料。ICPC按赛季起始年归档。</p>
       <label class="advisor-year">统计年份 <select id="awardYear">${years.map(y=>`<option>${y}</option>`).join('')}</select></label><div class="rose-layout"></div>`;
     const select=host.querySelector('select'), chart=host.querySelector('.rose-layout');
     const catalogIds=new Set(window.CONTEST_DATA.contests.map(c=>c.id));
     function draw() {
       const items=records.filter(r=>r.year===Number(select.value));
       if (!items.length) {chart.textContent='该年度暂无公开记录。';return;}
-      const size=items.length,max=Math.max(1,...items.map(r=>r.count));
-      const sectors=items.map((r,i)=>{
-        if (!r.count) return '';
-        const a=i*2*Math.PI/size-Math.PI/2, b=(i+1)*2*Math.PI/size-Math.PI/2-.02, radius=104*Math.sqrt(r.count/max);
-        const pt=t=>[122+radius*Math.cos(t),122+radius*Math.sin(t)].join(',');
-        return `<path d="M122,122 L${pt(a)} A${radius},${radius} 0 ${b-a>Math.PI?1:0} 1 ${pt(b)} Z" fill="${colors[i%colors.length]}"><title>${escape(r.name)} · ${r.count} ${escape(r.unit)}</title></path>`;
+      const groups=[...items.reduce((map,r)=>{const g=map.get(r.contestId)||{id:r.contestId,name:r.contestId==='icpc'?'ICPC（跨站队次）':r.name,count:0};g.count+=r.count;map.set(r.contestId,g);return map;},new Map()).values()];
+      const total=groups.reduce((n,g)=>n+g.count,0), palette=['#9d273e','#39757c','#b17d39','#77628d','#bc7763','#557a9c','#7e8a52','#c45b77','#668a82'];
+      let start=-Math.PI/2;
+      const sectors=groups.map((g,i)=>{
+        const sweep=g.count/total*Math.PI*2,end=start+sweep,gap=Math.min(.025,sweep*.14),a=start+gap/2,b=end-gap/2;
+        const pt=(r,t)=>[130+r*Math.cos(t),130+r*Math.sin(t)].join(',');
+        const d=groups.length===1?`M130,23 A107,107 0 1 1 129.99,23 L129.99,62 A68,68 0 1 0 130,62 Z`:`M${pt(107,a)} A107,107 0 ${b-a>Math.PI?1:0} 1 ${pt(107,b)} L${pt(68,b)} A68,68 0 ${b-a>Math.PI?1:0} 0 ${pt(68,a)} Z`;
+        start=end;return `<path d="${d}" fill="${palette[i%palette.length]}" class="award-sector"><title>${escape(g.name)}：${g.count} 条，占${(g.count/total*100).toFixed(1)}%</title></path>`;
       }).join('');
-      chart.innerHTML=`<figure><svg viewBox="0 0 244 244" role="img" aria-label="${select.value}年各项赛事的获奖数量，详见文字列表">${sectors}</svg><figcaption>扇区面积表示报道中的奖项数</figcaption></figure>
-        <div>${items.map((r,i)=>`<article class="award-row"><h4><i style="background:${colors[i%colors.length]}"></i>${escape(r.name)} · ${r.count} ${escape(r.unit)}</h4><p>${escape(r.scope)}</p><small>${escape(r.breakdown)}</small> · ${link(r.source,'查看公开来源')}
-          ${r.linkToCatalog && catalogIds.has(r.contestId)?` · <a href="#contest/${encodeURIComponent(r.contestId)}">查看 2026 届赛事</a>`:''}</article>`).join('')}</div>`;
+      chart.innerHTML=`<figure class="awards-donut"><svg viewBox="0 0 260 260" role="img" aria-label="${select.value}年已收录获奖记录构成，非全校总量">${sectors}<text x="130" y="124" text-anchor="middle" class="donut-total">${total}</text><text x="130" y="148" text-anchor="middle" class="donut-caption">已收录获奖记录</text></svg><figcaption>按赛事汇总已收录记录；ICPC含跨站重复队次，不代表全校获奖团队总数。</figcaption><ul class="donut-legend">${groups.map((g,i)=>`<li><i style="background:${palette[i%palette.length]}"></i><span>${escape(g.name)}</span><b>${g.count}</b></li>`).join('')}</ul></figure>
+        <div>${items.map((r,i)=>`<article class="award-row"><h4><i style="background:${palette[groups.findIndex(g=>g.id===r.contestId)%palette.length]}"></i>${escape(r.name)} · ${r.count} ${escape(r.unit)}</h4><p>${escape(r.scope)}</p><small>${escape(r.breakdown)}</small><p class="advisor-note">${escape(r.coverage || '指定来源范围内记录')}</p> · ${link(r.source,'查看公开来源')}
+          ${r.linkToCatalog && catalogIds.has(r.contestId)?` · <a href="#contest/${encodeURIComponent(r.contestId)}">查看赛事目录</a>`:''}</article>`).join('')}</div>`;
     }
     select.addEventListener('change',draw);draw();
     window.JingtuSelects?.refresh();

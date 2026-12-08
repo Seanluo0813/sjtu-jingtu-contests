@@ -84,54 +84,32 @@
 
   // 2. Populate interactive mini Contest Directory card
   function renderDirectoryCard() {
-    const searchInput = document.getElementById('bentoDirSearch');
-    const chipsHost = document.getElementById('bentoDirChips');
-    const listHost = document.getElementById('bentoDirList');
-    const countEl = document.getElementById('bentoDirCount');
-    const footCount = document.getElementById('bentoDirFootCount');
-    if (!chipsHost || !listHost) return;
-
-    const cats = [...new Set(contests.map(c => c.category))];
-    let activeCat = '';
-    let query = '';
-
-    const shortCat = c => ({
-      算法编程: '算法', 数据智能: '数智', 硬件系统: '硬件', 工程开发: '工程', 网络安全: '网安'
-    }[c] || c);
-
-    chipsHost.innerHTML =
-      `<button type="button" class="bento-dir-chip is-active" data-bcat="">全部 ${contests.length}</button>` +
-      cats.map(cat => `<button type="button" class="bento-dir-chip" data-bcat="${esc(cat)}">${esc(shortCat(cat))}</button>`).join('');
-
-    function draw() {
-      const q = query.trim().toLowerCase();
-      const items = contests.filter(c => {
-        if (activeCat && c.category !== activeCat) return false;
-        if (!q) return true;
-        return [c.name, c.category, c.summary, ...(c.courses || [])].join(' ').toLowerCase().includes(q);
-      });
-      if (countEl) countEl.textContent = String(items.length);
-      if (footCount) footCount.textContent = String(contests.length);
-      listHost.innerHTML = items.length ? items.map((c, i) =>
-        `<a class="bento-dir-row${i === 0 ? ' is-first' : ''}" href="#contest/${encodeURIComponent(c.id)}">` +
-          `<span class="bento-dir-num">${String(i + 1).padStart(2, '0')}</span>` +
-          `<span class="bento-dir-info"><strong>${esc(c.name)}</strong>` +
-          `<small>${esc(c.category)} · ${esc(c.teamFormat)} · ${esc(yearLabel(c))}</small></span>` +
-          `<span class="bento-dir-arrow" aria-hidden="true">↗</span></a>`
-      ).join('') : '<p style="padding:20px 10px;color:#9a7e85;font-size:12px;text-align:center;">没有匹配的赛事</p>';
-    }
-
-    chipsHost.addEventListener('click', e => {
-      const btn = e.target.closest('[data-bcat]');
-      if (!btn) return;
-      activeCat = btn.dataset.bcat;
-      for (const b of chipsHost.querySelectorAll('.bento-dir-chip')) {
-        b.classList.toggle('is-active', b === btn);
-      }
-      draw();
+    const card=document.querySelector('.bento-directory');
+    const listHost=document.getElementById('bentoDirList');
+    if (!card || !listHost || !window.JingtuCatalogCard) return;
+    card.querySelector('.bento-dir-search')?.remove();
+    card.querySelector('.bento-dir-chips')?.remove();
+    const viewport=document.createElement('div');viewport.className='catalog-cycle-viewport';
+    viewport.setAttribute('role','region');viewport.setAttribute('aria-label','首页赛事循环滚轮，可上下滚动');viewport.tabIndex=0;
+    listHost.className='contest-list catalog-rows';listHost.replaceWith(viewport);viewport.append(listHost);
+    listHost.innerHTML=contests.map((c,i)=>window.JingtuCatalogCard(c,i)).join('');
+    for (const row of listHost.children) { row.classList.remove('active','is-expanded');row.removeAttribute('aria-current'); }
+    listHost.firstElementChild?.classList.add('is-expanded');
+    listHost.querySelectorAll('.wf-viewing-tag,.wf-saved-pill').forEach(n=>n.remove());
+    listHost.querySelectorAll('[data-catalog-detail]').forEach(b=>{b.innerHTML='查看赛事详情 <span aria-hidden="true">→</span>';});
+    const wheel=window.JingtuMountContestWheel(card);
+    card.addEventListener('click',event=>{
+      const button=event.target.closest('[data-catalog-detail]');
+      if (button) { event.preventDefault();event.stopPropagation();location.hash='#contest/'+encodeURIComponent(button.dataset.catalogDetail);return; }
+      const row=event.target.closest('[data-select],[data-catalog-mirror-id]');
+      if (row) {event.preventDefault();event.stopPropagation();wheel.expandId(row.dataset.select||row.dataset.catalogMirrorId,{center:true});}
     });
-    searchInput?.addEventListener('input', () => { query = searchInput.value; draw(); });
-    draw();
+    viewport.addEventListener('keydown',event=>{
+      if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
+      event.preventDefault();const rows=[...listHost.children];let i=rows.findIndex(r=>r.classList.contains('is-expanded'));
+      i=(i+(event.key==='ArrowDown'?1:-1)+rows.length)%rows.length;wheel.expandId(rows[i].dataset.select,{center:true});
+    });
+    wheel.refresh();window.JingtuHomeWheel=wheel;
   }
 
   // 3. Build beautified 6-petal radial SVG compass

@@ -125,6 +125,7 @@
       `</div></div>` +
     `</div>`;
   }
+  window.JingtuCatalogCard = contestCard;
   function renderList() {
     $('#activeCourse').hidden = !state.course;
     $('#clearCourse').textContent = state.course + ' ×';

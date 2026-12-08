@@ -1,0 +1,29 @@
+/* Resource pills need their own padding after receiving a bordered surface. */
+#sjtuGuide .school-resource-links { gap:12px 16px; align-items:stretch; }
+#sjtuGuide .school-resource-links a {
+  box-sizing:border-box; padding:10px 18px; min-height:44px; max-width:100%;
+  line-height:1.65; border-radius:24px; white-space:normal; overflow-wrap:anywhere;
+}
+#sjtuGuide .school-resource-links img { flex-shrink:0; margin-left:4px; }
+.results-search { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:22px 0 10px; }
+.results-search input { box-sizing:border-box; min-width:0; width:min(100%,420px); padding:12px 16px; border:1px solid var(--border-hairline,#e4c8c2); border-radius:12px; background:var(--surface-card,#fff); color:inherit; font:inherit; }
+.results-list, .coverage-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.result-card, #sjtuGuide .coverage-list article { padding:22px 24px; border:1px solid var(--border-hairline,#e4c8c2); border-radius:20px; background:var(--surface-card,#fff); min-width:0; overflow-wrap:anywhere; }
+.result-card h3, .coverage-list h4 { margin:0 0 12px; line-height:1.55; }
+.result-card p,.coverage-list p { line-height:1.8; }
+.result-card-head { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.result-status { display:inline-block; font-size:12px; padding:4px 10px; border-radius:8px; background:#f4e7e1; color:#7d2935; line-height:1.6; }
+.result-links { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:16px; }
+.result-links a { line-height:1.7; text-underline-offset:4px; }
+.school-coverage,.related-awards { margin-top:40px; }
+.school-coverage > h3,.related-awards > h3 { margin-bottom:12px; }
+#sjtuGuide .award-row { padding:18px 20px; }
+#sjtuGuide .rose-layout figcaption { max-width:260px; line-height:1.65; }
+@media(max-width:760px) {
+ .results-list,.coverage-list { grid-template-columns:minmax(0,1fr); }
+ #sjtuGuide .school-resource-links a { padding:10px 16px; border-radius:18px; }
+ .result-card,#sjtuGuide .coverage-list article { padding:18px; }
+}
+@media(max-width:760px) {
+ #sjtuGuide > .sectionhead,#participation > .sectionhead { padding-left:76px; min-height:44px; }
+}

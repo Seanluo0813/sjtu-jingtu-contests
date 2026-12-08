@@ -495,7 +495,7 @@
     panel.hidden = true;
     if (!state.course) companionCourse = '';
     const title = $('#analysis .charthead h3');
-    title.textContent = state.course ? state.course + ' · 赛事行星图' : '从课程走向赛场';
+    title.textContent = state.course ? state.course + ' · 赛事映射关联图' : '从课程走向赛场';
     let back = document.getElementById('cloudBack');
     if (!back) {
       back = document.createElement('button');
@@ -568,8 +568,8 @@
     const entries = Object.entries(courseCounts).sort((a,b) => b[1] - a[1]);
     const peak = entries[0]?.[1] || 1;
     const noCourses = '<p class="muted">暂无课程关联</p>';
-    cloudViewport.classList.toggle('is-planetary', Boolean(state.course));
-    cloud.classList.toggle('planetary-cloud', Boolean(state.course));
+    cloudViewport.classList.toggle('is-mapping', Boolean(state.course));
+    cloud.classList.toggle('mapping-cloud', Boolean(state.course));
     if (state.course) {
       cloudBackdrop.clear(cloudViewport);
       movingBackdrop = null;
@@ -936,57 +936,53 @@
     }
     fitCloud(words);
   }
-  function layoutPlanetaryCloud(words) {
+  function layoutCourseMapping(words) {
     const width = cloudViewport.clientWidth;
     const mobile = narrowCloud.matches;
     const focus = words.find(word => word.classList.contains('course-focus'));
-    const planets = words.filter(word => word !== focus);
+    const nodes = words.filter(word => word !== focus);
     if (!focus) return;
-    const labelWidth = mobile ? Math.max(76, Math.min(134, width * .34)) : Math.min(190, width * .22);
+    const labelWidth = mobile ? Math.max(76, Math.min(134, width*.34)) : Math.min(210,width*.24);
     for (const word of words) {
       word.style.position = 'absolute';
-      word.style.fontSize = (word === focus ? (mobile ? 17 : 24) : (mobile ? 12.5 : 16)) + 'px';
-      if (word !== focus) word.style.width = labelWidth + 'px';
+      word.style.fontSize = (word === focus ? (mobile ? 17 : 24) : (mobile ? 12.5 : 16))+'px';
+      if (word !== focus) word.style.width = labelWidth+'px';
     }
-    const rx = Math.max(30, (width - labelWidth) / 2 - (mobile ? 10 : 17));
-    const ringAngles = count => count === 1 ? [-Math.PI/2]
-      : count === 2 ? [-Math.PI/4,3*Math.PI/4]
-      : count === 3 ? [-Math.PI/2,Math.PI/6,5*Math.PI/6]
-      : [-3*Math.PI/4,-Math.PI/4,Math.PI/4,3*Math.PI/4];
-    const angles = mobile
-      ? [...ringAngles(Math.min(4,planets.length)),...(planets.length>4 ? (planets.length===7 ? ringAngles(4).slice(0,3) : ringAngles(planets.length-4)) : [])]
-      : planets.map((_,i) => -Math.PI/2+i*2*Math.PI/planets.length);
-    const boxes = planets.map(word => ({w:word.offsetWidth,h:word.offsetHeight}));
-    let ry = mobile ? 180 : 215, innerRy = ry;
-    let positions;
-    // On phones two concentric orbits leave the center clear and keep full names legible.
-    for (let attempt = 0; attempt < 80; attempt++) {
-      innerRy = mobile ? 180+attempt*8 : 215+attempt*14;
-      ry = mobile && planets.length>4 ? innerRy+150+attempt*10 : innerRy;
-      positions = boxes.map((box,i) => {
-        const inner = mobile && planets.length>4 && i<4;
-        const orbitX = inner ? rx*.96 : rx, orbitY = inner ? innerRy : ry;
-        return {...box,x:orbitX*Math.cos(angles[i])-box.w/2,y:orbitY*Math.sin(angles[i])-box.h/2};
-      });
-      const occupied = [{x:-focus.offsetWidth/2,y:-focus.offsetHeight/2,w:focus.offsetWidth,h:focus.offsetHeight},...positions];
-      const gap = mobile ? 12 : 16;
-      const collision = occupied.some((a,i) => occupied.slice(i+1).some(b =>
-        a.x < b.x+b.w+gap && a.x+a.w+gap > b.x && a.y < b.y+b.h+gap && a.y+a.h+gap > b.y));
-      if (!collision) break;
-    }
-    const maxHeight = Math.max(0,...boxes.map(box=>box.h));
-    const height = Math.ceil(2*ry + maxHeight + 64);
-    const cx = width/2, cy = height/2;
-    cloudViewport.style.setProperty('--planet-height',height+'px');
+    const maxHeight = Math.max(0,...nodes.map(word=>word.offsetHeight));
+    const leftCount = Math.ceil(nodes.length/2), rightCount = nodes.length-leftCount;
+    const pitch = mobile ? Math.max(maxHeight+24,focus.offsetHeight/2+maxHeight/2+22) : maxHeight+28;
+    const phoneRows = (count,right) => count===0 ? [] : count===1 ? [right?1:-1] : count===2 ? [-1,1]
+      : count===3 ? (right?[-1,1,2]:[-2,-1,1]) : [-2,-1,1,2];
+    const rows = (count,right) => mobile ? phoneRows(count,right) : Array.from({length:count},(_,i)=>i-(count-1)/2);
+    const leftRows = rows(leftCount,false), rightRows=rows(rightCount,true);
+    const offsets = [...leftRows,...rightRows].map(row=>row*pitch);
+    const extent = Math.max(focus.offsetHeight/2,...offsets.map(y=>Math.abs(y)+maxHeight/2));
+    const height = Math.ceil(Math.max(mobile?430:460,extent*2+76));
+    const cx=width/2, cy=height/2, gutter=mobile?12:30;
+    cloudViewport.style.setProperty('--mapping-height',height+'px');
     Object.assign(cloud.style,{width:width+'px',height:height+'px'});
     Object.assign(focus.style,{left:(cx-focus.offsetWidth/2)+'px',top:(cy-focus.offsetHeight/2)+'px'});
-    planets.forEach((word,i)=>Object.assign(word.style,{left:(cx+positions[i].x)+'px',top:(cy+positions[i].y)+'px'}));
-    cloud.querySelector('.planetary-orbits')?.remove();
-    cloud.insertAdjacentHTML('afterbegin',`<svg class="planetary-orbits" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">
-      <ellipse class="planetary-orbit-halo" cx="${cx}" cy="${cy}" rx="${mobile && planets.length>4 ? rx*.96 : rx*.60}" ry="${mobile && planets.length>4 ? innerRy : ry*.60}"/>
-      <ellipse class="planetary-orbit-main" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>
-      <ellipse class="planetary-orbit-outer" cx="${cx}" cy="${cy}" rx="${rx+12}" ry="${ry+12}"/>
-      ${positions.map((box,i)=>`<circle class="planetary-dot" cx="${cx+box.x+box.w/2}" cy="${cy+box.y+box.h/2}" r="${i%2?3:4}"/>`).join('')}
+    const paths=[];
+    nodes.forEach((word,i)=>{
+      const right=i>=leftCount;
+      const x=right ? width-gutter-word.offsetWidth : gutter;
+      const y=cy+offsets[i];
+      word.dataset.mappingSide=right?'right':'left';
+      Object.assign(word.style,{left:x+'px',top:(y-word.offsetHeight/2)+'px'});
+      const endX=right?x:x+word.offsetWidth;
+      if (mobile) {
+        const startY=cy+(offsets[i]<0?-1:1)*focus.offsetHeight/2;
+        const midY=(startY+y)/2;
+        paths.push(`M ${cx} ${startY} C ${cx} ${midY}, ${endX} ${midY}, ${endX} ${y}`);
+      } else {
+        const startX=cx+(right?1:-1)*focus.offsetWidth/2;
+        const midX=(startX+endX)/2;
+        paths.push(`M ${startX} ${cy} C ${midX} ${cy}, ${midX} ${y}, ${endX} ${y}`);
+      }
+    });
+    cloud.querySelector('.course-mapping-lines')?.remove();
+    cloud.insertAdjacentHTML('afterbegin',`<svg class="course-mapping-lines" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">
+      ${paths.map(path=>`<path d="${path}"/>`).join('')}
     </svg>`);
     fitCloud(words);
   }
@@ -996,7 +992,7 @@
     const centralCourse = state.course || '程序设计';
     words.sort((a,b)=>(b.dataset.course===centralCourse)-(a.dataset.course===centralCourse));
     cloud.classList.remove('cloud-fallback');
-    if (state.course) { layoutPlanetaryCloud(words); return; }
+    if (state.course) { layoutCourseMapping(words); return; }
     cloud.style.removeProperty('width');
     cloud.style.removeProperty('height');
     if (narrowCloud.matches) { layoutNarrowCloud(words); return; }

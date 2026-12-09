@@ -54,7 +54,8 @@
     "inclusionSourceCount": 2,
     "campusPlatformRecordCount": 13,
     "campusPlatformAddedCount": 11,
-    "socialPolicy": "每项最多15条；默认展开3条；优先备赛经验、参赛流程、规则与复盘。来源只显示真实链接，未核实播放量不显示。"
+    "socialPolicy": "每项最多15条；默认展开3条；优先备赛经验、参赛流程、规则与复盘。来源只显示真实链接，未核实播放量不显示。",
+    "ratingPolicy": "五星编辑评估：难度1星入门、2星基础、3星进阶、4星较高、5星挑战；价值综合专业相关性、能力提升与成果积累。"
   },
   "contests": [
     {
@@ -325,7 +326,15 @@
           "catalogNumber": 4,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "算法熟练度、限时解题与训练强度",
+        "valueReason": "算法基础、代码质量与协作解题能力"
+      }
     },
     {
       "id": "nuedc",
@@ -595,7 +604,15 @@
           "catalogNumber": 6,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "smartcar",
@@ -850,7 +867,15 @@
           "catalogNumber": 11,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "robomaster",
@@ -1123,7 +1148,15 @@
           "catalogNumber": 19,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "computer-design",
@@ -1434,7 +1467,15 @@
           "catalogNumber": 25,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "gplt",
@@ -1696,7 +1737,15 @@
           "catalogNumber": 26,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "算法熟练度、限时解题与训练强度",
+        "valueReason": "算法基础、代码质量与协作解题能力"
+      }
     },
     {
       "id": "lanqiao",
@@ -2008,7 +2057,15 @@
           "catalogNumber": 27,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "算法熟练度、限时解题与训练强度",
+        "valueReason": "算法基础、代码质量与协作解题能力"
+      }
     },
     {
       "id": "software-cup",
@@ -2280,7 +2337,15 @@
           "catalogNumber": 38,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "huawei-ict",
@@ -2550,7 +2615,15 @@
           "catalogNumber": 42,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "embedded",
@@ -2828,7 +2901,15 @@
           "catalogNumber": 43,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "baidu-star",
@@ -3114,7 +3195,15 @@
           "catalogNumber": 58,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "算法熟练度、限时解题与训练强度",
+        "valueReason": "算法基础、代码质量与协作解题能力"
+      }
     },
     {
       "id": "system-design",
@@ -3374,7 +3463,15 @@
           "catalogNumber": 63,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "robocup-china",
@@ -3634,7 +3731,15 @@
           "catalogNumber": 37,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "raicom",
@@ -3900,7 +4005,15 @@
           "catalogNumber": 40,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "datang-cup",
@@ -4162,7 +4275,15 @@
           "catalogNumber": 41,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "craic",
@@ -4406,7 +4527,15 @@
           "catalogNumber": 51,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
+      }
     },
     {
       "id": "iscc",
@@ -4604,7 +4733,15 @@
           "catalogNumber": 66,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "安全知识深度、攻防或系统设计能力",
+        "valueReason": "安全技术实践、研究思路与技术报告积累"
+      }
     },
     {
       "id": "global-ai",
@@ -4892,7 +5029,15 @@
           "catalogNumber": 76,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
+      }
     },
     {
       "id": "outsourcing",
@@ -5201,7 +5346,15 @@
           "catalogNumber": 24,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "c4-bigdata",
@@ -5443,7 +5596,15 @@
           "catalogNumber": 26,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
+      }
     },
     {
       "id": "c4-ai",
@@ -5730,6 +5891,14 @@
         "name": "中国高校计算机大赛-人工智能创意赛（昇腾AI创新大赛）",
         "url": "https://scscontest.sjtu.edu.cn/contests/a330b316-6255-48bb-93e0-5f4ec0f01d5a",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
       }
     },
     {
@@ -5990,7 +6159,15 @@
           "catalogNumber": 63,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "cpu26",
@@ -6290,7 +6467,15 @@
           "catalogNumber": 63,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "siemens-cup",
@@ -6448,7 +6633,15 @@
           "catalogNumber": 23,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "ic-innovation",
@@ -6604,7 +6797,15 @@
           "catalogNumber": 31,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "ciscn",
@@ -6788,6 +6989,14 @@
         "name": "关于举办第十九届全国大学生信息安全竞赛（作品赛）暨第三届“长城杯”网数智安全大赛（作品赛）",
         "url": "https://scscontest.sjtu.edu.cn/contests/da577b80-023e-4287-b2cc-ad1081084d7f",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "安全知识深度、攻防或系统设计能力",
+        "valueReason": "安全技术实践、研究思路与技术报告积累"
       }
     },
     {
@@ -6944,7 +7153,15 @@
           "catalogNumber": 19,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "robot-creative",
@@ -7100,7 +7317,15 @@
           "catalogNumber": 49,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "iot",
@@ -7250,7 +7475,15 @@
           "catalogNumber": 65,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
+      }
     },
     {
       "id": "c4-mobile",
@@ -7392,7 +7625,15 @@
           "catalogNumber": 26,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "c4-network",
@@ -7541,7 +7782,15 @@
           "catalogNumber": 26,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
+      }
     },
     {
       "id": "cumcm",
@@ -7839,7 +8088,15 @@
           "catalogNumber": 5,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 4,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
+      }
     },
     {
       "id": "statistical-modeling",
@@ -7996,7 +8253,15 @@
           "catalogNumber": 68,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
+      }
     },
     {
       "id": "innovation-china",
@@ -8147,7 +8412,15 @@
           "catalogNumber": 1,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
+      }
     },
     {
       "id": "challenge-academic",
@@ -8313,7 +8586,15 @@
           "catalogNumber": 2,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
+      }
     },
     {
       "id": "challenge-startup",
@@ -8471,7 +8752,15 @@
           "catalogNumber": 3,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 5,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
+      }
     },
     {
       "id": "chinaus-maker",
@@ -8621,7 +8910,15 @@
           "catalogNumber": 39,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
+      }
     },
     {
       "id": "ican",
@@ -8786,7 +9083,15 @@
           "catalogNumber": 54,
           "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
         }
-      ]
+      ],
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
+      }
     },
     {
       "id": "crypto-contest",
@@ -8982,6 +9287,14 @@
         "name": "第十一届全国密码技术竞赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/9834eb89-13b0-420a-8625-343338ca8199",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "安全知识深度、攻防或系统设计能力",
+        "valueReason": "安全技术实践、研究思路与技术报告积累"
       }
     },
     {
@@ -9143,6 +9456,14 @@
         "name": "第五届“华为杯”无线通信算法大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/f2851759-6e5a-4f3a-907b-43995805e4e3",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "算法熟练度、限时解题与训练强度",
+        "valueReason": "算法基础、代码质量与协作解题能力"
       }
     },
     {
@@ -9306,6 +9627,14 @@
         "name": "快手探索者 LLM-Rec 挑战赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/f3f56b55-2833-468a-9cca-35881c4d7ace",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
       }
     },
     {
@@ -9460,6 +9789,14 @@
         "name": "2026 年第四届全国大学生智能终端仿真  技术大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/ec781396-507c-4f31-82d6-c579f3c5b951",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
       }
     },
     {
@@ -9614,6 +9951,14 @@
         "name": "2026年量化交易研究大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/e73466b5-4219-4f1b-b02a-3e2a93169f29",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
       }
     },
     {
@@ -9768,6 +10113,14 @@
         "name": "AI Agent 金融市场模拟大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/ddac9077-a80d-48bf-bc87-ede96483ac63",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 3,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
       }
     },
     {
@@ -9931,6 +10284,14 @@
         "name": "2026年度中国青年科技创新“揭榜挂帅”擂台赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/ac4d1326-20d1-4b27-b84c-3a91a464e7bd",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 5,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "技术原型、团队组织与材料答辩投入",
+        "valueReason": "技术成果转化、团队协作与项目表达能力"
       }
     },
     {
@@ -10092,6 +10453,14 @@
         "name": "AI+外设存储场景融合大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/ce3396bc-bf06-4167-8785-df5fc20ad80b",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
       }
     },
     {
@@ -10254,6 +10623,14 @@
         "name": "“芯原杯”全国嵌入式软件开发大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/09cc4ef7-fbd1-4f35-8b9e-01c80e73deab",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 4,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "软硬件基础、设备投入与系统联调",
+        "valueReason": "嵌入式开发、系统调试与工程项目积累"
       }
     },
     {
@@ -10422,6 +10799,14 @@
         "name": "2026腾讯广告算法大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/5ddae94d-6c75-43ea-832e-1667f07040ee",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 5,
+        "value": 5,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "数据处理、建模调参与实验投入",
+        "valueReason": "建模实验、模型评估与算法项目积累"
       }
     },
     {
@@ -10583,6 +10968,14 @@
         "name": "第三届“天翼云杯”上海市大学生云计算应用大赛",
         "url": "https://scscontest.sjtu.edu.cn/contests/d718012d-8962-4968-9f7a-085498ad316f",
         "checkedAt": "2026-12-09"
+      },
+      "ratings": {
+        "difficulty": 3,
+        "value": 4,
+        "scale": 5,
+        "basis": "面向交大计算机学院本科生的编辑评估；按技术相关赛道综合评价",
+        "difficultyReason": "项目规模、系统实现与交付投入",
+        "valueReason": "软件开发、系统设计与可展示的项目成果"
       }
     }
   ]

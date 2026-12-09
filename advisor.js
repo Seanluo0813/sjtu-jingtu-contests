@@ -163,9 +163,12 @@
   }
   function detail(c) {
     const x=evidence(c), [job,work]=career[c.category], words=keywords(c);
+    const rating=c.ratings;
+    const stars=(label,score,reason)=>`<article><h4>${label}</h4><div aria-label="${label}：${score}/5星" style="color:#ad7430;font-size:24px;letter-spacing:3px"><span aria-hidden="true">${'★'.repeat(score)}<span style="color:#d9d0c7">${'☆'.repeat(5-score)}</span></span><small style="font-size:13px;letter-spacing:0;margin-left:8px">${score}/5</small></div><p>${escape(reason)}</p></article>`;
+    const ratings=rating?`<section class="detail-section"><h3>赛事评估 <small style="font-size:12px;font-weight:400">编辑评分 · 交大计算机专业视角</small></h3><div class="advisor-grid">${stars('难度系数',rating.difficulty,rating.difficultyReason)}${stars('竞赛价值',rating.value,rating.valueReason)}</div></section>`:'';
     const channels=x.channels?.length ? x.channels.map(ch=>`<p>${link(ch.url,ch.name)}<br><small>${escape(ch.note)}</small></p>`).join('')
       : `<p>${link(db.generalChannel,'交大计算机学院科创赛事平台')} · ${link('https://si.sjtu.edu.cn/home','学生创新中心')}</p>`;
-    return timeline(c)+`<section class="detail-section advisor-section"><h3>交大参赛指南</h3><div class="advisor-grid">
+    return ratings+timeline(c)+`<section class="detail-section advisor-section"><h3>交大参赛指南</h3><div class="advisor-grid">
       <article><h4>${x.channels?.length?'校内渠道与培训':'校内咨询入口'}</h4>${channels}</article>
       <article><h4>2027 届推免政策</h4><p>按毕业届次、奖项等级、团队排序和第一参赛单位核对适用条件。</p>
         ${link(db.schoolPolicy,'科技创新特长生审核通知')} · ${link(db.collegePolicy,'计算机学院办法及附件')}
@@ -345,4 +348,3 @@
   }
   window.JingtuAdvisor={detail,timeline,scheduleSummary,compactTimeline,wheelMeta,radar,mountAwards,mountPreferences,syncCompare,matchesBeginner};
 })();
-

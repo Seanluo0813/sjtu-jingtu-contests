@@ -15,7 +15,13 @@
     link.rel = 'noopener noreferrer';
     const thumbnail = nodes('span',null,'media-thumbnail');
     const image = nodes('img');
-    image.src = item.thumbnail || ('assets/contest-art/' + encodeURIComponent(contestId) + '.webp?v=20261209scope49');
+    const icon = new URL('/favicon.ico',item.url).href;
+    const candidates = [...new Set([item.thumbnail,item.articleImage,item.imageSource,item.sourceIcon,icon].filter(Boolean))];
+    let imageIndex = 0;
+    image.src = candidates[imageIndex];
+    image.addEventListener('error',() => {
+      if (++imageIndex < candidates.length) image.src = candidates[imageIndex];
+    });
     image.alt = '';
     image.width = 216;
     image.height = 140;

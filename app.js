@@ -203,6 +203,10 @@
       <section class="detail-section"><div id="contestCourses"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
       ${window.JingtuAdvisor.detail(c)}
       ${schoolEvidenceMarkup(c)}`;
+    if (c.ratings) {
+      const row=(label,value,reason)=>`<div style="display:flex;align-items:center;gap:10px;min-height:28px" title="${esc(reason)}"><span style="font-size:14px">${label}</span><span role="img" aria-label="${value}/5星" style="position:relative;display:inline-block;color:#d9d0c7;font-size:20px;line-height:1;letter-spacing:2px;white-space:nowrap">★★★★★<span aria-hidden="true" style="position:absolute;inset:0 auto 0 0;width:${value*20}%;overflow:hidden;color:#ad7430">★★★★★</span></span><small>${value}/5</small></div>`;
+      $('#detail .detail-summary').insertAdjacentHTML('afterend',`<div class="contest-inline-ratings" style="margin:10px 0 14px">${row('难度系数',c.ratings.difficulty,c.ratings.difficultyReason)}${row('竞赛价值',c.ratings.value,c.ratings.valueReason)}</div>`);
+    }
     window.JingtuQuestions.mount($('#contestQuestions'),c);
     window.JingtuContestInfo.renderMedia($('#contestMedia'),c);
     window.JingtuContestInfo.mountCourses($('#contestCourses'),c,all,coursePractice);

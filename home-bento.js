@@ -84,6 +84,7 @@
 
   // 2. Populate interactive mini Contest Directory card
   function renderDirectoryCard() {
+    for (const id of ['bentoDirCount','bentoDirFootCount']) { const count=document.getElementById(id);if(count)count.textContent=String(contests.length); }
     const card=document.querySelector('.bento-directory');
     const listHost=document.getElementById('bentoDirList');
     if (!card || !listHost || !window.JingtuCatalogCard) return;
@@ -127,7 +128,7 @@
         desc: '按本科四个年级规划从入门练手到冲刺国赛的阶梯路径。', c1: '#f7e5b7', c2: '#ecd088' },
       { num: '04 / SJTU', title: ['交大参赛', '参考指南'], sub: '校内渠道与获奖', href: '#sjtuGuide',
         desc: '查阅交大校内科创平台、推免政策入口与历年获奖记录。', c1: '#dfd6ee', c2: '#c5b4de' },
-      { num: '05 / COURSE', title: ['课程查询', '赛事关联'], sub: '31 门核心课程', href: '#analysis',
+      { num: '05 / COURSE', title: ['课程查询', '赛事关联'], sub: new Set(contests.flatMap(c=>c.courses)).size+' 门关联课程', href: '#analysis',
         desc: '浏览课程云图、柱图与关联网络，从一门课找到对应赛场。', c1: '#c8eadc', c2: '#9bd2bc' },
       { num: '06 / RESULT', title: ['竞赛成绩', '权威资料'], sub: '榜单与数据导出', href: '#participation',
         desc: '查看 2026 年度全国竞赛成绩发布与官方章程来源清单。', c1: '#f8dac3', c2: '#efbe9a' }

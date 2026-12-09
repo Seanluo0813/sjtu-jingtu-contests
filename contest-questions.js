@@ -54,10 +54,10 @@
 
   function mount(container,contest) {
     if (dialog.open && displayedContest!==contest.id) dialog.close();
-    const rows=questions.get(contest.id) || [];
+    const rows=(questions.get(contest.id) || []).filter(row=>contest.id!=='lanqiao' || !/大学\s*[BC]\s*组|高职|高专|职业院校/.test(row.edition));
     container.replaceChildren(element('h3','赛题与答案'));
     if(!rows.length) {
-      container.append(element('p','尚未核实可公开阅读的本届题面。','question-intro'));
+      container.append(element('p',contest.id==='lanqiao'?'尚未核实适用于交大本科生报名组别（大学A组或对应大学组）的公开题面。':'尚未核实可公开阅读的本届题面。','question-intro'));
       if(contest.officialUrl) container.append(sourceLink('查看赛事官方发布',contest.officialUrl));
       return;
     }

@@ -43,7 +43,7 @@
     const menu = header.querySelector('.nav-directory summary');
     if (menu) menu.classList.toggle('route-parent', page !== 'top' && !header.querySelector('nav > a[aria-current="page"]'));
     const contest = route.id && findContest(route.id);
-    document.title = page === 'top' ? '竞途 · 本科生竞赛导航' : (contest?.name || titles[page]) + ' · 竞途';
+    document.title = page === 'top' ? '竞途 · 上海交通大学计算机学院竞赛导航' : (contest?.name || titles[page]) + ' · 竞途';
   }
   function contestControls(section, id) {
     const value = CSS.escape(id);

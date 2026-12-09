@@ -51,7 +51,10 @@
     "awardCoverageCount": 67,
     "schoolAwardRecordCount": 38,
     "unavailableWebsiteCount": 11,
-    "audiencePolicy": "面向计算机院本科生，不收录仅限高职高专/职业院校的比赛。兼有本科组与高职组的比赛只推荐本科生适用组别，获奖数据不混计。"
+    "audiencePolicy": "面向上海交通大学计算机学院本科生；赛事公开资格、交大当届校内报名流程和计算机学院推免认定分别核实。不收录职业院校专属赛事/赛道，不套用其他高校校内安排。",
+    "targetSchool": "上海交通大学",
+    "targetCollege": "计算机学院",
+    "targetAudience": "上海交通大学计算机学院本科生"
   },
   "contests": [
     {
@@ -354,7 +357,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "nuedc",
@@ -591,7 +603,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "smartcar",
@@ -837,7 +858,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "robomaster",
@@ -1078,7 +1108,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "computer-design",
@@ -1376,7 +1415,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "gplt",
@@ -1607,7 +1655,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "lanqiao",
@@ -1626,7 +1683,7 @@
         4
       ],
       "gradeBasis": "年级为项目学习建议，不是官方资格。",
-      "eligibility": "高校学生按学历和参赛科目分组，由所在院校审核报名。",
+      "eligibility": "上海交通大学本科生按985/211院校限制选择大学A组及以上；设大学组的Web、网络安全、软件测试等技术科目按对应规则报名。",
       "teamFormat": "个人",
       "teamSize": "个人参赛",
       "deliveryMode": "省赛、全国总决赛",
@@ -1684,6 +1741,17 @@
             "本条注明的赛道信息"
           ],
           "accessNote": ""
+        },
+        {
+          "id": "lanqiao-sjtu-group-review",
+          "title": "蓝桥杯官方个人赛组别说明：985/211本科生的组别限制",
+          "url": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+          "accessed": "2026-12-09",
+          "eventYear": null,
+          "type": "official",
+          "supports": [
+            "院校与参赛组别限制；不作为旧届次报名日期依据"
+          ]
         }
       ],
       "officialLink": {
@@ -1889,12 +1957,21 @@
         ]
       },
       "officialUrlCandidate": "https://dasai.lanqiao.cn/",
-      "undergraduateScope": "本科生可参加的赛项；高职、高专及职业院校专属赛道不在本页推荐范围。",
+      "undergraduateScope": "交大本科生适用大学A组及以上或对应大学组；不推荐大学B/C组和职业院校专属组。",
       "excludedDivisions": [
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "上海交通大学本科生须遵守985/211院校分组限制：C/C++、Java、Python等分A/B/C组科目选择大学A组及以上；设大学组的技术科目按对应要求报名。校内审核、指导教师及缴费安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "software-cup",
@@ -2135,7 +2212,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "huawei-ict",
@@ -2374,7 +2460,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "embedded",
@@ -2621,7 +2716,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "baidu-star",
@@ -2874,7 +2978,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "system-design",
@@ -3104,7 +3217,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "robocup-china",
@@ -3335,7 +3457,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "raicom",
@@ -3570,7 +3701,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "datang-cup",
@@ -3800,7 +3940,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "craic",
@@ -4015,7 +4164,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "iscc",
@@ -4191,7 +4349,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "digital-media",
@@ -4443,7 +4610,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "global-ai",
@@ -4700,7 +4876,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "outsourcing",
@@ -4976,7 +5161,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "c4-bigdata",
@@ -5190,7 +5384,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-ai",
@@ -5420,7 +5623,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "compiler26",
@@ -5650,7 +5862,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "cpu26",
@@ -5916,7 +6137,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "siemens-cup",
@@ -6035,7 +6265,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ic-innovation",
@@ -6153,7 +6392,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ciscn",
@@ -6272,7 +6520,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "优先关注计算机学院网络安全、密码与系统安全方向的作品/攻防技术赛项；按当届赛事要求核对资格和学院/学校联络教师，不因全国作品赛名称相同而推定赛道规则一致。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "robocon",
@@ -6390,7 +6647,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "robot-creative",
@@ -6508,7 +6774,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "iot",
@@ -6627,7 +6902,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-mobile",
@@ -6745,7 +7029,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-network",
@@ -6863,7 +7156,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "csp",
@@ -7006,7 +7308,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机能力认证",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "按CCF CSP软件能力认证场次及考点报名；是否设交大考点、校内集中组织及报销等，以交大当次通知为准，不套用其他高校安排。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ccsp",
@@ -7132,7 +7443,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "除交大学籍外，还须满足当届CSP认证成绩等报名条件；本页未核实交大校内名额或统一组织安排，不能仅凭就读交大推定可参赛。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ccpc",
@@ -7250,7 +7570,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "pat",
@@ -7368,7 +7697,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机能力认证",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "software-testing",
@@ -7506,7 +7844,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "computer-games",
@@ -7624,7 +7971,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "bdci",
@@ -7742,7 +8098,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "huawei-codecraft",
@@ -7860,7 +8225,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "shanghai-computer",
@@ -7977,7 +8351,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "仅按上海高校本科生及当届上海赛区规则核对；交大作品推荐、校内报名渠道及截止日尚未核实，不使用其他上海高校的校内通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "teddy",
@@ -8095,7 +8478,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "tianchi",
@@ -8217,7 +8609,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "cross-strait",
@@ -8340,7 +8741,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "matibei",
@@ -8458,7 +8868,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "digital-literacy",
@@ -8580,7 +8999,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "software-innovation",
@@ -8699,7 +9127,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "domestic-software",
@@ -8821,7 +9258,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "computer-ability",
@@ -8939,7 +9385,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "h3c",
@@ -9061,7 +9516,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-embedded",
@@ -9183,7 +9647,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-interaction",
@@ -9302,7 +9775,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "wutong",
@@ -9419,7 +9901,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "zte",
@@ -9539,7 +10030,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "c4-aigc",
@@ -9657,7 +10157,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "asc",
@@ -9784,7 +10293,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ai-safety",
@@ -9906,7 +10424,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机专业竞赛",
-      "professionalPriority": 0
+      "professionalPriority": 0,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "按所列章程核对同校组队、学籍与赛项要求；组队时使用上海交通大学身份，校内审核及名额安排另查交大通知。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "cumcm",
@@ -10172,7 +10699,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "数理建模基础",
-      "professionalPriority": 1
+      "professionalPriority": 1,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大校内平台入口",
+        "note": "先查看交大数学建模培训营对应届次入口，核对组队、校内报名及培训安排；全国/国际赛事截止日与交大校内截止日分开。",
+        "campusUrl": "https://anl.sjtu.edu.cn/mcm/",
+        "campusLabel": "交大数学建模培训营",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。现有学院附件已列明该赛事，具体适用范围见详情政策链接。"
+      }
     },
     {
       "id": "statistical-modeling",
@@ -10290,7 +10826,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "数理建模基础",
-      "professionalPriority": 1
+      "professionalPriority": 1,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "mcm-icm",
@@ -10416,7 +10961,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "数理建模基础",
-      "professionalPriority": 1
+      "professionalPriority": 1,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大校内平台入口",
+        "note": "先查看交大数学建模培训营对应届次入口，核对组队、校内报名及培训安排；全国/国际赛事截止日与交大校内截止日分开。",
+        "campusUrl": "https://anl.sjtu.edu.cn/mcm/",
+        "campusLabel": "交大数学建模培训营",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "shenzhen-cup",
@@ -10537,7 +11091,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "数理建模基础",
-      "professionalPriority": 1
+      "professionalPriority": 1,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "暂停举办",
+        "note": "2026年官方已宣布暂停举办，当前仅供交大学生了解历史建模项目；不显示为可报名赛事。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "innovation-china",
@@ -10655,7 +11218,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "challenge-academic",
@@ -10773,7 +11345,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "challenge-startup",
@@ -10898,7 +11479,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "已有交大公开资料 · 当届报名另核",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "innovation-training",
@@ -11016,7 +11606,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "涉及学校选拔、名额、战队或项目推荐，请先联系学院科创赛事平台或校内负责团队；未核实当届交大报名安排前，不按个人可直接报名处理。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "chinaus-maker",
@@ -11142,7 +11741,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     },
     {
       "id": "ican",
@@ -11262,7 +11870,16 @@
         "仅限高职高专/职业院校的赛道"
       ],
       "professionalFocus": "计算机技术科创",
-      "professionalPriority": 2
+      "professionalPriority": 2,
+      "sjtuParticipation": {
+        "audience": "上海交通大学计算机学院本科生",
+        "status": "交大当届校内安排待核实",
+        "note": "先核对所选届次、赛项的本科生条件，再通过学院科创赛事平台查询校内通知；本项交大当届专项报名安排尚未确认。",
+        "campusUrl": "https://scscontest.sjtu.edu.cn/",
+        "campusLabel": "计算机学院科创赛事平台",
+        "checkedAt": "2026-12-09",
+        "recognitionNote": "是否适用推免加分，须按计算机学院对应毕业届次办法、比赛名称、赛道、奖项与个人排序核对。本页未确认该具体赛项在现有学院附件中的对应条目，不作加分承诺。"
+      }
     }
   ]
 }

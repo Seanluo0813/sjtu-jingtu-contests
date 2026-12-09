@@ -143,7 +143,15 @@
     if (d.layers || d.quotas?.length) records.push(`<article><h4>选拔流程与章程名额</h4><p>${escape(d.layers)}</p>
       ${(d.quotas||[]).map(q=>`<p><strong>${escape(q.label)} · ${percentage(q.numerator/q.denominator)}</strong><br>${escape(q.year)} 年 · ${escape(q.numerator)} / ${escape(q.denominator)} ${escape(q.unit)}<br><small>${escape(q.caveat)}</small></p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
     if (d.school) {
-      const items=d.school.split('；').map(x=>x.replace(/。该站官方名单中交大获奖队次.*$/,'').trim()).filter(Boolean);
+      const parts=d.school.split('；').map(x=>x.replace(/。该站官方名单中交大获奖队次.*$/,'').trim()).filter(Boolean);
+      const items=[];
+      for (const part of parts) {
+        if (/^按赛季起始年归档/.test(part)) {
+          const award=part.split('：').slice(1).join('：').trim();
+          if (award && items.length) items[items.length-1] += '：' + award;
+        } else if (!/^非公告发布年/.test(part)) items.push(part);
+        else if (items.length) items[items.length-1] += '：' + part.split('：').slice(1).join('：').trim();
+      }
       records.push(`<article><h4>交大历年参赛记录</h4><ul class="award-record-list">${items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
     }
     return records.length ? nationalHtml+`<details class="detail-section advisor-section advisor-collapsible"><summary><h3>选拔与获奖记录</h3><span>展开查看</span></summary><div class="advisor-grid">${records.join('')}</div></details>` : nationalHtml;

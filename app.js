@@ -204,8 +204,21 @@
       ${window.JingtuAdvisor.detail(c)}
       ${schoolEvidenceMarkup(c)}`;
     if (c.ratings) {
+      const criteria={
+        '难度系数':'编辑评议：技术与知识门槛35%、解题或系统实现复杂度30%、备赛时间与资源投入20%、竞争及晋级强度15%。1星入门、2星基础、3星进阶、4星较高、5星挑战，支持半星。',
+        '含金量':'编辑综合评价：推免认可40%、就业价值30%、赛事影响力20%、成果积累10%；加权后取最近半星。推免参考学院对应届次政策，就业考察岗位技能和作品展示价值，影响力考察主办方、参赛范围及行业认可。',
+        '推荐指数':'含金量60%＋计算机专业相关性25%＋备赛可行性15%，取最近半星；备赛可行性按6减难度星级计算。面向有相关课程基础的交大计算机学院本科生。'
+      };
       const row=(label,value,reason)=>`<div style="display:flex;align-items:center;gap:10px;min-height:28px" title="${esc(reason)}"><span style="font-size:14px">${label}</span><span role="img" aria-label="${value}/5星" style="position:relative;display:inline-block;color:#d9d0c7;font-size:20px;line-height:1;letter-spacing:2px;white-space:nowrap">★★★★★<span aria-hidden="true" style="position:absolute;inset:0 auto 0 0;width:${value*20}%;overflow:hidden;color:#ad7430">★★★★★</span></span></div>`;
       $('#detail .detail-summary').insertAdjacentHTML('afterend',`<div class="contest-inline-ratings" style="margin:10px 0 14px">${row('难度系数',c.ratings.difficulty,c.ratings.difficultyReason)}${row('含金量',c.ratings.value,c.ratings.valueReason)}</div>`);
+      const host=$('#detail .contest-inline-ratings');
+      host.insertAdjacentHTML('beforeend',row('推荐指数',c.ratings.recommendation,c.ratings.recommendationReason));
+      for (const line of host.children) {
+        const label=line.firstElementChild.textContent;
+        const help=document.createElement('button');help.type='button';help.className='rating-help';help.textContent='?';help.setAttribute('aria-label',label+'评分标准');
+        const tip=document.createElement('span');tip.className='rating-tooltip';tip.textContent=criteria[label]+' 本赛事：'+line.title;
+        help.append(tip);line.firstElementChild.append(' ',help);line.removeAttribute('title');
+      }
     }
     window.JingtuQuestions.mount($('#contestQuestions'),c);
     window.JingtuContestInfo.renderMedia($('#contestMedia'),c);

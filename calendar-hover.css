@@ -1,0 +1,12 @@
+.calendar-time-tooltip {
+ position:fixed;z-index:10000;pointer-events:none;
+ width:max-content;max-width:min(340px,calc(100vw - 24px));box-sizing:border-box;
+ padding:12px 15px;border:1px solid #e4c4b9;border-radius:12px;
+ background:#fffaf5;color:#5b303b;box-shadow:0 8px 30px #67313923;
+ font-size:13px;line-height:1.6;overflow-wrap:anywhere;
+}
+.calendar-time-tooltip strong,.calendar-time-tooltip span,.calendar-time-tooltip b { display:block; }
+.calendar-time-tooltip strong { font-size:13px;font-weight:600; }
+.calendar-time-tooltip span { color:#9c7579;margin-top:3px; }
+.calendar-time-tooltip b { color:#a32636;font-size:14px;font-weight:600;margin-top:2px; }
+#calendar .g-bar:focus-visible { outline:2px solid #a32636;outline-offset:3px; }

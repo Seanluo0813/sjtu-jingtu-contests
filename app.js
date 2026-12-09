@@ -283,8 +283,12 @@
             `<div class="g-track">${state.month ? `<b class="g-mon" style="left:${(state.month-1)/12*100}%"></b>` : ''}` +
             st.map(s => {
               const a = pos(s.start || s.end), b = pos(s.end || s.start);
-              const rangeTxt = s.start && s.end && s.start !== s.end ? `${s.start} 至 ${s.end}` : (s.start || s.end);
-              return `<i class="g-bar k-${s.kind}${a === b ? ' pt' : ''}" style="left:${a}%;width:${Math.max(0, b - a)}%" title="${esc(s.label + ' · ' + rangeTxt)}"></i>`;
+              const rangeTxt = s.start && s.end
+                ? (s.start === s.end ? `日期：${s.start}` : `${s.start} 至 ${s.end}`)
+                : s.kind === 'registration'
+                  ? (s.start ? `开始：${s.start}（截止时间未公布）` : `截止：${s.end}（开始时间未公布）`)
+                  : `日期：${s.start || s.end}`;
+              return `<i class="g-bar k-${s.kind}${a === b ? ' pt' : ''}" style="left:${a}%;width:${Math.max(0, b - a)}%" tabindex="0" role="img" aria-label="${esc(c.name+' · '+s.label+' · '+rangeTxt)}" data-gantt-name="${esc(c.name)}" data-gantt-label="${esc(s.label)}" data-gantt-date="${esc(rangeTxt)}"></i>`;
             }).join('') +
             `</div></div>`
           ).join('') +

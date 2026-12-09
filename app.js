@@ -976,9 +976,11 @@
     const focus = words.find(word => word.classList.contains('course-focus'));
     const nodes = words.filter(word => word !== focus);
     if (!focus) return;
-    const columns = mobile ? 2 : (width >= 900 ? 4 : 3);
-    const cellWidth = (width - (mobile ? 24 : 48)) / columns;
-    const labelWidth = Math.min(mobile ? 150 : 210,cellWidth-20);
+    const centerGap = Math.max(mobile ? 100 : 160,focus.offsetWidth + 36);
+    const sideWidth = (width-centerGap)/2-16;
+    const lanes = sideWidth >= 290 ? 2 : 1;
+    const cellWidth = sideWidth / lanes;
+    const labelWidth = Math.max(64,Math.min(190,cellWidth-18));
     for (const word of words) {
       word.style.position = 'absolute';
       word.style.fontSize = (word === focus ? (mobile ? 17 : 24) : (mobile ? 12.5 : 16))+'px';
@@ -991,10 +993,12 @@
       : Array.from({length:count},(_,i)=>i<Math.floor(count/2)?i-Math.floor(count/2):i-Math.floor(count/2)+1);
     const rows = (count,right) => mobile ? phoneRows(count,right) : Array.from({length:count},(_,i)=>i-(count-1)/2);
     const leftRows = rows(leftCount,false), rightRows=rows(rightCount,true);
-    const rowCount = Math.ceil(nodes.length / columns);
     const offsets = nodes.map((_,i)=>{
-      const row=Math.floor(i/columns), midpoint=Math.ceil(rowCount/2);
-      return (row < midpoint ? row-midpoint : row-midpoint+1)*pitch;
+      const index=i<leftCount?i:i-leftCount;
+      const count=i<leftCount?leftCount:rightCount;
+      const lane=index%lanes;
+      const rows=Math.ceil(count/lanes);
+      return (Math.floor(index/lanes)-(rows-1)/2)*pitch+(lanes>1?(lane?1:-1)*pitch*.16:0);
     });
     const extent = Math.max(focus.offsetHeight/2,...offsets.map(y=>Math.abs(y)+maxHeight/2));
     const height = Math.ceil(Math.max(mobile?430:460,extent*2+76));
@@ -1004,15 +1008,17 @@
     Object.assign(focus.style,{left:(cx-focus.offsetWidth/2)+'px',top:(cy-focus.offsetHeight/2)+'px'});
     const paths=[];
     nodes.forEach((word,i)=>{
-      const column=i%columns;
-      const stagger=(Math.floor(i/columns)%2 ? 6 : -6);
-      const x=(width-cellWidth*columns)/2+column*cellWidth+(cellWidth-word.offsetWidth)/2+stagger;
-      const right=x+word.offsetWidth/2>=cx;
+      const right=i>=leftCount;
+      const index=right?i-leftCount:i;
+      const lane=index%lanes;
+      const stagger=lanes===1?(index%2?8:0):0;
+      const distance=centerGap/2+lane*cellWidth+stagger;
+      const x=right?cx+distance:cx-distance-word.offsetWidth;
       const y=cy+offsets[i];
       word.dataset.mappingSide=right?'right':'left';
       Object.assign(word.style,{left:x+'px',top:(y-word.offsetHeight/2)+'px'});
       const endX=right?x:x+word.offsetWidth;
-      if (mobile) {
+      if (false) {
         const startY=cy+(offsets[i]<0?-1:1)*focus.offsetHeight/2;
         const midY=(startY+y)/2;
         paths.push(`M ${cx} ${startY} C ${cx} ${midY}, ${endX} ${midY}, ${endX} ${y}`);

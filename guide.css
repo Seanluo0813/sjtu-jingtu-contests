@@ -61,7 +61,7 @@ header .directory-menu a:hover,header .directory-menu a:focus { background:#fff0
 /* Each source opens from a single row. Keep its platform on a separate line. */
 .media-card-list { display:grid; gap:7px; }
 .contest-inline-ratings > div > span:first-child { flex:0 0 108px; width:108px; display:inline-flex; align-items:center; justify-content:space-between; }
-.rating-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;border:1px solid #a58e88;border-radius:50%;background:transparent;color:#8c716b;font:12px/1 sans-serif;cursor:help}
+.rating-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;border:0;border-radius:50%;background:transparent;color:#8c716b;font:17px/1 sans-serif;cursor:help}
 .rating-tooltip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:min(340px,70vw);padding:12px 14px;border:1px solid #dfc8be;border-radius:10px;background:#fffaf5;color:#624b48;font:13px/1.7 sans-serif;text-align:left;box-shadow:0 6px 24px #66333320;z-index:50}
 .rating-help:hover .rating-tooltip,.rating-help:focus .rating-tooltip{display:block}
 .award-record-list { margin:0; padding-left:1.2em; display:grid; gap:8px; }

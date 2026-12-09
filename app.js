@@ -215,9 +215,9 @@
       host.insertAdjacentHTML('beforeend',row('推荐指数',c.ratings.recommendation,c.ratings.recommendationReason));
       for (const line of host.children) {
         const label=line.firstElementChild.textContent;
-        const help=document.createElement('button');help.type='button';help.className='rating-help';help.textContent='?';help.setAttribute('aria-label',label+'评分标准');
+        const help=document.createElement('button');help.type='button';help.className='rating-help';help.textContent='ⓘ';help.setAttribute('aria-label',label+'评分标准');
         const tip=document.createElement('span');tip.className='rating-tooltip';tip.textContent=criteria[label]+' 本赛事：'+line.title;
-        help.append(tip);line.firstElementChild.append(' ',help);line.removeAttribute('title');
+        help.append(tip);line.append(help);line.removeAttribute('title');
       }
     }
     window.JingtuQuestions.mount($('#contestQuestions'),c);

@@ -60,6 +60,8 @@ header .directory-menu a:hover,header .directory-menu a:focus { background:#fff0
 .project-course-options button[aria-pressed=true] { color:#861521; background:#fff0ec; border-color:#dcb3ba; }
 /* Each source opens from a single row. Keep its platform on a separate line. */
 .media-card-list { display:grid; gap:7px; }
+.award-record-list { margin:0; padding-left:1.2em; display:grid; gap:8px; }
+.award-record-list li { line-height:1.55; }
 .media-card {
   display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:14px;
   min-width:0; padding:7px 12px 7px 7px; color:var(--ink);

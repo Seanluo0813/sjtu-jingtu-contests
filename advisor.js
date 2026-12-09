@@ -142,7 +142,10 @@
       ${(d.previousRates || []).map(q=>`<p>${escape(q.year)} 年 · ${link(q.numeratorSource || q.source,percentage(q.numerator/q.denominator))}（${q.numerator.toLocaleString('zh-CN')} / ${q.denominator.toLocaleString('zh-CN')} ${escape(q.unit)}）${q.denominatorSource?' · '+link(q.denominatorSource,'参赛统计'):''}<br><small>${escape(q.caveat)}</small></p>`).join('')}</article>`);
     if (d.layers || d.quotas?.length) records.push(`<article><h4>选拔流程与章程名额</h4><p>${escape(d.layers)}</p>
       ${(d.quotas||[]).map(q=>`<p><strong>${escape(q.label)} · ${percentage(q.numerator/q.denominator)}</strong><br>${escape(q.year)} 年 · ${escape(q.numerator)} / ${escape(q.denominator)} ${escape(q.unit)}<br><small>${escape(q.caveat)}</small></p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
-    if (d.school) records.push(`<article><h4>交大历年参赛记录</h4><p>${escape(d.school)}</p>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
+    if (d.school) {
+      const items=d.school.split('；').map(x=>x.replace(/。该站官方名单中交大获奖队次.*$/,'').trim()).filter(Boolean);
+      records.push(`<article><h4>交大历年参赛记录</h4><ul class="award-record-list">${items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
+    }
     return records.length ? nationalHtml+`<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : nationalHtml;
   }
   function keywords(c) {

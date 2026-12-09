@@ -189,6 +189,12 @@ window.CONTEST_DATA = {
       ],
       "socialHighlights": [
         {
+          "title": "刷新历史！他们是“真没睡”——交大 ICPC 参赛记录",
+          "url": "https://www.thepaper.cn/newsDetail_forward_20874645",
+          "platform": "澎湃新闻 · 交大故事",
+          "metric": "比赛经验"
+        },
+        {
           "title": "2026icpc深圳邀请赛金牌区部分滚榜",
           "url": "https://www.bilibili.com/video/BV1pCDkBDEYS/",
           "platform": "哔哩哔哩",

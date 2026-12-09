@@ -192,7 +192,8 @@ window.CONTEST_DATA = {
           "title": "刷新历史！他们是“真没睡”——交大 ICPC 参赛记录",
           "url": "https://www.thepaper.cn/newsDetail_forward_20874645",
           "platform": "澎湃新闻 · 交大故事",
-          "metric": "比赛经验"
+          "metric": "比赛经验",
+          "thumbnail": "https://image.thepaper.cn/depository/image/226/792/943.jpg"
         },
         {
           "title": "2026icpc深圳邀请赛金牌区部分滚榜",
@@ -487,7 +488,8 @@ window.CONTEST_DATA = {
           "metric": "阅读",
           "count": 17978,
           "coverIndex": 1,
-          "imageSource": "https://profile-avatar.csdnimg.cn/3d07aed4b86f4322a788ab5f665a1bd0_qq_44897194.jpg!1"
+          "imageSource": "https://profile-avatar.csdnimg.cn/3d07aed4b86f4322a788ab5f665a1bd0_qq_44897194.jpg!1",
+          "thumbnail": "https://img-bss.csdnimg.cn/202112131616291007.png"
         },
         {
           "title": "【全国大学生电子设计竞赛 】2022 年TI 杯模拟电子系统设计邀请赛",

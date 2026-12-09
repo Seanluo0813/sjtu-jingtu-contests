@@ -164,7 +164,7 @@
   function detail(c) {
     const x=evidence(c), [job,work]=career[c.category], words=keywords(c);
     const rating=c.ratings;
-    const stars=(label,score,reason)=>`<article><h4>${label}</h4><div aria-label="${label}：${score}/5星" style="color:#ad7430;font-size:24px;letter-spacing:3px"><span aria-hidden="true">${'★'.repeat(score)}<span style="color:#d9d0c7">${'☆'.repeat(5-score)}</span></span><small style="font-size:13px;letter-spacing:0;margin-left:8px">${score}/5</small></div><p>${escape(reason)}</p></article>`;
+    const stars=(label,score,reason)=>`<article><h4>${label}</h4><div aria-label="${label}：${score}/5星" style="color:#ad7430;font-size:24px;letter-spacing:3px"><span aria-hidden="true" style="position:relative;display:inline-block;white-space:nowrap;color:#d9d0c7">★★★★★<span style="position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;width:${score*20}%;color:#ad7430">★★★★★</span></span><small style="font-size:13px;letter-spacing:0;margin-left:8px">${score}/5</small></div><p>${escape(reason)}</p></article>`;
     const ratings=rating?`<section class="detail-section"><h3>赛事评估 <small style="font-size:12px;font-weight:400">编辑评分 · 交大计算机专业视角</small></h3><div class="advisor-grid">${stars('难度系数',rating.difficulty,rating.difficultyReason)}${stars('竞赛价值',rating.value,rating.valueReason)}</div></section>`:'';
     const channels=x.channels?.length ? x.channels.map(ch=>`<p>${link(ch.url,ch.name)}<br><small>${escape(ch.note)}</small></p>`).join('')
       : `<p>${link(db.generalChannel,'交大计算机学院科创赛事平台')} · ${link('https://si.sjtu.edu.cn/home','学生创新中心')}</p>`;

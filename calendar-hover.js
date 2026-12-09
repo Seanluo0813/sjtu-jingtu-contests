@@ -61,3 +61,4 @@
   window.addEventListener('resize', hide);
   window.addEventListener('hashchange', hide);
 })();
+

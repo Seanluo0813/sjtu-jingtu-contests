@@ -98,3 +98,4 @@
   window.addEventListener('hashchange', () => setTimeout(syncActive, 20));
   syncActive();
 })();
+

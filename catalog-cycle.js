@@ -514,3 +514,4 @@
   window.JingtuMountContestWheel = mount;
   window.JingtuContestList = mount(document.getElementById('contestList'));
 })();
+

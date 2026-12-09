@@ -215,3 +215,4 @@ body:not([data-active-page="top"]) .compare-tray {
 @media (prefers-reduced-motion: reduce) {
   .jt-sidebar { transition: none; }
 }
+

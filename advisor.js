@@ -334,3 +334,4 @@
   }
   window.JingtuAdvisor={detail,timeline,scheduleSummary,compactTimeline,wheelMeta,radar,mountAwards,mountPreferences,syncCompare,matchesBeginner};
 })();
+

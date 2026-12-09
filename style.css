@@ -337,3 +337,4 @@ header nav a{color:#573a45}
 #planning{padding:30px 0}#planning .coursebox{margin:24px 0;padding:28px}#planning p{font-size:14px;color:#765563}.grade-tabs{display:flex;gap:12px}.grade-tabs button{padding:12px 24px}.grade-tabs [aria-pressed=true]{background:#b7192b;color:#fff}.route-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.route-cards article{padding:18px;border:1px solid #ecd6cb;border-radius:12px}.saved-row{display:flex;justify-content:space-between;gap:15px;padding:12px;border-bottom:1px solid #ecd6cb}#courseCloud{background:none}.detail-heading{position:relative}.detail-heading:before{content:'CONTEST';position:absolute;right:0;top:0;font-size:70px;font-weight:800;opacity:.035;pointer-events:none}
 
 .auto-scroll-toggle{margin:8px 12px;padding:8px;border-radius:8px;font-size:13px;background:#fff8f4;color:#8b3344}
+

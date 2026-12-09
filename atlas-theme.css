@@ -77,3 +77,4 @@ header nav {font-size:14px;gap:clamp(16px,2.5vw,38px);}
 .school-resource-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 20px; }
 .school-resource-links a { display:inline-flex; align-items:center; gap:5px; color:var(--red-deep); font-weight:650; }
 .school-resource-links img { width:13px; height:13px; }
+

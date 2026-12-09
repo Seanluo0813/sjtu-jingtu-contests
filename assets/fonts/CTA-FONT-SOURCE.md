@@ -7,3 +7,4 @@
 - 建议CSS：`font-family:"Jingtu Rounded CTA",sans-serif; font-weight:500; font-synthesis:none;`。使用真实Medium保障小字号笔画清晰。按钮文案扩展时需重新子集或回退。
 - WOFF2：3,868字节；SHA-256 `0a47c25954f9e1acd604d802ef13380594f4928f16fae7d6243843d64015405c`。
 - 原TTF SHA-256：`b2ec1727fbc04b70255db6cb71be0eca3b7a7167ef11655059c5576cc920143f`。下载与核验日期：2026-11-05。
+

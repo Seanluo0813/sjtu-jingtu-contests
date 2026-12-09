@@ -42,3 +42,4 @@
 #courseCloud.mapping-cloud button[data-mapping-side="left"]::before { left:auto;right:-5px; }
 
 .mapping-pager{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;color:#834149;font-size:13px}.mapping-pager button{border:1px solid #dcbcb2;background:#fff9f3;border-radius:18px;padding:8px 16px;color:inherit}.mapping-pager button:disabled{opacity:.35;cursor:default}.official-unavailable:disabled{opacity:.7;cursor:default}
+

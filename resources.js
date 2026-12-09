@@ -84,3 +84,4 @@
 
   window.JingtuResources = {mount};
 })();
+

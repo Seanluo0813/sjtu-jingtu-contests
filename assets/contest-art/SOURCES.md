@@ -5,3 +5,4 @@
 使用内置image_gen生成，均为赛事相关学科的主题插画，不是赛事官方照片。原提示词见prompts.json，新42项提示词见recheck-prompts.json。生成后经Pillow统一为1200×800 WebP以控制网页体积。
 
 圆体字体来源及许可位于../fonts/CLOUD-FONT-SOURCE.md。
+

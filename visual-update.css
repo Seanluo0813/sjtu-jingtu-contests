@@ -84,3 +84,4 @@
  html:has(body[data-active-page="top"]),body[data-active-page="top"],body[data-active-page="top"] #mainView {height:auto;overflow:auto;}
  .home-bento {height:auto;min-height:100dvh;grid-template-rows:300px 540px;}
 }
+

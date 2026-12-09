@@ -62,6 +62,12 @@ header .directory-menu a:hover,header .directory-menu a:focus { background:#fff0
 .media-card-list { display:grid; gap:7px; }
 .award-record-list { margin:0; padding-left:1.2em; display:grid; gap:8px; }
 .award-record-list li { line-height:1.55; }
+.advisor-collapsible > summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; list-style:none; }
+.advisor-collapsible > summary::-webkit-details-marker { display:none; }
+.advisor-collapsible > summary h3 { margin:0; }
+.advisor-collapsible > summary span { color:var(--red-deep); font-size:13px; }
+.advisor-collapsible[open] > summary span { font-size:0; }
+.advisor-collapsible[open] > summary span::after { content:'收起'; font-size:13px; }
 .media-card {
   display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:14px;
   min-width:0; padding:7px 12px 7px 7px; color:var(--ink);

@@ -203,7 +203,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 381909,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/e15c9c676a33f3d0b98d5d541c7b1082dfe69219.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/e15c9c676a33f3d0b98d5d541c7b1082dfe69219.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/e15c9c676a33f3d0b98d5d541c7b1082dfe69219.jpg"
         },
         {
           "title": "算法竞赛从了解入坑到快速放弃指南",
@@ -223,7 +224,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 217315,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/af69542a83aaf2a16f1cf2ee6b95ae8ce909febc.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/af69542a83aaf2a16f1cf2ee6b95ae8ce909febc.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/af69542a83aaf2a16f1cf2ee6b95ae8ce909febc.jpg"
         },
         {
           "title": "你的ACM生涯有没有经历过一段很低谷的时候？",
@@ -243,7 +245,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 79300,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/de7f5adde0f7eb571fe07cad2debf1bd0b1d2878.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/de7f5adde0f7eb571fe07cad2debf1bd0b1d2878.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/de7f5adde0f7eb571fe07cad2debf1bd0b1d2878.jpg"
         },
         {
           "title": "在 2022 年，学习算法竞赛 for OI / ICPC",
@@ -263,7 +266,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 61681,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/avsas_i181015ws15sc7s9cygmi72v4r89pk40_0016.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/avsas_i181015ws15sc7s9cygmi72v4r89pk40_0016.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/avsas_i181015ws15sc7s9cygmi72v4r89pk40_0016.jpg"
         },
         {
           "title": "如何评价ACM ICPC World Final 2018？",
@@ -283,7 +287,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 47177,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/8044b8343f874f33b9956b2e03ac3362c8d4cf1c.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/8044b8343f874f33b9956b2e03ac3362c8d4cf1c.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/8044b8343f874f33b9956b2e03ac3362c8d4cf1c.jpg"
         },
         {
           "title": "如何评价ACM ICPC World Final 2018？",
@@ -303,7 +308,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 44050,
           "coverIndex": 10,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f2b04b3a2715081691a44324b09910c6aada5f40.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/f2b04b3a2715081691a44324b09910c6aada5f40.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/f2b04b3a2715081691a44324b09910c6aada5f40.jpg"
         },
         {
           "title": "获得ACM ICPC Regional银牌是一种什么样的体验？",
@@ -478,7 +484,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 407063,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/dc663ddbb3697d02f094885d24f8787ea0e05a90.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/dc663ddbb3697d02f094885d24f8787ea0e05a90.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/dc663ddbb3697d02f094885d24f8787ea0e05a90.jpg"
         },
         {
           "title": "【2020年“TI杯”模拟电子系统设计专题邀请赛回顾——D题：目标跟踪系统（全国二等奖）】",
@@ -499,7 +506,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 15008,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d597aa1e1e56b90f0f92d59d9f4781d3487f9c2a.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/d597aa1e1e56b90f0f92d59d9f4781d3487f9c2a.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/d597aa1e1e56b90f0f92d59d9f4781d3487f9c2a.jpg"
         },
         {
           "title": "2022年全国大学生电子设计竞赛—TI杯模拟电子系统设计专题邀请赛X题",
@@ -519,7 +527,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7286,
           "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/74b7576debb7c6c639f79fc7228f8de9212be3aa.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/74b7576debb7c6c639f79fc7228f8de9212be3aa.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/74b7576debb7c6c639f79fc7228f8de9212be3aa.jpg"
         },
         {
           "title": "2026全国大学生电子设计竞赛·TI杯模拟电子系统设计专题赛完美收官！",
@@ -529,7 +538,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5277,
           "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/a0e85e79430c8f3ecbc4c84482cbcf3d24ef39e9.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/a0e85e79430c8f3ecbc4c84482cbcf3d24ef39e9.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/a0e85e79430c8f3ecbc4c84482cbcf3d24ef39e9.jpg"
         },
         {
           "title": "2022年TI杯全国大学生电子设计竞赛模拟电子系统设计专题邀请赛完美收官",
@@ -539,7 +549,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 4719,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f1e5604020aff8775f44089894d896a2a25a362b.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/f1e5604020aff8775f44089894d896a2a25a362b.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/f1e5604020aff8775f44089894d896a2a25a362b.jpg"
         },
         {
           "title": "2024年TI电赛赛题解析 | 全国大学生电子设计竞赛赛区赛及模拟电子系统设计专题赛(TI杯) 赛题解析与技术交流研讨会 | 视频转载至电赛论坛仅限学习用途",
@@ -549,7 +560,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3751,
           "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f3d94f3f8426e61190629e51ee774fc60d9c665c.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/f3d94f3f8426e61190629e51ee774fc60d9c665c.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/f3d94f3f8426e61190629e51ee774fc60d9c665c.jpg"
         },
         {
           "title": "2022年全国大学生电子设计竞赛英特尔杯嵌入式系统设计专题邀请赛参赛作品",
@@ -559,7 +571,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3259,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/be2cf1ab9e15f166b8aeaf3500538b8a4a264d4e.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/be2cf1ab9e15f166b8aeaf3500538b8a4a264d4e.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/be2cf1ab9e15f166b8aeaf3500538b8a4a264d4e.jpg"
         }
       ],
       "competitionDates": [
@@ -739,7 +752,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1163460,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/0b31aae2b888b7c8b70672e1504b5951cc467a99.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/0b31aae2b888b7c8b70672e1504b5951cc467a99.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/0b31aae2b888b7c8b70672e1504b5951cc467a99.jpg"
         },
         {
           "title": "如何评价恩智浦杯（原飞思卡尔杯）全国大学生智能车竞赛？",
@@ -769,7 +783,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 524992,
           "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/f74dd31088ed754074ca961819da1c97eb4a24b8.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/f74dd31088ed754074ca961819da1c97eb4a24b8.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/f74dd31088ed754074ca961819da1c97eb4a24b8.jpg"
         },
         {
           "title": "第二十届全国大学生智能汽车竞赛 视觉组比赛细则",
@@ -789,7 +804,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 418834,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/60fb7b77269dceb523a86ec2bdd67abb43179f89.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/60fb7b77269dceb523a86ec2bdd67abb43179f89.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/60fb7b77269dceb523a86ec2bdd67abb43179f89.jpg"
         },
         {
           "title": "全国大学生智能车山东赛区电磁组第一名",
@@ -799,7 +815,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 360828,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/575b69f61b6e05790be548e46729dbc913d29419.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/575b69f61b6e05790be548e46729dbc913d29419.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/575b69f61b6e05790be548e46729dbc913d29419.jpg"
         },
         {
           "title": "大学生智能车竞赛PK现场 “哇”声一片，果然好厉害。",
@@ -809,7 +826,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 239599,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/ee450faa58fc4ee3da7011fa5324dce7dee627de.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/ee450faa58fc4ee3da7011fa5324dce7dee627de.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/ee450faa58fc4ee3da7011fa5324dce7dee627de.jpg"
         },
         {
           "title": "直击现场！哈工大学子在第十九届全国大学生智能汽车竞赛中获7项全国一等奖，一等奖数量并列全国高校第一。",
@@ -819,7 +837,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 172019,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/bec4d7f53735acf7e389dc275c13b11623d4e582.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/bec4d7f53735acf7e389dc275c13b11623d4e582.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/bec4d7f53735acf7e389dc275c13b11623d4e582.jpg"
         },
         {
           "title": "【高能时刻】冠军队伍跑多快？翻车多生猛？第十四届全国大学生“恩智浦杯” 智能汽车竞赛总决赛",
@@ -829,7 +848,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 28532,
           "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/99aedb7149351af7156a7c63f84aef5b93e9b97e.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/99aedb7149351af7156a7c63f84aef5b93e9b97e.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/99aedb7149351af7156a7c63f84aef5b93e9b97e.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -1006,7 +1026,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 458999,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0f79c19bd88414ea30955080f43aef699900d5cc.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/0f79c19bd88414ea30955080f43aef699900d5cc.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/0f79c19bd88414ea30955080f43aef699900d5cc.png"
         },
         {
           "title": "Robomaster机甲大师赛的奖状含金量高吗？",
@@ -1036,7 +1057,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 455512,
           "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/b227ecb13b10d3ad73d32cdac3a7324b907c0f66.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/b227ecb13b10d3ad73d32cdac3a7324b907c0f66.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/b227ecb13b10d3ad73d32cdac3a7324b907c0f66.jpg"
         },
         {
           "title": "01Robomaster超级对抗赛规则",
@@ -1056,7 +1078,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 390682,
           "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/20a87328bdda5f7459334e8d0ed5107ddeacd510.png"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/20a87328bdda5f7459334e8d0ed5107ddeacd510.png",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/20a87328bdda5f7459334e8d0ed5107ddeacd510.png"
         },
         {
           "title": "第11场 南京航空航天大学 长空御风 战队 vs  国防科技大学 军临 战队 RoboMaster 2024 超级对抗赛 南部赛区",
@@ -1066,7 +1089,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 262283,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/54cf094e69ac81275333347fdd50faf5139e8b16.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/54cf094e69ac81275333347fdd50faf5139e8b16.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/54cf094e69ac81275333347fdd50faf5139e8b16.jpg"
         },
         {
           "title": "第50场 国防科技大学 军临 战队 vs  桂林电子科技大学 Evolution 战队 RoboMaster 2024 超级对抗赛 南部赛区",
@@ -1076,7 +1100,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 229101,
           "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/962f9a0c31996fff9f049500bb1d3e97acb81295.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/962f9a0c31996fff9f049500bb1d3e97acb81295.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/962f9a0c31996fff9f049500bb1d3e97acb81295.jpg"
         },
         {
           "title": "RMUC 2024 机甲大师超级对抗赛 · 规则视频",
@@ -1086,7 +1111,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 181723,
           "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/c21a43bb21d0e506023b00b00f40a143eabd6c1a.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/c21a43bb21d0e506023b00b00f40a143eabd6c1a.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/c21a43bb21d0e506023b00b00f40a143eabd6c1a.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -1270,7 +1296,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 231529,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/85ef23192263b82b2109f47566e220d425543531.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/85ef23192263b82b2109f47566e220d425543531.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/85ef23192263b82b2109f47566e220d425543531.jpg"
         },
         {
           "title": "大家怎么看中国大学生计算机设计大赛？",
@@ -1300,7 +1327,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 186638,
           "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/9a23f94b69c35712013dd120c84a58dbe6aa3ac0.png"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/9a23f94b69c35712013dd120c84a58dbe6aa3ac0.png",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/9a23f94b69c35712013dd120c84a58dbe6aa3ac0.png"
         },
         {
           "title": "大家怎么看中国大学生计算机设计大赛？",
@@ -1330,7 +1358,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 82715,
           "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6709e14010ea8d5db4a4a9b5b8701324d96c7640.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/6709e14010ea8d5db4a4a9b5b8701324d96c7640.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/6709e14010ea8d5db4a4a9b5b8701324d96c7640.jpg"
         },
         {
           "title": "大家怎么看中国大学生计算机设计大赛？",
@@ -1360,7 +1389,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 66021,
           "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1d1a1a44ec5556cf71df490bb4306e270f20a794.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/1d1a1a44ec5556cf71df490bb4306e270f20a794.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/1d1a1a44ec5556cf71df490bb4306e270f20a794.jpg"
         },
         {
           "title": "中国大学生计算机设计大赛—软件应用与开发赛道—赛后感想",
@@ -1380,7 +1410,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 64765,
           "coverIndex": 11,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/11c2c17a387719e201d5abfa8f2b023fa5aae6da.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/11c2c17a387719e201d5abfa8f2b023fa5aae6da.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/11c2c17a387719e201d5abfa8f2b023fa5aae6da.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -1547,7 +1578,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 34393,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2fa07620d98688bff1213b0e1f2e4b68a1fa5351.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/2fa07620d98688bff1213b0e1f2e4b68a1fa5351.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/2fa07620d98688bff1213b0e1f2e4b68a1fa5351.png"
         },
         {
           "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
@@ -1567,7 +1599,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16355,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/3761ec47351a9de7cafd0c029b8e3dbd6829e00c.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/3761ec47351a9de7cafd0c029b8e3dbd6829e00c.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/3761ec47351a9de7cafd0c029b8e3dbd6829e00c.png"
         },
         {
           "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
@@ -1587,7 +1620,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16329,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/beb06a3e80ae521f74518251d9a2ab263d9d546b.png"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/beb06a3e80ae521f74518251d9a2ab263d9d546b.png",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/beb06a3e80ae521f74518251d9a2ab263d9d546b.png"
         },
         {
           "title": "如何评价第七届 CCCC 团体程序设计天梯赛？",
@@ -1607,7 +1641,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 12577,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/cbe190d4e50c40231d9d5735ba32edc5b00c99ee.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/cbe190d4e50c40231d9d5735ba32edc5b00c99ee.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/cbe190d4e50c40231d9d5735ba32edc5b00c99ee.jpg"
         },
         {
           "title": "团体程序设计天梯赛——部分题目讲解——Part1",
@@ -1617,7 +1652,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 8327,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/7c5cbf3588acb48be918d8b516a15365da495477.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/7c5cbf3588acb48be918d8b516a15365da495477.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/7c5cbf3588acb48be918d8b516a15365da495477.png"
         },
         {
           "title": "2025年团体程序设计天梯赛——总决赛题解",
@@ -1627,7 +1663,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 8033,
           "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/2ab08919d333e7c6ec712eef19ca9ff90178cca9.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/2ab08919d333e7c6ec712eef19ca9ff90178cca9.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/2ab08919d333e7c6ec712eef19ca9ff90178cca9.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -1811,7 +1848,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 431538,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/83afa1972ba052b9b9a54ad906a225ed0a5d966d.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/83afa1972ba052b9b9a54ad906a225ed0a5d966d.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/83afa1972ba052b9b9a54ad906a225ed0a5d966d.jpg"
         },
         {
           "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
@@ -1841,7 +1879,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 221355,
           "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f832158ce8a91aea254dffb23bc3f59e4dd94f36.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/f832158ce8a91aea254dffb23bc3f59e4dd94f36.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/f832158ce8a91aea254dffb23bc3f59e4dd94f36.jpg"
         },
         {
           "title": "蓝桥杯全国软件大赛如何？",
@@ -1861,7 +1900,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 194197,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/71f07005df274b836be1201200a88b6116a28c14.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/71f07005df274b836be1201200a88b6116a28c14.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/71f07005df274b836be1201200a88b6116a28c14.jpg"
         },
         {
           "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
@@ -1881,7 +1921,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 170004,
           "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/afdd34a81ff2c162c6b54cae3ca3c2001286adba.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/afdd34a81ff2c162c6b54cae3ca3c2001286adba.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/afdd34a81ff2c162c6b54cae3ca3c2001286adba.jpg"
         },
         {
           "title": "报了蓝桥杯比赛，几乎零基础，如何准备，请大牛指导一下。谢谢？",
@@ -1901,7 +1942,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 156430,
           "coverIndex": 9,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/8167b823ac87775d7bc0817a928dfca75e83cc37.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/8167b823ac87775d7bc0817a928dfca75e83cc37.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/8167b823ac87775d7bc0817a928dfca75e83cc37.jpg"
         },
         {
           "title": "蓝桥杯全国软件大赛如何？",
@@ -1921,7 +1963,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 140961,
           "coverIndex": 11,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a14a6cda636f969507b436747ed7f94ea979c594.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/a14a6cda636f969507b436747ed7f94ea979c594.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/a14a6cda636f969507b436747ed7f94ea979c594.png"
         }
       ],
       "activityType": "竞赛",
@@ -2084,7 +2127,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 30509,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/cfe9d92ed550c79875aebc40dffb6ff39ebe3528.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/cfe9d92ed550c79875aebc40dffb6ff39ebe3528.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/cfe9d92ed550c79875aebc40dffb6ff39ebe3528.jpg"
         },
         {
           "title": "如何评价2018年中国软件杯大学生程序设计大赛？",
@@ -2114,7 +2158,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 18468,
           "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/15e1517e6eda17f5bb7ed32719507cd13c241f31.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/15e1517e6eda17f5bb7ed32719507cd13c241f31.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/15e1517e6eda17f5bb7ed32719507cd13c241f31.jpg"
         },
         {
           "title": "第十一届 “中国软件杯”百度遥感赛项：遥感变化检测预选赛0.87方案",
@@ -2134,7 +2179,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 18290,
           "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/08457252e6f0584009189950091972a8da3a1819.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/08457252e6f0584009189950091972a8da3a1819.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/08457252e6f0584009189950091972a8da3a1819.jpg"
         },
         {
           "title": "【国家二等奖】\"中国软件杯\"大学生软件设计大赛-A5基于讯飞人工智能平台数智化教育应用软件开发-《通慧智教》有温度、有感情的个性化教学平台-作品演示视频",
@@ -2144,7 +2190,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 17962,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/63ad48699ba426eafd2dcb3cdd7382a0e65d6da0.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/63ad48699ba426eafd2dcb3cdd7382a0e65d6da0.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/63ad48699ba426eafd2dcb3cdd7382a0e65d6da0.jpg"
         },
         {
           "title": "第十三届“中国软件杯”大赛_国一作品：基于生成式AI的数字化教育平台",
@@ -2154,7 +2201,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 10641,
           "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/b9cb007d7da3cd980eda471eb4b24223229ce2a8.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/b9cb007d7da3cd980eda471eb4b24223229ce2a8.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/b9cb007d7da3cd980eda471eb4b24223229ce2a8.jpg"
         },
         {
           "title": "十二届中国软件杯大赛特等奖-A1 中山大学 房若宸 单人组",
@@ -2164,7 +2212,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7800,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2f8400b37ee7f26f37ee7cbc2239175fd862d63a.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/2f8400b37ee7f26f37ee7cbc2239175fd862d63a.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/2f8400b37ee7f26f37ee7cbc2239175fd862d63a.jpg"
         }
       ],
       "competitionDates": [
@@ -2353,7 +2402,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 87325,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/c23dc23ddaa6b4d2377296dc605a6cb4e4e23819.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/c23dc23ddaa6b4d2377296dc605a6cb4e4e23819.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/c23dc23ddaa6b4d2377296dc605a6cb4e4e23819.jpg"
         },
         {
           "title": "华为ICT大赛2024-2025网络赛道考试分析",
@@ -2373,7 +2423,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 57137,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/c2fc9a1740aa7821b4ef017b1597ccebfadb22e6.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/c2fc9a1740aa7821b4ef017b1597ccebfadb22e6.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/c2fc9a1740aa7821b4ef017b1597ccebfadb22e6.jpg"
         },
         {
           "title": "华为ICT大赛实践赛备赛经验总结",
@@ -2393,7 +2444,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 27335,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4ae002f30d3991b112d79e6c8408c793608b9356.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/4ae002f30d3991b112d79e6c8408c793608b9356.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/4ae002f30d3991b112d79e6c8408c793608b9356.jpg"
         },
         {
           "title": "【备赛指南】华为ICT大赛 实践赛 云赛道01",
@@ -2413,7 +2465,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 26717,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/03ceb8fd5973f72a52b1df1614bf226f0b24e718.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/03ceb8fd5973f72a52b1df1614bf226f0b24e718.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/03ceb8fd5973f72a52b1df1614bf226f0b24e718.jpg"
         },
         {
           "title": "今年你参加了吗？2022华为ICT大赛 网络赛道比赛",
@@ -2423,7 +2476,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 13679,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0e9789b9b0c96cf5900afbc95c5a255c39fbc633.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/0e9789b9b0c96cf5900afbc95c5a255c39fbc633.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/0e9789b9b0c96cf5900afbc95c5a255c39fbc633.jpg"
         },
         {
           "title": "2025第十届华为ICT大赛昇腾AI赛道辅导-理论讲解和实验演示+免费获取资源",
@@ -2433,7 +2487,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 12529,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/00fc3b89513e2deba9326383bb7bfe0e27e892c5.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/00fc3b89513e2deba9326383bb7bfe0e27e892c5.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/00fc3b89513e2deba9326383bb7bfe0e27e892c5.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -2596,7 +2651,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 112663,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/7ba6900eac7014f884aabaf4985fd82e5846b97f.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/7ba6900eac7014f884aabaf4985fd82e5846b97f.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/7ba6900eac7014f884aabaf4985fd82e5846b97f.jpg"
         },
         {
           "title": "【第四届全国大学生嵌入式芯片与系统设计竞赛回顾——芯片应用（东部赛区二等奖）】",
@@ -2616,7 +2672,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 19369,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/cbf040c3eda1f28470a3ec0f5384e18e1334bea0.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/cbf040c3eda1f28470a3ec0f5384e18e1334bea0.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/cbf040c3eda1f28470a3ec0f5384e18e1334bea0.jpg"
         },
         {
           "title": "嵌入式芯片与系统设计竞赛，值得参加吗？如何选题？需要学什么？怎么准备？",
@@ -2636,7 +2693,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16438,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/477cf4f573871f39bc4fc7f81c93fac946986de3.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/477cf4f573871f39bc4fc7f81c93fac946986de3.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/477cf4f573871f39bc4fc7f81c93fac946986de3.jpg"
         },
         {
           "title": "作品报告撰写和视频拍摄 | 全国大学生嵌入式芯片与系统设计竞赛应用赛道资料",
@@ -2656,7 +2714,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 13702,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/0d76136cb791d31ea32b575d5a723b63087a0aaf.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/0d76136cb791d31ea32b575d5a723b63087a0aaf.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/0d76136cb791d31ea32b575d5a723b63087a0aaf.jpg"
         },
         {
           "title": "穿戴设备方向全国一等奖|2023年全国大学生嵌入式芯片与系统设计竞赛应用赛：基于皮肤电活动的人体精神压力监控手环",
@@ -2666,7 +2725,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 12331,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/496ad42bc9ecaf05c5648b40c41b4cd916ba9f68.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/496ad42bc9ecaf05c5648b40c41b4cd916ba9f68.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/496ad42bc9ecaf05c5648b40c41b4cd916ba9f68.jpg"
         },
         {
           "title": "【嵌入式大赛总攻略】从小白到国一的进阶之路！应用赛道介绍|选题推荐|如何准备|ST海思赛道国一获奖作品",
@@ -2676,7 +2736,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 10575,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/d6425d7d45df37511a78ffea4261932d77f8b937.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/d6425d7d45df37511a78ffea4261932d77f8b937.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/d6425d7d45df37511a78ffea4261932d77f8b937.jpg"
         }
       ],
       "competitionDates": [
@@ -2855,7 +2916,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 20902,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f8e62238559187c5d9af84182695b1e5b9b6a708.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/f8e62238559187c5d9af84182695b1e5b9b6a708.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/f8e62238559187c5d9af84182695b1e5b9b6a708.jpg"
         },
         {
           "title": "如何评价2017百度之星程序设计大赛初赛一？",
@@ -2885,7 +2947,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 19294,
           "coverIndex": 3,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b760c8284f67fef1a40004f4fa74747c6a68c151.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/b760c8284f67fef1a40004f4fa74747c6a68c151.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/b760c8284f67fef1a40004f4fa74747c6a68c151.jpg"
         },
         {
           "title": "如何评价2017百度之星程序设计大赛初赛一？",
@@ -2905,7 +2968,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16565,
           "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/8fec8b8cc461884feab5c16f3eb354bddd300e20.png"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/8fec8b8cc461884feab5c16f3eb354bddd300e20.png",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/8fec8b8cc461884feab5c16f3eb354bddd300e20.png"
         },
         {
           "title": "【算法实况】百度之星？白给之星！ - 2019 AStar Round 1 - 1",
@@ -2915,7 +2979,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 12749,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ffe1a85673360ff72942ff669d14f38ec389639f.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/ffe1a85673360ff72942ff669d14f38ec389639f.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/ffe1a85673360ff72942ff669d14f38ec389639f.jpg"
         },
         {
           "title": "【2025百度之星第一场题解】嘉宾：王茂骅",
@@ -2925,7 +2990,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 11907,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/ae09a79b40309587ab579e91f706cc3015bd1bf6.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/ae09a79b40309587ab579e91f706cc3015bd1bf6.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/ae09a79b40309587ab579e91f706cc3015bd1bf6.jpg"
         },
         {
           "title": "2024百度之星决赛滚榜",
@@ -2935,7 +3001,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7462,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/540fe7f4545c036b2ed3570d16914ce97c6e9d27.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/540fe7f4545c036b2ed3570d16914ce97c6e9d27.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/540fe7f4545c036b2ed3570d16914ce97c6e9d27.jpg"
         },
         {
           "title": "【2023百度之星决赛题解】嘉宾：NOI金牌毛嘉怡",
@@ -2945,7 +3012,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 6774,
           "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/768111c8a07a04ad38dd793638a9cc49dab92995.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/768111c8a07a04ad38dd793638a9cc49dab92995.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/768111c8a07a04ad38dd793638a9cc49dab92995.jpg"
         }
       ],
       "competitionDates": [
@@ -3141,7 +3209,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5312,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/9e1c8078100cb97000d2f66f1d1e8938f351590a.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/9e1c8078100cb97000d2f66f1d1e8938f351590a.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/9e1c8078100cb97000d2f66f1d1e8938f351590a.jpg"
         },
         {
           "title": "2021全国大学生计算机系统能力大赛操作系统设计赛第一场研讨会隆重举行",
@@ -3161,7 +3230,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3029,
           "coverIndex": 2,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4ee278fad85434958104b7c3e7976cfb10cd2096.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/4ee278fad85434958104b7c3e7976cfb10cd2096.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/4ee278fad85434958104b7c3e7976cfb10cd2096.jpg"
         },
         {
           "title": "龙蜥邀您参加 2025 全国大学生计算机系统能力大赛操作系统设计赛",
@@ -3181,7 +3251,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 854,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b223985115ea9b04e80842990940e2128c14a246.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/b223985115ea9b04e80842990940e2128c14a246.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/b223985115ea9b04e80842990940e2128c14a246.jpg"
         },
         {
           "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第二场）",
@@ -3191,7 +3262,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 713,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/780e6a76eb96c1e55c86bf460bb6a7fd975d54d4.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/780e6a76eb96c1e55c86bf460bb6a7fd975d54d4.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/780e6a76eb96c1e55c86bf460bb6a7fd975d54d4.jpg"
         },
         {
           "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第五场）",
@@ -3201,7 +3273,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 467,
           "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/0e7d9aeb2b4f131a680200c232a74851ccd837b9.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/0e7d9aeb2b4f131a680200c232a74851ccd837b9.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/0e7d9aeb2b4f131a680200c232a74851ccd837b9.jpg"
         },
         {
           "title": "2022全国大学生系统能力大赛操作系统设计赛技术培训会（第四场）",
@@ -3211,7 +3284,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 457,
           "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d0e0abe6e35114ef592a63b17ea298c3f0523b13.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/d0e0abe6e35114ef592a63b17ea298c3f0523b13.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/d0e0abe6e35114ef592a63b17ea298c3f0523b13.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -3389,7 +3463,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 8953,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/28db864395455c86edd8d1805f6eafa997f07354.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/28db864395455c86edd8d1805f6eafa997f07354.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/28db864395455c86edd8d1805f6eafa997f07354.jpg"
         },
         {
           "title": "2016年中国机器人大赛之第一届中型组仿真比赛",
@@ -3409,7 +3484,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 6332,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/3a34d39b8714566381022f77dbfa91e79c15f086.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/3a34d39b8714566381022f77dbfa91e79c15f086.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/3a34d39b8714566381022f77dbfa91e79c15f086.jpg"
         },
         {
           "title": "RoboCup机器人世界杯中国赛精彩视频",
@@ -3419,7 +3495,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5779,
           "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/2b0bdc4ee4244a3088ef496c86c3fe83c4f3a0ca.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/2b0bdc4ee4244a3088ef496c86c3fe83c4f3a0ca.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/2b0bdc4ee4244a3088ef496c86c3fe83c4f3a0ca.jpg"
         },
         {
           "title": "郑州大学学生荣获“2022中国机器人大赛暨RoboCup机器人世界杯中国赛”冠军",
@@ -3429,7 +3506,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 4907,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/c433234553c184920c0e079072986ffa8beb4894.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/c433234553c184920c0e079072986ffa8beb4894.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/c433234553c184920c0e079072986ffa8beb4894.jpg"
         },
         {
           "title": "打破大学竞赛信息差｜中国机器人大赛暨RoboCup机器人世界杯中国赛｜参赛建议｜赛事概况",
@@ -3439,7 +3517,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3901,
           "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2e048f450fc0f93aeea7df5309e80a89c86d5b91.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/2e048f450fc0f93aeea7df5309e80a89c86d5b91.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/2e048f450fc0f93aeea7df5309e80a89c86d5b91.jpg"
         },
         {
           "title": "【2021RoboCup机器人世界杯中国赛】RoboCup足球机器人仿真3D组比赛录像--东北大学",
@@ -3449,7 +3528,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3605,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/dc2a6d2217a50801a2e2a56d329a9012f846de78.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/dc2a6d2217a50801a2e2a56d329a9012f846de78.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/dc2a6d2217a50801a2e2a56d329a9012f846de78.jpg"
         }
       ],
       "competitionDates": [
@@ -3621,7 +3701,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 52801,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/c223828edb0e400d5a051891afc1c71bf9466155.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/c223828edb0e400d5a051891afc1c71bf9466155.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/c223828edb0e400d5a051891afc1c71bf9466155.jpg"
         },
         {
           "title": "2023睿抗机器人开发大赛CAIP-编程技能赛-本科组(省赛) 全部题解",
@@ -3641,7 +3722,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 22533,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/363d71e591532cdc58c3ce0b8fc38b467aa24658.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/363d71e591532cdc58c3ce0b8fc38b467aa24658.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/363d71e591532cdc58c3ce0b8fc38b467aa24658.jpg"
         },
         {
           "title": "2024年睿抗机器人开发者大赛（RAICOM）CAIP-编程技能赛-本科组省赛_题解",
@@ -3661,7 +3743,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 9921,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/80b1fdd3be503ea3ed8473d9a687dbd71dc38b05.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/80b1fdd3be503ea3ed8473d9a687dbd71dc38b05.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/80b1fdd3be503ea3ed8473d9a687dbd71dc38b05.jpg"
         },
         {
           "title": "2024 睿抗机器人开发者大赛CAIP(省赛)官方题解(高职组+本科组)",
@@ -3681,7 +3764,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7445,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/e0b64163c77d8136f4e1110f1a6e480928601643.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/e0b64163c77d8136f4e1110f1a6e480928601643.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/e0b64163c77d8136f4e1110f1a6e480928601643.jpg"
         },
         {
           "title": "2024年睿抗机器人开发者大赛-工程竞技赛道-足球竞技赛项-技术培训",
@@ -3691,7 +3775,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5638,
           "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/7969868732666cec988554089c5bde1c1a8c4436.png"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/7969868732666cec988554089c5bde1c1a8c4436.png",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/7969868732666cec988554089c5bde1c1a8c4436.png"
         },
         {
           "title": "睿抗机器人开发者大赛深度解读（一）竞赛介绍",
@@ -3701,7 +3786,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 4431,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f9d3b10ea7067ed21e9fb98cb31387657a5c671f.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/f9d3b10ea7067ed21e9fb98cb31387657a5c671f.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/f9d3b10ea7067ed21e9fb98cb31387657a5c671f.jpg"
         }
       ],
       "competitionDates": [
@@ -3867,7 +3953,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 59127,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1d665af3cf24bb0997f2366fd4e68a596ef43913.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/1d665af3cf24bb0997f2366fd4e68a596ef43913.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/1d665af3cf24bb0997f2366fd4e68a596ef43913.jpg"
         },
         {
           "title": "大唐杯仿真实验模拟满分操作详解（省级）",
@@ -3887,7 +3974,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 45776,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1f1c6ac10ee1aab21fadc0a9fcf93a0bc18821cf.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/1f1c6ac10ee1aab21fadc0a9fcf93a0bc18821cf.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/1f1c6ac10ee1aab21fadc0a9fcf93a0bc18821cf.jpg"
         },
         {
           "title": "“大唐杯”仿真——5G工程实践",
@@ -3907,7 +3995,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 37545,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/80451e1bfa2b1470dfaba53b2b8033043130b0b8.png"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/80451e1bfa2b1470dfaba53b2b8033043130b0b8.png",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/80451e1bfa2b1470dfaba53b2b8033043130b0b8.png"
         },
         {
           "title": "大唐杯仿真实验-工程实践",
@@ -3917,7 +4006,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 37386,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4c4047737dbd8fd4f8baaf2486c033a5763d2954.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/4c4047737dbd8fd4f8baaf2486c033a5763d2954.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/4c4047737dbd8fd4f8baaf2486c033a5763d2954.jpg"
         },
         {
           "title": "【大唐杯三天速成必看】三天学完仿真，超级通俗易懂，无废话！看完即参赛",
@@ -3927,7 +4017,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 31654,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/aa4bc556c97ef62d4d0eaecebff044108020e985.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/aa4bc556c97ef62d4d0eaecebff044108020e985.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/aa4bc556c97ef62d4d0eaecebff044108020e985.jpg"
         },
         {
           "title": "第十三届大唐杯-操作题通信认知工程实践",
@@ -3937,7 +4028,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 27115,
           "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/91f37b3246efcc613c552ee805a81c284839d62e.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/91f37b3246efcc613c552ee805a81c284839d62e.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/91f37b3246efcc613c552ee805a81c284839d62e.jpg"
         },
         {
           "title": "第十届大唐杯官方仿真平台介绍_通信技术导论仿真",
@@ -3947,7 +4039,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 20196,
           "coverIndex": 8,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/f38b0b8404612f386991a2fb01e0cabf38767f03.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/f38b0b8404612f386991a2fb01e0cabf38767f03.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/f38b0b8404612f386991a2fb01e0cabf38767f03.jpg"
         }
       ],
       "competitionDates": [
@@ -4118,7 +4211,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 79243,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/74a402cbb7390e2a811aad277ac721571a4df549.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/74a402cbb7390e2a811aad277ac721571a4df549.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/74a402cbb7390e2a811aad277ac721571a4df549.jpg"
         },
         {
           "title": "2025年第27届中国机器人及人工智能大赛自主巡航实战经验分享",
@@ -4138,7 +4232,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16728,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/5c34dcbf8e31157865a5196d22db43c320ff2952.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/5c34dcbf8e31157865a5196d22db43c320ff2952.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/5c34dcbf8e31157865a5196d22db43c320ff2952.jpg"
         },
         {
           "title": "中国机器人及人工智能大赛省二作品",
@@ -4148,7 +4243,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 16391,
           "coverIndex": 3,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/cf55b0e73ee45120d0f5965b9dc1304fd295e9ea.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/cf55b0e73ee45120d0f5965b9dc1304fd295e9ea.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/cf55b0e73ee45120d0f5965b9dc1304fd295e9ea.jpg"
         },
         {
           "title": "2024年 中国机器人及人工智能大赛——机器人任务挑战赛——复合机器人月球探索赛项",
@@ -4158,7 +4254,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7746,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/04fce71158d318de60fee03ed3f8ef6adef40a1b.png"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/04fce71158d318de60fee03ed3f8ef6adef40a1b.png",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/04fce71158d318de60fee03ed3f8ef6adef40a1b.png"
         },
         {
           "title": "【2024全国第一比赛实录】中国机器人及人工智能大赛——微型无人机赛项",
@@ -4168,7 +4265,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7145,
           "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ccdd5ec99d85d987ff4ed1fd142efadd7b0a8175.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/ccdd5ec99d85d987ff4ed1fd142efadd7b0a8175.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/ccdd5ec99d85d987ff4ed1fd142efadd7b0a8175.jpg"
         },
         {
           "title": "规则演示-2026CRAIC-Aelos机器人挑战赛（树莓派版本）",
@@ -4178,7 +4276,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5641,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/f1d3cd1e290a57bd4317a5c942ff70bbc20af97e.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/f1d3cd1e290a57bd4317a5c942ff70bbc20af97e.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/f1d3cd1e290a57bd4317a5c942ff70bbc20af97e.jpg"
         }
       ],
       "competitionDates": [
@@ -4350,7 +4449,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3040,
           "coverIndex": 0,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/65eef161c68aee49fced72a3fbf82ae1d8ce0134.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/65eef161c68aee49fced72a3fbf82ae1d8ce0134.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/65eef161c68aee49fced72a3fbf82ae1d8ce0134.jpg"
         },
         {
           "title": "中国兵工学会ISCC2018 信息安全与对抗技术竞赛现场",
@@ -4360,7 +4460,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1592,
           "coverIndex": 1,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d876f727f3db9d04c141d7e351de42e6dc3ac739.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/d876f727f3db9d04c141d7e351de42e6dc3ac739.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/d876f727f3db9d04c141d7e351de42e6dc3ac739.jpg"
         },
         {
           "title": "全国大学生信息安全与对抗技术竞赛深度解读（一）竞赛介绍",
@@ -4370,7 +4471,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1565,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/1a49af20be66d337c1159eb2330e7e4408453892.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/1a49af20be66d337c1159eb2330e7e4408453892.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/1a49af20be66d337c1159eb2330e7e4408453892.jpg"
         }
       ],
       "competitionDates": [
@@ -4556,7 +4658,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 36250,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/76221e064a96152fb030fc9975e239ae354cfcf0.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/76221e064a96152fb030fc9975e239ae354cfcf0.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/76221e064a96152fb030fc9975e239ae354cfcf0.jpg"
         },
         {
           "title": "第七届全球校园人工智能算法精英大赛-算法巅峰赛产业命题赛--算法题科普",
@@ -4576,7 +4679,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 13022,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/fe0495ccd8296d5a92afcdd1d339a806df8966d3.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/fe0495ccd8296d5a92afcdd1d339a806df8966d3.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/fe0495ccd8296d5a92afcdd1d339a806df8966d3.jpg"
         },
         {
           "title": "第七届全球校园人工智能算法精英大赛-算法巅峰赛产业命题赛第二赛季--前五题总结",
@@ -4596,7 +4700,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 10718,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/96acfa86a5841cd41934146eec2db32be1be77ad.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/96acfa86a5841cd41934146eec2db32be1be77ad.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/96acfa86a5841cd41934146eec2db32be1be77ad.jpg"
         },
         {
           "title": "全球校园人工智能算法精英大赛赛后总结",
@@ -4616,7 +4721,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 10489,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/1757610432570087475650ae6a1dcc6ce0511a42.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/1757610432570087475650ae6a1dcc6ce0511a42.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/1757610432570087475650ae6a1dcc6ce0511a42.jpg"
         },
         {
           "title": "全球校园人工智能算法精英大赛智慧社区赛道仿真完赛演示",
@@ -4626,7 +4732,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7523,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6a7e3107656748dad4bfcf2a7b71f27370eeff3c.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/6a7e3107656748dad4bfcf2a7b71f27370eeff3c.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/6a7e3107656748dad4bfcf2a7b71f27370eeff3c.jpg"
         },
         {
           "title": "全球校园人工智能算法精英大赛深度讲解（一）竞赛介绍",
@@ -4636,7 +4743,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 4503,
           "coverIndex": 8,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/7c646222bdc9fb7d974498852d747e76928e6199.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/7c646222bdc9fb7d974498852d747e76928e6199.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/7c646222bdc9fb7d974498852d747e76928e6199.jpg"
         }
       ],
       "competitionDates": [
@@ -4822,7 +4930,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 20270,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/49a8c3c1cabb98eb31229d9d04a9f25a03d92f6b.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/49a8c3c1cabb98eb31229d9d04a9f25a03d92f6b.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/49a8c3c1cabb98eb31229d9d04a9f25a03d92f6b.jpg"
         },
         {
           "title": "如何评价中国大学生服务外包创新创业大赛？",
@@ -4852,7 +4961,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 11558,
           "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/a36702e0d728d3505142ef417df3074dcdbd46dc.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/a36702e0d728d3505142ef417df3074dcdbd46dc.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/a36702e0d728d3505142ef417df3074dcdbd46dc.jpg"
         },
         {
           "title": "如何评价中国大学生服务外包创新创业大赛？",
@@ -4882,7 +4992,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7925,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/efec9872f0675ab0f9bc918f4571637debc564e0.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/efec9872f0675ab0f9bc918f4571637debc564e0.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/efec9872f0675ab0f9bc918f4571637debc564e0.jpg"
         },
         {
           "title": "如何评价中国大学生服务外包创新创业大赛？",
@@ -4902,7 +5013,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7835,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/009edf3eabc68be5f95ee336210cc7d3a15986cf.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/009edf3eabc68be5f95ee336210cc7d3a15986cf.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/009edf3eabc68be5f95ee336210cc7d3a15986cf.jpg"
         },
         {
           "title": "第十四届中国大学生服务外包创新创业大赛 【A02】基于百度飞桨的3D医疗数据智能解析平台",
@@ -4912,7 +5024,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 7423,
           "coverIndex": 9,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/13ea23550501089c8de881c81db34e2af6513edf.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/13ea23550501089c8de881c81db34e2af6513edf.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/13ea23550501089c8de881c81db34e2af6513edf.jpg"
         },
         {
           "title": "第十五届中国大学生服务外包创新创业大赛全国三等奖 【A03】井盖隐患智能识别【移动创新院】",
@@ -4922,7 +5035,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 6507,
           "coverIndex": 10,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/10cfc179e1bde2341240bcfe55f87b69c38439e9.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/10cfc179e1bde2341240bcfe55f87b69c38439e9.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/10cfc179e1bde2341240bcfe55f87b69c38439e9.jpg"
         }
       ],
       "competitionDates": [
@@ -5113,7 +5227,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 9434,
           "coverIndex": 0,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/583a19f8370fdec570e0fe74ce49f45306821982.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/583a19f8370fdec570e0fe74ce49f45306821982.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/583a19f8370fdec570e0fe74ce49f45306821982.jpg"
         },
         {
           "title": "2018中国高校计算机大赛—大数据挑战赛（top2解题方案）",
@@ -5133,7 +5248,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5559,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/1cb6b875fdbf181df123973242f43e91c037dac2.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/1cb6b875fdbf181df123973242f43e91c037dac2.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/1cb6b875fdbf181df123973242f43e91c037dac2.jpg"
         },
         {
           "title": "【2022中国高校计算机大赛 微信大数据挑战赛】Top 1-6 方案总结",
@@ -5153,7 +5269,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3568,
           "coverIndex": 4,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ea1494a79b648914537084ad9c3fa8bd9d165cee.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/ea1494a79b648914537084ad9c3fa8bd9d165cee.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/ea1494a79b648914537084ad9c3fa8bd9d165cee.jpg"
         },
         {
           "title": "2023中国高校计算机大赛—大数据挑战赛你报名了吗？",
@@ -5163,7 +5280,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 2137,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/3c607d3372b955ad97cc60e208b666c801376ea8.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/3c607d3372b955ad97cc60e208b666c801376ea8.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/3c607d3372b955ad97cc60e208b666c801376ea8.jpg"
         },
         {
           "title": "“2023中国高校计算机大赛——大数据挑战赛“决赛争霸",
@@ -5173,7 +5291,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 509,
           "coverIndex": 6,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/091dbbee43bf9e8a0ac25f9667cfd8c661f89b15.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/091dbbee43bf9e8a0ac25f9667cfd8c661f89b15.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/091dbbee43bf9e8a0ac25f9667cfd8c661f89b15.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -5345,7 +5464,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 10856,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/cd70a9caf109206dbacf9458a103ad10c1ac1ba2.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/cd70a9caf109206dbacf9458a103ad10c1ac1ba2.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/cd70a9caf109206dbacf9458a103ad10c1ac1ba2.jpg"
         },
         {
           "title": "重磅！2023中国高校计算机大赛-人工智能创意赛结果出炉",
@@ -5365,7 +5485,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5140,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/ff9f65c63319a0daad2d8e8244976f3f19697653.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/ff9f65c63319a0daad2d8e8244976f3f19697653.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/ff9f65c63319a0daad2d8e8244976f3f19697653.jpg"
         },
         {
           "title": "2023年“中国高校计算机大赛-人工智能创意赛”总决赛获奖名单公示",
@@ -5385,7 +5506,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 4632,
           "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/2199f1f428d76c2a9153f8d5646c01f1599bfe2b.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/2199f1f428d76c2a9153f8d5646c01f1599bfe2b.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/2199f1f428d76c2a9153f8d5646c01f1599bfe2b.jpg"
         },
         {
           "title": "2021年中国高校计算机大赛-人工智能创意赛二等奖作品——来自河南理工大学的边考研边参赛团队的基于飞桨的护“心”健康辅助听诊系统",
@@ -5395,7 +5517,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3488,
           "coverIndex": 5,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/4d8381a1726bd7d05cdd41ddc75589faf8e3a3d1.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/4d8381a1726bd7d05cdd41ddc75589faf8e3a3d1.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/4d8381a1726bd7d05cdd41ddc75589faf8e3a3d1.jpg"
         },
         {
           "title": "2021年中国高校计算机大赛-人工智能创意赛二等奖作品——来自大连理工大学的ZMD团队的基于 ST-GCN 时空图卷积网络的花样滑冰动作识别",
@@ -5405,7 +5528,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3239,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d506052c1ea7f238691ca7e01295111111ce24c3.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/d506052c1ea7f238691ca7e01295111111ce24c3.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/d506052c1ea7f238691ca7e01295111111ce24c3.jpg"
         },
         {
           "title": "2023年中国高校计算机大赛人工智能创意赛启动，大学生用AI为《流浪地球3》帮忙！",
@@ -5415,7 +5539,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 2940,
           "coverIndex": 7,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/4e464ab9087f433a7c9fdfbab8b0fb5d574d53cf.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/4e464ab9087f433a7c9fdfbab8b0fb5d574d53cf.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/4e464ab9087f433a7c9fdfbab8b0fb5d574d53cf.jpg"
         }
       ],
       "competitionDates": [
@@ -5622,7 +5747,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 2400,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/2b6eea42509858e923c8000532bb01899c5de331.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/2b6eea42509858e923c8000532bb01899c5de331.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/2b6eea42509858e923c8000532bb01899c5de331.jpg"
         },
         {
           "title": "哈工大陈鄞编译原理_陈文光：首届全国大学生计算机系统能力大赛编译系统设计赛作品总结...",
@@ -5642,7 +5768,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1208,
           "coverIndex": 2,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/64795a67c14696bcfa03efdf332b2d4ffbff4908.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/64795a67c14696bcfa03efdf332b2d4ffbff4908.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/64795a67c14696bcfa03efdf332b2d4ffbff4908.jpg"
         },
         {
           "title": "2022华为毕昇杯获奖作品：SysY至ARM架构编译器设计与实现",
@@ -5662,7 +5789,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 828,
           "coverIndex": 4,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/6d850aa6897e207998e51c6165e79564912c99e3.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/6d850aa6897e207998e51c6165e79564912c99e3.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/6d850aa6897e207998e51c6165e79564912c99e3.jpg"
         },
         {
           "title": "2022全国大学生系统能力大赛编译系统设计赛第2场直播回放",
@@ -5672,7 +5800,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 757,
           "coverIndex": 5,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/d01bd014a39e7703ec3d9b824457eec30be60d52.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/d01bd014a39e7703ec3d9b824457eec30be60d52.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/d01bd014a39e7703ec3d9b824457eec30be60d52.jpg"
         },
         {
           "title": "2022全国大学生计算机系统能力大赛编译大赛第3场直播回放",
@@ -5682,7 +5811,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 756,
           "coverIndex": 6,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/4dd5c9a8c73fb767152565f9182c09e4c721a3a2.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/4dd5c9a8c73fb767152565f9182c09e4c721a3a2.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/4dd5c9a8c73fb767152565f9182c09e4c721a3a2.jpg"
         },
         {
           "title": "【 2021年全国大学生编译系统设计大赛决赛获奖结果】",
@@ -5692,7 +5822,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 562,
           "coverIndex": 7,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/8da41f4c5cdcc9235de0941394cf1cff987622c0.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/8da41f4c5cdcc9235de0941394cf1cff987622c0.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/8da41f4c5cdcc9235de0941394cf1cff987622c0.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -5874,7 +6005,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 8878,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/d6ea44a94b297f0c5408af11a56d5ad495824456.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/d6ea44a94b297f0c5408af11a56d5ad495824456.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/d6ea44a94b297f0c5408af11a56d5ad495824456.jpg"
         },
         {
           "title": "NSCSCC2022 龙芯杯参赛总结",
@@ -5894,7 +6026,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 8108,
           "coverIndex": 2,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/341401dadb6ae917d856dcf16bbbb3c30888a60f.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/341401dadb6ae917d856dcf16bbbb3c30888a60f.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/341401dadb6ae917d856dcf16bbbb3c30888a60f.jpg"
         },
         {
           "title": "龙芯杯的若干准备",
@@ -5914,7 +6047,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5999,
           "coverIndex": 4,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b5edd54c40c99c0c7677a2753db7fd2fb5c64ba6.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/b5edd54c40c99c0c7677a2753db7fd2fb5c64ba6.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/b5edd54c40c99c0c7677a2753db7fd2fb5c64ba6.jpg"
         },
         {
           "title": "龙芯杯系统能力竞赛CPU赛道参赛准备",
@@ -5934,7 +6068,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 5226,
           "coverIndex": 6,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/9f4cf14fbf5246a68b62c6c0ab83690ca3c7d7bf.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/9f4cf14fbf5246a68b62c6c0ab83690ca3c7d7bf.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/9f4cf14fbf5246a68b62c6c0ab83690ca3c7d7bf.jpg"
         },
         {
           "title": "【CQUT】从零开始龙芯杯-初章",
@@ -5954,7 +6089,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3647,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/850c3dd867e2eb2e702f59b2992c1ea574b61869.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/850c3dd867e2eb2e702f59b2992c1ea574b61869.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/850c3dd867e2eb2e702f59b2992c1ea574b61869.jpg"
         },
         {
           "title": "2025年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）全国总决赛",
@@ -5964,7 +6100,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3440,
           "coverIndex": 9,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/b998777b5c4e222f986148885a1f3aa9176f1b36.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/b998777b5c4e222f986148885a1f3aa9176f1b36.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/b998777b5c4e222f986148885a1f3aa9176f1b36.jpg"
         },
         {
           "title": "从“一生一芯”到”龙芯杯”个人赛 - 章廷宽 - 一生一芯UBL主题分享",
@@ -5974,7 +6111,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 3059,
           "coverIndex": 10,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a17f158230cfa12327a560e08bd1a9433462cec5.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/a17f158230cfa12327a560e08bd1a9433462cec5.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/a17f158230cfa12327a560e08bd1a9433462cec5.jpg"
         }
       ],
       "activityType": "竞赛",
@@ -7365,7 +7503,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1531679,
           "coverIndex": 0,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/79b6c7e551b464f6004b1ac11b771077257b6e0a.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/79b6c7e551b464f6004b1ac11b771077257b6e0a.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/79b6c7e551b464f6004b1ac11b771077257b6e0a.jpg"
         },
         {
           "title": "数学建模建模过程中的各种数学符号怎么打出来？",
@@ -7395,7 +7534,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 1175393,
           "coverIndex": 3,
-          "imageSource": "https://i1.hdslb.com/bfs/archive/18a339ff9d5b8dcfd3796a9d6fd23ff5ca3ffa44.jpg"
+          "imageSource": "https://i1.hdslb.com/bfs/archive/18a339ff9d5b8dcfd3796a9d6fd23ff5ca3ffa44.jpg",
+          "thumbnail": "https://i1.hdslb.com/bfs/archive/18a339ff9d5b8dcfd3796a9d6fd23ff5ca3ffa44.jpg"
         },
         {
           "title": "历年的数学建模国赛论文在哪里下载？",
@@ -7415,7 +7555,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 381066,
           "coverIndex": 5,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/9a1eb7cba69884683a8b292bd55dc197bd9e55e1.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/9a1eb7cba69884683a8b292bd55dc197bd9e55e1.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/9a1eb7cba69884683a8b292bd55dc197bd9e55e1.jpg"
         },
         {
           "title": "数学建模：优秀论文，学习笔记、常用算法",
@@ -7435,7 +7576,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 372418,
           "coverIndex": 7,
-          "imageSource": "https://i2.hdslb.com/bfs/archive/b4ceb407e367da3593c4b55af1091e2f9c8d246f.jpg"
+          "imageSource": "https://i2.hdslb.com/bfs/archive/b4ceb407e367da3593c4b55af1091e2f9c8d246f.jpg",
+          "thumbnail": "https://i2.hdslb.com/bfs/archive/b4ceb407e367da3593c4b55af1091e2f9c8d246f.jpg"
         },
         {
           "title": "【2022数学建模国赛】四天全过程记录（b题）",
@@ -7445,7 +7587,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 303984,
           "coverIndex": 8,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/a1a5c432e691bdf4afb7fc5b6a2cd0b79d507b7f.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/a1a5c432e691bdf4afb7fc5b6a2cd0b79d507b7f.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/a1a5c432e691bdf4afb7fc5b6a2cd0b79d507b7f.jpg"
         },
         {
           "title": "【数模国赛必看干货】三天速成数学建模国赛国奖全攻略（建模手/编程手/论文手三天学习计划）！！！！",
@@ -7455,7 +7598,8 @@ window.CONTEST_DATA = {
           "metric": "播放",
           "count": 242739,
           "coverIndex": 9,
-          "imageSource": "https://i0.hdslb.com/bfs/archive/3b212283e2f16901c0ae8f0eee4aca24a8376b94.jpg"
+          "imageSource": "https://i0.hdslb.com/bfs/archive/3b212283e2f16901c0ae8f0eee4aca24a8376b94.jpg",
+          "thumbnail": "https://i0.hdslb.com/bfs/archive/3b212283e2f16901c0ae8f0eee4aca24a8376b94.jpg"
         }
       ],
       "activityType": "竞赛",

@@ -1,0 +1,659 @@
+{
+  "checkedAt": "2026-12-09",
+  "pdfSHA256": "003496a20ca3a0e1d1e19436f9c36b8c7905cd7c5671a41c656a60bca3ef1be8",
+  "platform": "https://scscontest.sjtu.edu.cn/contests",
+  "platformCount": 13,
+  "retainedPDF": 38,
+  "overlap": 2,
+  "added": 11,
+  "total": 49,
+  "excluded": [
+    {
+      "id": "digital-media",
+      "name": "全国大学生数字媒体科技作品及创意竞赛",
+      "reason": "用户明确排除的展示类项目"
+    },
+    {
+      "id": "csp",
+      "name": "CCF CSP计算机软件能力认证",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "ccsp",
+      "name": "CCF大学生计算机系统与程序设计竞赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "ccpc",
+      "name": "中国大学生程序设计竞赛（CCPC）",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "pat",
+      "name": "计算机程序设计能力考试（PAT）",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "software-testing",
+      "name": "全国大学生软件测试大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "computer-games",
+      "name": "全国大学生计算机博弈大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "bdci",
+      "name": "CCF大数据与计算智能大赛（BDCI）",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "huawei-codecraft",
+      "name": "华为软件精英挑战赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "shanghai-computer",
+      "name": "上海市大学生计算机应用能力大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "teddy",
+      "name": "泰迪杯数据挖掘挑战赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "tianchi",
+      "name": "阿里云天池大学生竞赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "cross-strait",
+      "name": "海峡两岸暨港澳地区大学生计算机创新作品赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "matibei",
+      "name": "码蹄杯全国大学生程序设计大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "digital-literacy",
+      "name": "全国大学生计算机应用能力与数字素养大赛 · 技术赛项",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "software-innovation",
+      "name": "全国大学生软件创新大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "domestic-software",
+      "name": "全国高校国产软件应用与设计创新大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "computer-ability",
+      "name": "全国高校计算机能力挑战赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "h3c",
+      "name": "新华三杯全国大学生数字技术大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "c4-embedded",
+      "name": "中国高校计算机大赛·嵌入式设计赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "c4-interaction",
+      "name": "中国高校计算机大赛·智能交互创新赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "wutong",
+      "name": "中国移动梧桐杯大数据创新大赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "zte",
+      "name": "中兴捧月全球精英挑战赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "c4-aigc",
+      "name": "中国高校计算机大赛·AIGC创新赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "asc",
+      "name": "ASC世界大学生超级计算机竞赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "ai-safety",
+      "name": "大学生人工智能安全竞赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "mcm-icm",
+      "name": "美国大学生数学建模竞赛（MCM/ICM）",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "shenzhen-cup",
+      "name": "深圳杯数学建模挑战赛",
+      "reason": "不属于用户指定PDF或交大平台"
+    },
+    {
+      "id": "innovation-training",
+      "name": "全国大学生创新创业训练计划年会展示",
+      "reason": "用户明确排除的展示类项目"
+    }
+  ],
+  "mapping": [
+    {
+      "id": "icpc",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 4,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "nuedc",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 6,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "smartcar",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 11,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "robomaster",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 19,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "computer-design",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 25,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "gplt",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 26,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "lanqiao",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 27,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "software-cup",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 38,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "huawei-ict",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 42,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "embedded",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 43,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "baidu-star",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 58,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 63,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "robocup-china",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 37,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "raicom",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 40,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "datang-cup",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 41,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "craic",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 51,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "iscc",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 66,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "global-ai",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 76,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "outsourcing",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 24,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "c4-bigdata",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 26,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "c4-ai",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 26,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        },
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/a330b316-6255-48bb-93e0-5f4ec0f01d5a",
+          "platformId": "a330b316-6255-48bb-93e0-5f4ec0f01d5a"
+        }
+      ]
+    },
+    {
+      "id": "compiler26",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 63,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "cpu26",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 63,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "siemens-cup",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 23,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "ic-innovation",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 31,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "ciscn",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 33,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        },
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/da577b80-023e-4287-b2cc-ad1081084d7f",
+          "platformId": "da577b80-023e-4287-b2cc-ad1081084d7f"
+        }
+      ]
+    },
+    {
+      "id": "robocon",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 19,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "robot-creative",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 49,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "iot",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 65,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "c4-mobile",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 26,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "c4-network",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 26,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "cumcm",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 5,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "statistical-modeling",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 68,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "innovation-china",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 1,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "challenge-academic",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 2,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "challenge-startup",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 3,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "chinaus-maker",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 39,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "ican",
+      "sources": [
+        {
+          "kind": "pdf",
+          "catalogNumber": 54,
+          "title": "2023全国普通高校大学生竞赛分析报告竞赛目录"
+        }
+      ]
+    },
+    {
+      "id": "crypto-contest",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/9834eb89-13b0-420a-8625-343338ca8199",
+          "platformId": "9834eb89-13b0-420a-8625-343338ca8199"
+        }
+      ]
+    },
+    {
+      "id": "huawei-wireless",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/f2851759-6e5a-4f3a-907b-43995805e4e3",
+          "platformId": "f2851759-6e5a-4f3a-907b-43995805e4e3"
+        }
+      ]
+    },
+    {
+      "id": "kuaishou-llmrec",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/f3f56b55-2833-468a-9cca-35881c4d7ace",
+          "platformId": "f3f56b55-2833-468a-9cca-35881c4d7ace"
+        }
+      ]
+    },
+    {
+      "id": "terminal-simulation",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ec781396-507c-4f31-82d6-c579f3c5b951",
+          "platformId": "ec781396-507c-4f31-82d6-c579f3c5b951"
+        }
+      ]
+    },
+    {
+      "id": "quant-trading",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/e73466b5-4219-4f1b-b02a-3e2a93169f29",
+          "platformId": "e73466b5-4219-4f1b-b02a-3e2a93169f29"
+        }
+      ]
+    },
+    {
+      "id": "finance-agent",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ddac9077-a80d-48bf-bc87-ede96483ac63",
+          "platformId": "ddac9077-a80d-48bf-bc87-ede96483ac63"
+        }
+      ]
+    },
+    {
+      "id": "challenge-open",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ac4d1326-20d1-4b27-b84c-3a91a464e7bd",
+          "platformId": "ac4d1326-20d1-4b27-b84c-3a91a464e7bd"
+        }
+      ]
+    },
+    {
+      "id": "ai-storage",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ce3396bc-bf06-4167-8785-df5fc20ad80b",
+          "platformId": "ce3396bc-bf06-4167-8785-df5fc20ad80b"
+        }
+      ]
+    },
+    {
+      "id": "verisilicon",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/09cc4ef7-fbd1-4f35-8b9e-01c80e73deab",
+          "platformId": "09cc4ef7-fbd1-4f35-8b9e-01c80e73deab"
+        }
+      ]
+    },
+    {
+      "id": "tencent-algo",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/5ddae94d-6c75-43ea-832e-1667f07040ee",
+          "platformId": "5ddae94d-6c75-43ea-832e-1667f07040ee"
+        }
+      ]
+    },
+    {
+      "id": "tianyi-cloud",
+      "sources": [
+        {
+          "kind": "sjtu-platform",
+          "url": "https://scscontest.sjtu.edu.cn/contests/d718012d-8962-4968-9f7a-085498ad316f",
+          "platformId": "d718012d-8962-4968-9f7a-085498ad316f"
+        }
+      ]
+    }
+  ]
+}

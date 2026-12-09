@@ -168,9 +168,6 @@ window.JingtuSchoolResources = {
     "iscc": {
       "entries": []
     },
-    "digital-media": {
-      "entries": []
-    },
     "global-ai": {
       "entries": []
     },
@@ -189,7 +186,15 @@ window.JingtuSchoolResources = {
       "entries": []
     },
     "c4-ai": {
-      "entries": []
+      "entries": [
+        {
+          "title": "中国高校计算机大赛-人工智能创意赛（昇腾AI创新大赛） · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/a330b316-6255-48bb-93e0-5f4ec0f01d5a",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
     },
     "compiler26": {
       "entries": []
@@ -226,40 +231,11 @@ window.JingtuSchoolResources = {
         }
       ]
     },
-    "mcm-icm": {
-      "entries": [
-        {
-          "title": "2026交大学院历史成绩 · 美国大学生数学建模竞赛（MCM/ICM）",
-          "url": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/",
-          "publisher": "上海交通大学 · 校方或承办赛事平台",
-          "period": "2026年",
-          "kind": "已核实获奖报道 / 名单"
-        },
-        {
-          "title": "交大数学建模培训营 · 美赛入口",
-          "url": "https://anl.sjtu.edu.cn/mcm/",
-          "publisher": "上海交通大学数学建模培训营",
-          "period": "2027届入口",
-          "kind": "校内培训平台"
-        }
-      ]
-    },
     "siemens-cup": {
       "entries": [
         {
           "title": "2026交大赛项冠军已核实 · 西门子杯中国智能制造挑战赛",
           "url": "https://news.sjtu.edu.cn/zhxw/20260824/225507.html",
-          "publisher": "上海交通大学 · 校方或承办赛事平台",
-          "period": "2026年",
-          "kind": "已核实获奖报道 / 名单"
-        }
-      ]
-    },
-    "ai-safety": {
-      "entries": [
-        {
-          "title": "2026作品赛获奖名单 · 大学生人工智能安全竞赛",
-          "url": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a",
           "publisher": "上海交通大学 · 校方或承办赛事平台",
           "period": "2026年",
           "kind": "已核实获奖报道 / 名单"
@@ -274,6 +250,138 @@ window.JingtuSchoolResources = {
           "publisher": "上海交通大学 · 物联网竞赛秘书处",
           "period": "2026年",
           "kind": "交大承办赛事章程"
+        }
+      ]
+    },
+    "ciscn": {
+      "entries": [
+        {
+          "title": "关于举办第十九届全国大学生信息安全竞赛（作品赛）暨第三届“长城杯”网数智安全大赛（作品赛） · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/da577b80-023e-4287-b2cc-ad1081084d7f",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "crypto-contest": {
+      "entries": [
+        {
+          "title": "第十一届全国密码技术竞赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/9834eb89-13b0-420a-8625-343338ca8199",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "huawei-wireless": {
+      "entries": [
+        {
+          "title": "第五届“华为杯”无线通信算法大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/f2851759-6e5a-4f3a-907b-43995805e4e3",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "kuaishou-llmrec": {
+      "entries": [
+        {
+          "title": "快手探索者 LLM-Rec 挑战赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/f3f56b55-2833-468a-9cca-35881c4d7ace",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "terminal-simulation": {
+      "entries": [
+        {
+          "title": "2026 年第四届全国大学生智能终端仿真  技术大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ec781396-507c-4f31-82d6-c579f3c5b951",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "quant-trading": {
+      "entries": [
+        {
+          "title": "2026年量化交易研究大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/e73466b5-4219-4f1b-b02a-3e2a93169f29",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "finance-agent": {
+      "entries": [
+        {
+          "title": "AI Agent 金融市场模拟大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ddac9077-a80d-48bf-bc87-ede96483ac63",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "challenge-open": {
+      "entries": [
+        {
+          "title": "2026年度中国青年科技创新“揭榜挂帅”擂台赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ac4d1326-20d1-4b27-b84c-3a91a464e7bd",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "ai-storage": {
+      "entries": [
+        {
+          "title": "AI+外设存储场景融合大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/ce3396bc-bf06-4167-8785-df5fc20ad80b",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "verisilicon": {
+      "entries": [
+        {
+          "title": "“芯原杯”全国嵌入式软件开发大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/09cc4ef7-fbd1-4f35-8b9e-01c80e73deab",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "tencent-algo": {
+      "entries": [
+        {
+          "title": "2026腾讯广告算法大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/5ddae94d-6c75-43ea-832e-1667f07040ee",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
+        }
+      ]
+    },
+    "tianyi-cloud": {
+      "entries": [
+        {
+          "title": "第三届“天翼云杯”上海市大学生云计算应用大赛 · 参赛说明",
+          "url": "https://scscontest.sjtu.edu.cn/contests/d718012d-8962-4968-9f7a-085498ad316f",
+          "publisher": "上海交通大学计算机学院科创赛事平台",
+          "period": "2026年；核对于2026-12-09",
+          "kind": "校内平台赛事说明"
         }
       ]
     }

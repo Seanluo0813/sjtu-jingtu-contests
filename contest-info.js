@@ -15,12 +15,12 @@
     link.rel = 'noopener noreferrer';
     const thumbnail = nodes('span',null,'media-thumbnail');
     const image = nodes('img');
-    image.src = 'assets/contest-media/' + encodeURIComponent(contestId) + '.webp?v=' + window.CONTEST_DATA.meta.socialChecked;
+    image.src = item.thumbnail || ('assets/contest-art/' + encodeURIComponent(contestId) + '.webp?v=20261209scope49');
     image.alt = '';
     image.width = 216;
-    image.height = 140 * coverCount;
+    image.height = 140 * (item.spriteCount || coverCount);
     image.style.top = (-100 * item.coverIndex) + '%';
-    image.style.height = (100 * coverCount) + '%';
+    image.style.height = (100 * (item.spriteCount || coverCount)) + '%';
     image.loading = 'lazy';
     image.decoding = 'async';
     thumbnail.append(image);
@@ -28,8 +28,8 @@
     const body = nodes('span',null,'media-card-body');
     const title = nodes('strong',item.title,'media-card-title');
     const byline = nodes('span',null,'media-card-byline');
-    byline.append(nodes('span',item.platform,'media-platform'),
-      nodes('span',item.count.toLocaleString('zh-CN') + ' ' + item.metric,'media-count'));
+    byline.append(nodes('span',item.platform || '资料','media-platform'));
+    if (Number.isFinite(item.count)) byline.append(nodes('span',item.count.toLocaleString('zh-CN') + (item.metric ? ' ' + item.metric : ''),'media-count'));
     body.append(title,byline);
     link.append(thumbnail,body);
     return link;

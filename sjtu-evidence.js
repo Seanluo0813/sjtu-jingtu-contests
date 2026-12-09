@@ -253,50 +253,6 @@ window.SJTU_EVIDENCE = {
     "iscc": {
       "difficulty": {}
     },
-    "digital-media": {
-      "stages": [
-        {
-          "kind": "registration",
-          "start": null,
-          "end": "2026-10-23",
-          "label": "报名截止 23:59:59",
-          "precision": "day",
-          "source": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html"
-        },
-        {
-          "kind": "submission",
-          "start": null,
-          "end": "2026-10-23",
-          "label": "作品提交截止 23:59:59",
-          "precision": "day",
-          "source": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html"
-        },
-        {
-          "kind": "defense",
-          "start": "2026-11-27",
-          "end": "2026-11-29",
-          "label": "全国总决赛展示与答辩",
-          "precision": "day",
-          "source": "https://www.cmit.cn/wap/tongzhigonggao/show-144-45899-1.html"
-        }
-      ],
-      "difficulty": {
-        "layers": "校赛/初评 → 赛区评审 → 全国总决赛",
-        "source": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
-        "quotas": [
-          {
-            "label": "校赛推荐进入赛区赛上限",
-            "numerator": 40,
-            "denominator": 100,
-            "year": 2026,
-            "unit": "作品",
-            "rate": 0.4,
-            "type": "advancement_cap",
-            "caveat": "按校赛参评作品数计算推荐名额。"
-          }
-        ]
-      }
-    },
     "global-ai": {
       "difficulty": {}
     },
@@ -430,7 +386,6 @@ window.SJTU_EVIDENCE = {
         "schoolSource": "https://news.sjtu.edu.cn/jdyw/20241106/203713.html"
       }
     },
-    "innovation-training": {},
     "siemens-cup": {
       "difficulty": {
         "school": "2026年 · 第二十届CIMC · 工业硬件研发方向赛题二：特等奖、该赛项全国冠军。AAII探索者队；不是整个赛事全部方向总冠军。",
@@ -446,63 +401,7 @@ window.SJTU_EVIDENCE = {
     "iot": {},
     "statistical-modeling": {},
     "c4-mobile": {},
-    "c4-network": {},
-    "csp": {},
-    "ccsp": {
-      "difficulty": {
-        "school": "2026年 · CCSP2026官方完整获奖表 · 上海交通大学：金奖1人（刘一可，第26名）。按官方表中上海交通大学匹配；与西安交通大学等学校严格区分。",
-        "schoolSource": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml",
-        "rate": {
-          "year": 2026,
-          "numerator": 240,
-          "denominator": 399,
-          "unit": "人",
-          "label": "金银铜获奖人数 / 当届现场参赛人数",
-          "caveat": "按CCSP2026同一届现场个人参赛人数计算，不是全部CSP认证考生的获奖比例。",
-          "source": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml"
-        }
-      }
-    },
-    "ccpc": {},
-    "pat": {},
-    "software-testing": {},
-    "computer-games": {},
-    "bdci": {},
-    "mcm-icm": {
-      "difficulty": {
-        "school": "2026年 · 浦江国际学院领衔或参与队伍：Meritorious Winners 7队、Honorable Mentions 12队。不是交大全校总数；报道另有24队Successful Participants，记为成功参赛，不计入本条获奖数。",
-        "schoolSource": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/"
-      }
-    },
-    "shenzhen-cup": {},
-    "huawei-codecraft": {},
-    "shanghai-computer": {},
-    "teddy": {},
-    "tianchi": {},
-    "cross-strait": {},
-    "matibei": {},
-    "digital-literacy": {},
-    "software-innovation": {},
-    "domestic-software": {},
-    "computer-ability": {},
-    "h3c": {},
-    "c4-embedded": {},
-    "c4-interaction": {},
-    "wutong": {},
-    "zte": {},
-    "c4-aigc": {},
-    "asc": {
-      "difficulty": {
-        "school": "2026年 · ASC26全国/国际决赛：一等奖，另获最佳呈现奖并参与超级团队奖。同一队多个奖项只按1队记录，不推算全校其他赛季。",
-        "schoolSource": "https://www.asc-events.net/StudentChallenge/ASC26/final-competition.php"
-      }
-    },
-    "ai-safety": {
-      "difficulty": {
-        "school": "2026年 · 第二届人工智能安全竞赛 · 作品赛：一等奖1项（TraceGuard）、二等奖1项（AutoCVulFix）。仅作品赛官方名单，不含对抗赛。",
-        "schoolSource": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a"
-      }
-    }
+    "c4-network": {}
   },
   "awards": [
     {
@@ -993,58 +892,6 @@ window.SJTU_EVIDENCE = {
       "breakdown": "特等奖1项",
       "source": "https://me.sjtu.edu.cn/xwzx/77239.html",
       "coverage": "只覆盖机动学院所报项目，非全校完整总量。",
-      "status": "已核实",
-      "linkToCatalog": true
-    },
-    {
-      "contestId": "ccsp",
-      "name": "CCF大学生计算机系统与程序设计竞赛",
-      "year": 2026,
-      "count": 1,
-      "unit": "人",
-      "scope": "CCSP2026官方完整获奖表 · 上海交通大学",
-      "breakdown": "金奖1人（刘一可，第26名）",
-      "source": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml",
-      "coverage": "按官方表中上海交通大学匹配；与西安交通大学等学校严格区分。",
-      "status": "已核实",
-      "linkToCatalog": true
-    },
-    {
-      "contestId": "mcm-icm",
-      "name": "美国大学生数学建模竞赛（MCM/ICM）",
-      "year": 2026,
-      "count": 19,
-      "unit": "队",
-      "scope": "浦江国际学院领衔或参与队伍",
-      "breakdown": "Meritorious Winners 7队、Honorable Mentions 12队",
-      "source": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/",
-      "coverage": "不是交大全校总数；报道另有24队Successful Participants，记为成功参赛，不计入本条获奖数。",
-      "status": "已核实",
-      "linkToCatalog": true
-    },
-    {
-      "contestId": "asc",
-      "name": "ASC世界大学生超级计算机竞赛",
-      "year": 2026,
-      "count": 1,
-      "unit": "队",
-      "scope": "ASC26全国/国际决赛",
-      "breakdown": "一等奖，另获最佳呈现奖并参与超级团队奖",
-      "source": "https://www.asc-events.net/StudentChallenge/ASC26/final-competition.php",
-      "coverage": "同一队多个奖项只按1队记录，不推算全校其他赛季。",
-      "status": "已核实",
-      "linkToCatalog": true
-    },
-    {
-      "contestId": "ai-safety",
-      "name": "大学生人工智能安全竞赛",
-      "year": 2026,
-      "count": 2,
-      "unit": "项",
-      "scope": "第二届人工智能安全竞赛 · 作品赛",
-      "breakdown": "一等奖1项（TraceGuard）、二等奖1项（AutoCVulFix）",
-      "source": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a",
-      "coverage": "仅作品赛官方名单，不含对抗赛。",
       "status": "已核实",
       "linkToCatalog": true
     },

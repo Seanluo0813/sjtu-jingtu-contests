@@ -116,3 +116,4 @@
 
   window.JingtuContestInfo = {renderMedia,mountCourses};
 })();
+

@@ -387,3 +387,4 @@ window.JingtuSchoolResources = {
     }
   }
 };
+

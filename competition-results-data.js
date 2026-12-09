@@ -741,3 +741,4 @@ window.COMPETITION_RESULTS = [
     "checkedAt": "2026-12-09"
   }
 ];
+

@@ -600,7 +600,7 @@
     renderCourseDrill();
     const nextMappingKey=state.course+'|'+filtered.map(c=>c.id).join(',');
     if (nextMappingKey!==mappingKey) { mappingPage=0;mappingKey=nextMappingKey; }
-    const mappingPages=Math.ceil(filtered.length/mappingPageSize);
+    const mappingPages=1;
     document.querySelector('#mappingPager')?.remove();
     if (state.course && mappingPages>1) {
       const pager=document.createElement('div');pager.id='mappingPager';pager.className='mapping-pager';
@@ -608,7 +608,7 @@
       cloudViewport.before(pager);
       pager.addEventListener('click',event=>{const button=event.target.closest('[data-map-step]');if(!button||button.disabled)return;mappingPage+=Number(button.dataset.mapStep);renderAnalysis();});
     }
-    const mappingItems=filtered.slice(mappingPage*mappingPageSize,(mappingPage+1)*mappingPageSize);
+    const mappingItems=filtered;
     $('#courseCloud').innerHTML = state.course
       ? courseWordMarkup([[state.course, filtered.length]], state.course) + mappingItems.map(c => `<button type="button" class="course-word" data-contest="${esc(c.id)}" data-course="${esc(c.name)}" style="--weight:${Math.max(.28,1-c.name.length*.012)}" title="${esc(c.name)}" aria-label="查看${esc(c.name)}详情">${esc(c.name)}</button>`).join('')
       : courseWordMarkup(entries, state.course)
@@ -986,7 +986,7 @@
     const leftCount = Math.ceil(nodes.length/2), rightCount = nodes.length-leftCount;
     const pitch = mobile ? Math.max(maxHeight+24,focus.offsetHeight/2+maxHeight/2+22) : maxHeight+28;
     const phoneRows = (count,right) => count===0 ? [] : count===1 ? [right?1:-1] : count===2 ? [-1,1]
-      : count===3 ? (right?[-1,1,2]:[-2,-1,1]) : [-2,-1,1,2];
+      : Array.from({length:count},(_,i)=>i<Math.floor(count/2)?i-Math.floor(count/2):i-Math.floor(count/2)+1);
     const rows = (count,right) => mobile ? phoneRows(count,right) : Array.from({length:count},(_,i)=>i-(count-1)/2);
     const leftRows = rows(leftCount,false), rightRows=rows(rightCount,true);
     const offsets = [...leftRows,...rightRows].map(row=>row*pitch);
@@ -1431,4 +1431,3 @@
     if (missing) toast('已打开赛事目录。');
   });
 })();
-

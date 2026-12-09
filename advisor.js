@@ -146,11 +146,11 @@
       const parts=d.school.split('；').map(x=>x.replace(/。该站官方名单中交大获奖队次.*$/,'').trim()).filter(Boolean);
       const items=[];
       for (const part of parts) {
-        if (/^按赛季起始年归档/.test(part)) {
+        if (/^(按赛季起始年归档|非公告发布年)/.test(part)) {
           const award=part.split('：').slice(1).join('：').trim();
           if (award && items.length) items[items.length-1] += '：' + award;
-        } else if (!/^非公告发布年/.test(part)) items.push(part);
-        else if (items.length) items[items.length-1] += '：' + part.split('：').slice(1).join('：').trim();
+        } else if (/^(金牌|银牌|铜牌|一等奖|二等奖|三等奖|特等奖|冠军|亚军|季军)/.test(part) && items.length) items[items.length-1] += '：' + part;
+        else items.push(part);
       }
       records.push(`<article><h4>交大历年参赛记录</h4><ul class="award-record-list">${items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
     }

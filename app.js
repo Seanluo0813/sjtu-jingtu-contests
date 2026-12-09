@@ -245,6 +245,12 @@
     // 新版全年赛程甘特图
     const ganttHost = $('#calendarGantt');
     if (ganttHost) {
+      const timelineTitle = competition ? '全年比赛时间轴' : '全年报名时间轴';
+      ganttHost.closest('.calendarbox').querySelector('h3').textContent = timelineTitle;
+      ganttHost.setAttribute('aria-label',timelineTitle);
+      ganttHost.closest('.calendarbox').querySelectorAll('.gantt-legend span').forEach(item=>{
+        item.hidden = competition ? Boolean(item.querySelector('.k-registration')) : !item.querySelector('.k-registration');
+      });
       const catKey = {'算法编程':'algo','数据智能':'ai','硬件系统':'hw','工程开发':'eng','网络安全':'sec'};
       const yStr = String(state.year);
       const y0 = Date.parse(yStr + '-01-01'), y1 = Date.parse((state.year + 1) + '-01-01');
@@ -262,10 +268,10 @@
       const collectStages = c => {
         const list = [];
         const r = c.registration || {};
-        for (const w of [r, ...(r.additionalWindows || [])]) {
+        if (!competition) for (const w of [r, ...(r.additionalWindows || [])]) {
           if (w.start || w.end) list.push({ start: w.start, end: w.end, label: w.label || '报名窗口', kind: 'registration' });
         }
-        for (const d of (c.competitionDates || [])) {
+        if (competition) for (const d of (c.competitionDates || [])) {
           if (d.start || d.end) list.push({ start: d.start, end: d.end, label: d.label || '比赛日期', kind: stageKind(d.label || '', false) });
         }
         return list.filter(s => {

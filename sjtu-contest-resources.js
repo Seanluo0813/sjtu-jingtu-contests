@@ -1,5 +1,5 @@
 window.JingtuSchoolResources = {
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-09",
   "scope": "仅上海交通大学发布或由交大秘书处承办的本赛事资料",
   "contests": {
     "icpc": {
@@ -196,6 +196,86 @@ window.JingtuSchoolResources = {
     },
     "cpu26": {
       "entries": []
+    },
+    "challenge-startup": {
+      "entries": [
+        {
+          "title": "2026交大主体赛已核实 · 挑战杯 · 中国大学生创业计划竞赛",
+          "url": "https://sac.sjtu.edu.cn/index.php?a=show&c=index&catid=89&id=2942&m=content",
+          "publisher": "上海交通大学 · 校方或承办赛事平台",
+          "period": "2026年",
+          "kind": "已核实获奖报道 / 名单"
+        }
+      ]
+    },
+    "challenge-academic": {
+      "entries": [
+        {
+          "title": "2025交大学院主体赛记录 · 挑战杯 · 全国大学生课外学术科技作品竞赛",
+          "url": "https://me.sjtu.edu.cn/xwzx/77239.html",
+          "publisher": "上海交通大学 · 校方或承办赛事平台",
+          "period": "2025年",
+          "kind": "已核实获奖报道 / 名单"
+        },
+        {
+          "title": "2027第二十届挑战杯种子项目征集（机动学院）",
+          "url": "https://me.sjtu.edu.cn/index-tzgg/78152.html",
+          "publisher": "上海交通大学机械与动力工程学院",
+          "period": "2026-11-18",
+          "kind": "下一届准备 · 仅学院范围"
+        }
+      ]
+    },
+    "mcm-icm": {
+      "entries": [
+        {
+          "title": "2026交大学院历史成绩 · 美国大学生数学建模竞赛（MCM/ICM）",
+          "url": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/",
+          "publisher": "上海交通大学 · 校方或承办赛事平台",
+          "period": "2026年",
+          "kind": "已核实获奖报道 / 名单"
+        },
+        {
+          "title": "交大数学建模培训营 · 美赛入口",
+          "url": "https://anl.sjtu.edu.cn/mcm/",
+          "publisher": "上海交通大学数学建模培训营",
+          "period": "2027届入口",
+          "kind": "校内培训平台"
+        }
+      ]
+    },
+    "siemens-cup": {
+      "entries": [
+        {
+          "title": "2026交大赛项冠军已核实 · 西门子杯中国智能制造挑战赛",
+          "url": "https://news.sjtu.edu.cn/zhxw/20260824/225507.html",
+          "publisher": "上海交通大学 · 校方或承办赛事平台",
+          "period": "2026年",
+          "kind": "已核实获奖报道 / 名单"
+        }
+      ]
+    },
+    "ai-safety": {
+      "entries": [
+        {
+          "title": "2026作品赛获奖名单 · 大学生人工智能安全竞赛",
+          "url": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a",
+          "publisher": "上海交通大学 · 校方或承办赛事平台",
+          "period": "2026年",
+          "kind": "已核实获奖报道 / 名单"
+        }
+      ]
+    },
+    "iot": {
+      "entries": [
+        {
+          "title": "2026全国大学生物联网设计竞赛章程",
+          "url": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf",
+          "publisher": "上海交通大学 · 物联网竞赛秘书处",
+          "period": "2026年",
+          "kind": "交大承办赛事章程"
+        }
+      ]
     }
   }
 };

@@ -1,37 +1,44 @@
 (() => {
   'use strict';
   const data = window.CONTEST_DATA;
-  // Fail closed: only reviewed 2026 editions may enter any view or CSV.
-  const all = data.contests.filter(c => c.registration?.year === 2026 && c.yearVerification?.year === 2026 && c.yearVerification?.status === 'verified' && c.evidence?.some(e => e.eventYear === 2026) && /^https:\/\//.test(c.officialUrl || '') && ['verified','updated'].includes(c.officialLink?.status));
+  // Admission follows reviewed identity and CS suitability, independently of website availability or edition year.
+  const all = data.contests.filter(c => c.catalogVerification?.status === 'reviewed' && c.studentFit?.computing);
   const $ = s => document.querySelector(s);
   const header = $('header');
   const syncHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
   syncHeaderHeight();
   new ResizeObserver(syncHeaderHeight).observe(header);
-  const esc = v => String(v ?? '').replace(/[^；。]*?(?:待核实|未核实|未核验|待核验|未核到)[^；。]*/g,'详见赛事通知').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const grades = v => v.map(n => ['','大一','大二','大三','大四'][n]).join(' / ');
   const ext = '<img src="assets/icons/external.svg" width="14" height="14" alt="">';
-  const categories = ['算法编程','数据智能','硬件系统','工程开发','网络安全'];
+  const categories = ['算法编程','数据智能','硬件系统','工程开发','网络安全','综合科创'];
   const byId = id => all.find(c => c.id === id);
   const safeUrl = value => /^https?:\/\//.test(value || '') ? esc(value) : '#explore';
   function officialEntry(c, className = '') {
-    if (!c.officialUrl) return `<span class="official-unavailable" role="status">官网暂不可用</span>`;
+    if (!c.officialUrl || c.officialLink?.status === 'unavailable') return `<button type="button" class="${esc(className)} official-unavailable" disabled aria-disabled="true">赛事官网暂不可访问</button>`;
     return `<a class="${esc(className)}" href="${safeUrl(c.officialUrl)}" target="_blank" rel="noopener">${esc(c.officialLink?.label || '前往赛事官网')} ${ext}</a>`;
+  }
+  function sourceCanOpen(c,url) {
+    if (!url) return false;
+    if ((window.COMPETITION_RESULTS||[]).some(r=>r.contestId===c.id && r.source===url && r.sourceAccess===200)) return true;
+    try { return c.officialLink?.status!=='unavailable' || new URL(url).hostname!==new URL(c.officialUrlCandidate).hostname; } catch { return false; }
   }
   function officialNotice(c) {
     const info = c.officialLink;
     if (!info) return '';
-    return `<p class="official-note">${esc(info.note)} <span>核查：${esc(info.checkedAt)}</span>${info.reference && !c.officialUrl ? ` <a href="${safeUrl(info.reference.url)}" target="_blank" rel="noopener">${esc(info.reference.label)}</a>` : ''}</p>`;
+    return `<p class="official-note">${esc(info.note)} <span>核查：${esc(info.checkedAt)}</span>${info.reference && !c.officialUrl && sourceCanOpen(c,info.reference.url) ? ` <a href="${safeUrl(info.reference.url)}" target="_blank" rel="noopener">${esc(info.reference.label)}</a>` : ''}</p>`;
   }
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem('jingtu.saved.v1') || '[]').filter(id => byId(id))); } catch {}
   const state = {course:'', search:'', category:'', grade:'', format:'', saved:false, selected:all[0]?.id, compare:[], month:null, year:null};
   let filtered = all;
   let toastTimer;
+  let mappingPage=0, mappingKey='';
+  const mappingPageSize=8;
   const toast = message => { $('#toast').textContent = message; $('#toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2400); };
   const count = (list, field) => list.reduce((result,c) => { for (const value of [].concat(c[field] || [])) result[value] = (result[value] || 0) + 1; return result; }, {});
   function matchParentFilters(c) {
-    const text = [c.name,c.catalogName,c.category,c.summary,...c.courses,...(c.tags || []),...(c.searchKeywords || []).map(keyword=>keyword.term)].join(' ').toLowerCase();
+    const text = [c.name,c.catalogName,c.category,c.activityType,c.summary,...c.courses,...(c.tags || []),...(c.searchKeywords || []).map(keyword=>keyword.term)].join(' ').toLowerCase();
     return (!state.search || text.includes(state.search.toLowerCase())) && (!state.category || c.category === state.category) && (!state.grade || c.grades.includes(Number(state.grade))) && (!state.format || c.teamFormat.includes(state.format)) && (!state.saved || saved.has(c.id));
   }
   function match(c) {
@@ -122,7 +129,7 @@
     const gradeLabel = ["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)];
     const wm = window.JingtuAdvisor.wheelMeta(c);
     const mediaUrl = contestArtworkUrl(c);
-    const editionShort = String(c.registration?.edition || '2026 届').split('·')[0].trim().slice(0, 12);
+    const editionShort = String(c.registration?.edition || '届次待核实').split('·')[0].trim().slice(0, 12);
     const ctaLabel = viewing ? '正在右侧查看 · 定位详情' : '查看此赛事详情';
     return `<div class="contest-item${viewing ? ' active' : ''}${expanded ? ' is-expanded' : ''}"${viewing ? ' aria-current="true"' : ''} data-select="${esc(c.id)}" data-index="${num}" style="--wf-media:url('${mediaUrl}')">` +
       `<span class="wf-riding-badge is-${esc(wm.badgeKind)}"><i aria-hidden="true"></i>${esc(wm.badge)}</span>` +
@@ -186,10 +193,10 @@
     detailId = c?.id;
     if (!c) { $('#detail').innerHTML = '<div class="empty-state"><span class="empty-icon">⌕</span><h3>暂无赛事详情</h3><p>调整筛选条件后，从赛事列表打开详情。</p></div>'; return; }
     const r = c.registration;
-    $('#detail').innerHTML = `<div class="contest-detail-art" aria-hidden="true" style="--contest-art:url('${contestArtworkUrl(c)}')"></div><a class="mobile-catalog-back" href="#explore" data-return-contest="${esc(c.id)}">返回赛事列表</a><div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${String(c.catalogNumber).padStart(2,'0')}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
-      <div class="badges"><span class="badge red">2026 当届资料</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
-      <div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>
-      <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong></div></div>
+    $('#detail').innerHTML = `<div class="contest-detail-art" aria-hidden="true" style="--contest-art:url('${contestArtworkUrl(c)}')"></div><a class="mobile-catalog-back" href="#explore" data-return-contest="${esc(c.id)}">返回赛事列表</a><div class="detail-heading" data-mark="${esc(c.id.toUpperCase().slice(0,14))}"><div><p class="detail-category">${esc(c.category)} · ${["","大一入门","大二进阶","大三实践","大四综合"][recommendedYear(c)]} <span>CATALOG / ${c.catalogNumber ? String(c.catalogNumber).padStart(2,'0') : '补充项目'}</span></p><h2>${esc(c.name)}</h2></div><button class="savebutton ${saved.has(c.id)?'is-saved':''}" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★ 已收藏':'☆ 收藏'}</button></div>
+      <div class="badges"><span class="badge">${esc(c.professionalFocus)}</span><span class="badge red">${esc(c.activityType || '竞赛')} · ${esc(c.registration.year || '届次待核实')}</span><span class="badge">${esc(c.teamFormat)}</span><span class="badge">${esc(c.deliveryMode)}</span></div><p class="detail-summary">${esc(c.summary)}</p>
+      <p class="detail-note student-fit"><strong>计算机学生参与方向：</strong>${esc(c.studentFit?.note || '算法、软件与信息技术相关任务')}</p><div class="detail-actions">${officialEntry(c, 'primary')}<button class="secondary" data-compare="${esc(c.id)}" aria-pressed="${state.compare.includes(c.id)}">${state.compare.includes(c.id)?'已加入对比 ✓':'＋ 加入对比'}</button></div>${officialNotice(c)}
+      <div class="info-grid"><div class="info-card"><span>报名时间</span><strong>${esc(r.windowText)}</strong>${(r.additionalWindows || []).map(w=>`<small class="window-extra">${esc(w.label)}：${esc(w.start || '开始日待核实')} — ${esc(w.end || '截止日待核实')}</small>`).join('')}<small>${esc(r.edition || r.year || '届次见报名通知')}</small></div><div class="info-card"><span>建议备赛起点</span><strong>${grades([recommendedYear(c)])}</strong><small>${esc(c.gradeReason || '结合课程基础与备赛任务整理')}</small></div><div class="info-card"><span>组队与赛制</span><strong>${esc(c.teamSize)}</strong><small>${esc(c.deliveryMode)}</small></div><div class="info-card"><span>参赛资格</span><strong>${esc(c.eligibility)}</strong><small>${esc(c.undergraduateScope)}</small></div></div>
       <section id="contestQuestions" class="detail-section contest-questions"></section>
       <section class="detail-section contest-coverage"><div class="detail-section-head"><h3>相关赛事信息</h3><span title="同一平台按已核对作品的播放量、阅读量或赞同数选取">各平台高热内容 · ${esc(data.meta.socialChecked)}</span></div><div id="contestMedia"></div></section>
       <section class="detail-section"><div id="contestCourses"></div><div class="prep-check"><h4>备赛难点自测</h4><p>${esc(prepPrompt(c))}</p></div></section>
@@ -481,7 +488,7 @@
     }
     if (analysisView !== 'cloud' || !cloudViewport.clientWidth) return;
     // A different parent filter may have changed both the words and their sizes.
-    const candidates = all.filter(matchParentFilters).sort((a,b) => recommendedYear(a) - recommendedYear(b) || a.catalogNumber - b.catalogNumber);
+    const candidates = all.filter(matchParentFilters).sort((a,b) => (a.professionalPriority-b.professionalPriority) || recommendedYear(a) - recommendedYear(b) || a.catalogNumber - b.catalogNumber);
     const parentEntries = Object.entries(count(candidates, 'courses')).sort((a,b) => b[1] - a[1]);
     const key = JSON.stringify(parentEntries);
     if (!rootCloudSnapshot.length || rootCloudKey !== key) {
@@ -590,8 +597,19 @@
       movingBackdrop = null;
     } else setCourseBackdrop(entries);
     renderCourseDrill();
+    const nextMappingKey=state.course+'|'+filtered.map(c=>c.id).join(',');
+    if (nextMappingKey!==mappingKey) { mappingPage=0;mappingKey=nextMappingKey; }
+    const mappingPages=Math.ceil(filtered.length/mappingPageSize);
+    document.querySelector('#mappingPager')?.remove();
+    if (state.course && mappingPages>1) {
+      const pager=document.createElement('div');pager.id='mappingPager';pager.className='mapping-pager';
+      pager.innerHTML=`<button type="button" data-map-step="-1" ${mappingPage===0?'disabled':''}>上一组</button><span>${mappingPage*8+1}—${Math.min(filtered.length,(mappingPage+1)*8)} / ${filtered.length} 项</span><button type="button" data-map-step="1" ${mappingPage===mappingPages-1?'disabled':''}>下一组</button>`;
+      cloudViewport.before(pager);
+      pager.addEventListener('click',event=>{const button=event.target.closest('[data-map-step]');if(!button||button.disabled)return;mappingPage+=Number(button.dataset.mapStep);renderAnalysis();});
+    }
+    const mappingItems=filtered.slice(mappingPage*mappingPageSize,(mappingPage+1)*mappingPageSize);
     $('#courseCloud').innerHTML = state.course
-      ? courseWordMarkup([[state.course, filtered.length]], state.course) + filtered.map(c => `<button type="button" class="course-word" data-contest="${esc(c.id)}" data-course="${esc(c.name)}" style="--weight:${Math.max(.28,1-c.name.length*.012)}" title="${esc(c.name)}" aria-label="查看${esc(c.name)}详情">${esc(c.name)}</button>`).join('')
+      ? courseWordMarkup([[state.course, filtered.length]], state.course) + mappingItems.map(c => `<button type="button" class="course-word" data-contest="${esc(c.id)}" data-course="${esc(c.name)}" style="--weight:${Math.max(.28,1-c.name.length*.012)}" title="${esc(c.name)}" aria-label="查看${esc(c.name)}详情">${esc(c.name)}</button>`).join('')
       : courseWordMarkup(entries, state.course)
       || (state.course ? '<p class="muted">当前筛选下没有共同出现的其他课程</p>' : noCourses);
     const bars = entries.map(([name,n]) => `<button type="button" class="rank-row" data-course="${esc(name)}" aria-label="${esc(name)}：${n}项关联赛事，点击筛选"><span>${esc(name)}</span><span class="rank-track" aria-hidden="true"><i style="width:${n / peak * 100}%"></i></span><b>${n} 项</b></button>`);
@@ -1150,7 +1168,7 @@
     if (!cs.length) { $('#compareDialog').close(); return; }
     const rows = [
       ['方向', c => esc(c.category)],
-      ['目录收录', c => `${esc(c.level)} · 目录序号 ${c.catalogNumber}`],
+      ['目录收录', c => `${esc(c.level)} · ${c.catalogNumber ? '目录序号 '+c.catalogNumber : '补充收录'}`],
       ['建议备赛起点', c => grades([recommendedYear(c)])],
       ['已收录赛程', c => (c.competitionDates || []).map(d => esc(d.start===d.end?d.start:d.start+' 至 '+d.end)).join('、') || '见赛事通知'],
       ['报名窗口', c => esc(c.registration.windowText)],
@@ -1176,7 +1194,7 @@
     lastAnalysis = key;
   }
   function render({selection} = {}) {
-    filtered = all.filter(match).sort((a,b)=>recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
+    filtered = all.filter(match).sort((a,b)=>(a.professionalPriority-b.professionalPriority)||recommendedYear(a)-recommendedYear(b)||a.catalogNumber-b.catalogNumber);
     const filterKey = JSON.stringify([state.search,state.category,state.course,state.grade,state.format,state.saved]);
     const ids = filtered.map(c=>c.id).join('|');
     if (selection) { state.selected = selection; wheelExpandedId = selection; wheelCollapsed = false; }
@@ -1374,8 +1392,8 @@
   function exportSavedContests() {
     const collection=all.filter(contest=>saved.has(contest.id));
     if (!collection.length) { toast('请先收藏赛事'); return; }
-    const cols=['赛事','榜单序号','方向','级别','建议年级','报名届次','报名窗口','交大校内资料说明','附加报名记录','开始日期','截止日期','日期核验','建议备赛起点','已收录比赛日期','赛程来源','个人/团队','人数','线上/线下','课程关联','官网','官网状态','官网核查日期','交大资料链接','2026资料访问日期'];
-    const rows=collection.map(c=>[c.name,c.catalogNumber,c.category,c.level,grades(c.grades),c.registration.edition,c.registration.windowText,schoolResourceInfo(c).note,(c.registration.additionalWindows || []).map(w=>`${w.label}: ${w.start || '开始日待核实'} — ${w.end || '截止日待核实'}`).join('；'),c.registration.start,c.registration.end,c.registration.status,grades([recommendedYear(c)]),(c.competitionDates || []).map(d=>[d.label,d.start,d.end].join(' / ')).join('；'),(c.competitionDates || []).map(d=>d.sourceUrl).join(' | '),c.teamFormat,c.teamSize,c.deliveryMode,c.courses.join('、'),c.officialUrl || '官网暂不可用',c.officialLink?.note || '',c.officialLink?.checkedAt || '',schoolResourceInfo(c).entries.map(e=>e.url).join(' | '),data.meta.accessed]);
+    const cols=['赛事','榜单序号','方向','级别','建议年级','报名届次','报名窗口','交大校内资料说明','附加报名记录','开始日期','截止日期','日期核验','建议备赛起点','已收录比赛日期','赛程来源','个人/团队','人数','线上/线下','课程关联','官网','官网状态','官网核查日期','交大资料链接','资料核查日期','活动类型','专业定位','本科适用范围','计算机学生参与方向','全国获奖数据状态','获奖数据来源','交大获奖记录'];
+    const rows=collection.map(c=>[c.name,c.catalogNumber,c.category,c.level,grades(c.grades),c.registration.edition,c.registration.windowText,schoolResourceInfo(c).note,(c.registration.additionalWindows || []).map(w=>`${w.label}: ${w.start || '开始日待核实'} — ${w.end || '截止日待核实'}`).join('；'),c.registration.start,c.registration.end,c.registration.status,grades([recommendedYear(c)]),(c.competitionDates || []).map(d=>[d.label,d.start,d.end].join(' / ')).join('；'),(c.competitionDates || []).map(d=>d.sourceUrl).join(' | '),c.teamFormat,c.teamSize,c.deliveryMode,c.courses.join('、'),c.officialUrl || '赛事官网暂不可访问',c.officialLink?.note || '',c.officialLink?.checkedAt || '',schoolResourceInfo(c).entries.map(e=>e.url).join(' | '),data.meta.accessed,c.activityType,c.professionalFocus,c.undergraduateScope,c.studentFit?.note,(window.COMPETITION_RESULTS || []).find(r=>r.contestId===c.id)?.status,(window.COMPETITION_RESULTS || []).find(r=>r.contestId===c.id)?.source,(window.SJTU_EVIDENCE?.awards || []).filter(r=>r.contestId===c.id).map(r=>`${r.year} / ${r.scope || ''} / ${r.breakdown || r.award || ''} / ${r.count ?? ''}${r.unit || ''} / ${r.source}`).join('；')]);
     const cell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
     const blob=new Blob(['\ufeff'+[cols,...rows].map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='竞途-已收藏赛事.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(`已导出 ${collection.length} 项收藏赛事`);
   }

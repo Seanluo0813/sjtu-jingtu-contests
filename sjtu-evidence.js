@@ -1,13 +1,13 @@
 window.SJTU_EVIDENCE = {
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-09",
   "generalChannel": "https://scscontest.sjtu.edu.cn/",
   "schoolPolicy": "https://www.cs.sjtu.edu.cn/xsgz-tzgg-txgz/1843.html",
   "collegePolicy": "https://www.cs.sjtu.edu.cn/bks_notice/1856.html",
   "contests": {
     "icpc": {
       "difficulty": {
-        "school": "北京总部2024—2025及2025—2026赛季官方名单确认交大多站金、银、铜牌。交大参考按赛站逐条展示，按赛季起始年归档；跨站队次不等于不同团队数。",
-        "schoolSource": "https://icpc.pku.edu.cn/hjmd/index.htm"
+        "school": "2024年 · 2024—2025赛季 · 成都；按赛季起始年归档，非公告发布年：银牌3队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2024年 · 2024—2025赛季 · 杭州；按赛季起始年归档，非公告发布年：金牌1队、银牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2024年 · 2024—2025赛季 · 上海；按赛季起始年归档，非公告发布年：金牌2队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2024年 · 2024—2025赛季 · 沈阳；按赛季起始年归档，非公告发布年：金牌1队、铜牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2024年 · 2024—2025赛季 · 昆明；按赛季起始年归档，非公告发布年：金牌1队、银牌2队、铜牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2024年 · 2024—2025赛季 · 西安（EC Final）；按赛季起始年归档，非公告发布年：金牌1队、银牌3队、铜牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 西安；按赛季起始年归档，非公告发布年：金牌2队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 成都；按赛季起始年归档，非公告发布年：金牌2队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 武汉；按赛季起始年归档，非公告发布年：金牌1队、银牌2队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 南京；按赛季起始年归档，非公告发布年：金牌2队、银牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 沈阳；按赛季起始年归档，非公告发布年：金牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 上海；按赛季起始年归档，非公告发布年：金牌3队、铜牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。；2025年 · 2025—2026赛季 · 杭州（EC Final）；按赛季起始年归档，非公告发布年：金牌3队、银牌1队。该站官方名单中交大获奖队次；同队跨站获奖分别记录，不能合计为不同团队数。",
+        "schoolSource": "https://icpc.pku.edu.cn/docs/2026-09/4170dfc641a34387aaafb12aa0ffef1a.pdf"
       }
     },
     "cumcm": {
@@ -31,8 +31,8 @@ window.SJTU_EVIDENCE = {
         }
       ],
       "difficulty": {
-        "school": "2026 年 · 全国组委会本科组正式名单，学校名称为上海交通大学：本科组一等奖 2 队、二等奖 8 队。仅为该来源范围内记录。",
-        "schoolSource": "https://www.mcm.edu.cn/html_cn/node/47aec5bdb067c99dd06221e9f7462d61.html",
+        "school": "2021年 · 高晓沨教授组织的数学建模培训营，2021 赛季：全国一等奖 5 项、二等奖 6 项。报道或指定名单范围内的记录，不代表全校年度总数；2026年 · 全国组委会本科组正式名单，学校名称为上海交通大学：本科组一等奖 2 队、二等奖 8 队。报道或指定名单范围内的记录，不代表全校年度总数；2024年 · 游天明、陈诺严、陈静怡团队；2025年校方课程通知回溯确认：全国一等奖 1 项；另获北太天元数模之星（不重复计为另一支获奖队）。指定团队或学院报道，不代表全校年度总数；2025年 · 2025年参与校内赛的团队；2026年校内赛通知回溯；仅计全国奖：全国二等奖 1 项；另有上海市一等奖1项、二等奖2项，不计入本条全国奖数量。指定团队或学院报道，不代表全校年度总数",
+        "schoolSource": "https://si.sjtu.edu.cn/content/news-detail?menuIds=3%2C26%2C28&params=f6892470024a47358d34da787ad6a086",
         "rate": {
           "label": "2026 本科组全国一等奖或二等奖获奖队占比",
           "numerator": 1494,
@@ -79,7 +79,7 @@ window.SJTU_EVIDENCE = {
         }
       ],
       "difficulty": {
-        "school": "2026年英特尔杯嵌入式AI专题赛：一等奖1项、二等奖1项、三等奖2项；按组委会名单逐队核对。",
+        "school": "2026年 · 组委会2026年7月22日名单中上海交通大学的4支队伍：一等奖1项、二等奖1项、三等奖2项。本届嵌入式AI专题赛指定获奖名单；不含上海市TI杯等其他赛项",
         "schoolSource": "https://nuedc.sjtu.edu.cn/CN/show.aspx?info_lb=1&info_id=1345&flag=1"
       }
     },
@@ -98,7 +98,7 @@ window.SJTU_EVIDENCE = {
         }
       ],
       "difficulty": {
-        "school": "2025 年 · 云汉交龙战队，2025 赛季：全国总冠军 1 项。仅为该来源范围内记录。",
+        "school": "2025年 · 云汉交龙战队，2025 赛季：全国总冠军 1 项。报道或指定名单范围内的记录，不代表全校年度总数；2023年 · 云汉交龙战队；2025年校方报道回溯确认该赛季夺冠：全国总冠军 1 项。指定团队或学院报道，不代表全校年度总数；2024年 · 云汉交龙战队；2025年校方报道回溯确认该赛季夺冠：全国总冠军 1 项。指定团队或学院报道，不代表全校年度总数",
         "schoolSource": "https://news.sjtu.edu.cn/jdyw/20250807/213490.html",
         "layers": "完整形态进度视频考核",
         "source": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1909",
@@ -117,7 +117,7 @@ window.SJTU_EVIDENCE = {
     },
     "computer-design": {
       "difficulty": {
-        "school": "2024 年 · 软件应用与开发类；徐宇飞、陈冠宇、林中阳；Mirai僵尸网络威胁狩猎系统：全国一等奖 1 项。仅为该来源范围内记录。",
+        "school": "2024年 · 软件应用与开发类；徐宇飞、陈冠宇、林中阳；Mirai僵尸网络威胁狩猎系统：全国一等奖 1 项。指定团队或学院报道，不代表全校年度总数",
         "schoolSource": "https://infosec.sjtu.edu.cn/NewsDetail.aspx?id=1345"
       }
     },
@@ -140,7 +140,7 @@ window.SJTU_EVIDENCE = {
     },
     "lanqiao": {
       "difficulty": {
-        "school": "2023 年 · 密西根学院报道的三名学生；软件赛总决赛：C/C++大学A组一等奖1项；Python A组二等奖1项；Web大学组二等奖1项。仅为该来源范围内记录。",
+        "school": "2023年 · 密西根学院报道的三名学生；软件赛总决赛：C/C++大学A组一等奖1项；Python A组二等奖1项；Web大学组二等奖1项。指定团队或学院报道，不代表全校年度总数",
         "schoolSource": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2023-07-26/140227/"
       }
     },
@@ -162,7 +162,7 @@ window.SJTU_EVIDENCE = {
     },
     "embedded": {
       "difficulty": {
-        "school": "2025 年 · 学校报道的芯片应用赛道参赛团队：全国一等奖 2 项。仅为该来源范围内记录。",
+        "school": "2025年 · 学校报道的芯片应用赛道参赛团队：全国一等奖 2 项。报道或指定名单范围内的记录，不代表全校年度总数",
         "schoolSource": "https://news.sjtu.edu.cn/jdyw/20250826/213812.html",
         "layers": "初赛 → 分赛区复赛 → 全国总决赛",
         "source": "https://www.czu.cn/_t454/2026/0310/c6a170690/pagem.htm",
@@ -224,8 +224,8 @@ window.SJTU_EVIDENCE = {
     },
     "robocup-china": {
       "difficulty": {
-        "school": "2026 年 · 浦江国际学院报道；智能车挑战赛标准竞速赛、航天器设计与空间机器人创新创意赛：标准竞速赛冠军1项；创新创意赛亚军1项；名次不擅自换算奖项等级。仅为该来源范围内记录。",
-        "schoolSource": "https://gc.sjtu.edu.cn/cn/news-cn/campus-life-zh/2026-11-12/165860/"
+        "school": "2026年 · 浦江国际学院报道；智能车挑战赛标准竞速赛、航天器设计与空间机器人创新创意赛：标准竞速赛冠军1项；创新创意赛亚军1项；名次不擅自换算奖项等级。指定团队或学院报道，不代表全校年度总数；2025年 · 巴黎卓越工程师学院报道的团队；人形机器人接力赛及乒乓球机器人赛：全国一等奖2项（接力冠军、乒乓球季军）；全国三等奖1项。指定团队或学院报道，不代表全校年度总数",
+        "schoolSource": "https://speit.sjtu.edu.cn/about/news/38212"
       }
     },
     "raicom": {
@@ -246,8 +246,8 @@ window.SJTU_EVIDENCE = {
         }
       ],
       "difficulty": {
-        "school": "2024 年 · 上海交大航模队，微型无人机赛项：全国一等奖 2 项、二等奖 1 项。仅为该来源范围内记录。",
-        "schoolSource": "https://news.sjtu.edu.cn/jdyw/20240908/201631.html"
+        "school": "2024年 · 上海交大航模队，微型无人机赛项：全国一等奖 2 项、二等奖 1 项。报道或指定名单范围内的记录，不代表全校年度总数；2023年 · 船建学院乔磊指导；谭桐、张睿逸、李祥泓；机器人创新赛：全国一等奖 1 项。指定团队或学院报道，不代表全校年度总数",
+        "schoolSource": "https://oe.sjtu.edu.cn/msg.php?id=1232&t="
       }
     },
     "iscc": {
@@ -312,8 +312,8 @@ window.SJTU_EVIDENCE = {
         }
       ],
       "difficulty": {
-        "school": "2026 年 · ISTeam，A 类企业命题组：全国一等奖 1 项。仅为该来源范围内记录。",
-        "schoolSource": "https://news.sjtu.edu.cn/jdyw/20260831/225599.html"
+        "school": "2026年 · ISTeam，A 类企业命题组：全国一等奖 1 项。报道或指定名单范围内的记录，不代表全校年度总数；2026年 · Artificial Idiot；人工智能专项赛道D类；团队编号T2603740：全国三等奖 1 项。指定团队或学院报道，不代表全校年度总数",
+        "schoolSource": "https://www.fwwb.org.cn/news/show/661"
       }
     },
     "c4-bigdata": {
@@ -416,6 +416,92 @@ window.SJTU_EVIDENCE = {
           "source": "https://www.nscscc.com/?p=940"
         }
       ]
+    },
+    "innovation-china": {},
+    "challenge-academic": {
+      "difficulty": {
+        "school": "2025年 · 第十九届全国主体赛 · 机动学院报道：特等奖1项。只覆盖机动学院所报项目，非全校完整总量。",
+        "schoolSource": "https://me.sjtu.edu.cn/xwzx/77239.html"
+      }
+    },
+    "challenge-startup": {
+      "difficulty": {
+        "school": "2026年 · 第十五届全国主体赛：特等奖3项、一等奖2项、三等奖1项。交大主体赛校方报道；不含其他专项或全国总量。；2024年 · 第十四届全国主体赛：金奖2项、铜奖4项。主体赛6项；国际邀请赛铜奖2项另列，不混入主体赛。",
+        "schoolSource": "https://news.sjtu.edu.cn/jdyw/20241106/203713.html"
+      }
+    },
+    "innovation-training": {},
+    "siemens-cup": {
+      "difficulty": {
+        "school": "2026年 · 第二十届CIMC · 工业硬件研发方向赛题二：特等奖、该赛项全国冠军。AAII探索者队；不是整个赛事全部方向总冠军。",
+        "schoolSource": "https://news.sjtu.edu.cn/zhxw/20260824/225507.html"
+      }
+    },
+    "ic-innovation": {},
+    "ciscn": {},
+    "chinaus-maker": {},
+    "robocon": {},
+    "robot-creative": {},
+    "ican": {},
+    "iot": {},
+    "statistical-modeling": {},
+    "c4-mobile": {},
+    "c4-network": {},
+    "csp": {},
+    "ccsp": {
+      "difficulty": {
+        "school": "2026年 · CCSP2026官方完整获奖表 · 上海交通大学：金奖1人（刘一可，第26名）。按官方表中上海交通大学匹配；与西安交通大学等学校严格区分。",
+        "schoolSource": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml",
+        "rate": {
+          "year": 2026,
+          "numerator": 240,
+          "denominator": 399,
+          "unit": "人",
+          "label": "金银铜获奖人数 / 当届现场参赛人数",
+          "caveat": "按CCSP2026同一届现场个人参赛人数计算，不是全部CSP认证考生的获奖比例。",
+          "source": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml"
+        }
+      }
+    },
+    "ccpc": {},
+    "pat": {},
+    "software-testing": {},
+    "computer-games": {},
+    "bdci": {},
+    "mcm-icm": {
+      "difficulty": {
+        "school": "2026年 · 浦江国际学院领衔或参与队伍：Meritorious Winners 7队、Honorable Mentions 12队。不是交大全校总数；报道另有24队Successful Participants，记为成功参赛，不计入本条获奖数。",
+        "schoolSource": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/"
+      }
+    },
+    "shenzhen-cup": {},
+    "huawei-codecraft": {},
+    "shanghai-computer": {},
+    "teddy": {},
+    "tianchi": {},
+    "cross-strait": {},
+    "matibei": {},
+    "digital-literacy": {},
+    "software-innovation": {},
+    "domestic-software": {},
+    "computer-ability": {},
+    "h3c": {},
+    "c4-embedded": {},
+    "c4-interaction": {},
+    "wutong": {},
+    "zte": {},
+    "c4-aigc": {},
+    "asc": {
+      "difficulty": {
+        "school": "2026年 · ASC26全国/国际决赛：一等奖，另获最佳呈现奖并参与超级团队奖。同一队多个奖项只按1队记录，不推算全校其他赛季。",
+        "schoolSource": "https://www.asc-events.net/StudentChallenge/ASC26/final-competition.php"
+      }
+    },
+    "ai-safety": {
+      "difficulty": {
+        "school": "2026年 · 第二届人工智能安全竞赛 · 作品赛：一等奖1项（TraceGuard）、二等奖1项（AutoCVulFix）。仅作品赛官方名单，不含对抗赛。",
+        "schoolSource": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a"
+      }
     }
   },
   "awards": [
@@ -870,6 +956,110 @@ window.SJTU_EVIDENCE = {
         "26 Gold 上海交通大学 霞染长空 俞勇 黄佳瑞 钱智煊 林乐逍",
         "38 Silver 上海交通大学 启明星 俞勇 杨崇烨 李俊毅 唐星珣"
       ]
+    },
+    {
+      "contestId": "challenge-startup",
+      "name": "挑战杯 · 中国大学生创业计划竞赛",
+      "year": 2026,
+      "count": 6,
+      "unit": "项",
+      "scope": "第十五届全国主体赛",
+      "breakdown": "特等奖3项、一等奖2项、三等奖1项",
+      "source": "https://sac.sjtu.edu.cn/index.php?a=show&c=index&catid=89&id=2942&m=content",
+      "coverage": "交大主体赛校方报道；不含其他专项或全国总量。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "challenge-startup",
+      "name": "挑战杯 · 中国大学生创业计划竞赛",
+      "year": 2024,
+      "count": 6,
+      "unit": "项",
+      "scope": "第十四届全国主体赛",
+      "breakdown": "金奖2项、铜奖4项",
+      "source": "https://news.sjtu.edu.cn/jdyw/20241106/203713.html",
+      "coverage": "主体赛6项；国际邀请赛铜奖2项另列，不混入主体赛。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "challenge-academic",
+      "name": "挑战杯 · 全国大学生课外学术科技作品竞赛",
+      "year": 2025,
+      "count": 1,
+      "unit": "项",
+      "scope": "第十九届全国主体赛 · 机动学院报道",
+      "breakdown": "特等奖1项",
+      "source": "https://me.sjtu.edu.cn/xwzx/77239.html",
+      "coverage": "只覆盖机动学院所报项目，非全校完整总量。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "ccsp",
+      "name": "CCF大学生计算机系统与程序设计竞赛",
+      "year": 2026,
+      "count": 1,
+      "unit": "人",
+      "scope": "CCSP2026官方完整获奖表 · 上海交通大学",
+      "breakdown": "金奖1人（刘一可，第26名）",
+      "source": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-10-28/943983.shtml",
+      "coverage": "按官方表中上海交通大学匹配；与西安交通大学等学校严格区分。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "mcm-icm",
+      "name": "美国大学生数学建模竞赛（MCM/ICM）",
+      "year": 2026,
+      "count": 19,
+      "unit": "队",
+      "scope": "浦江国际学院领衔或参与队伍",
+      "breakdown": "Meritorious Winners 7队、Honorable Mentions 12队",
+      "source": "https://gc.sjtu.edu.cn/cn/off-the-press-zh/2026-06-01/162094/",
+      "coverage": "不是交大全校总数；报道另有24队Successful Participants，记为成功参赛，不计入本条获奖数。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "asc",
+      "name": "ASC世界大学生超级计算机竞赛",
+      "year": 2026,
+      "count": 1,
+      "unit": "队",
+      "scope": "ASC26全国/国际决赛",
+      "breakdown": "一等奖，另获最佳呈现奖并参与超级团队奖",
+      "source": "https://www.asc-events.net/StudentChallenge/ASC26/final-competition.php",
+      "coverage": "同一队多个奖项只按1队记录，不推算全校其他赛季。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "ai-safety",
+      "name": "大学生人工智能安全竞赛",
+      "year": 2026,
+      "count": 2,
+      "unit": "项",
+      "scope": "第二届人工智能安全竞赛 · 作品赛",
+      "breakdown": "一等奖1项（TraceGuard）、二等奖1项（AutoCVulFix）",
+      "source": "https://ai-contest.sjtu.edu.cn/attachments/2026第二届大学生人工智能安全竞赛作品赛获奖名单.pdf?v=20260830a",
+      "coverage": "仅作品赛官方名单，不含对抗赛。",
+      "status": "已核实",
+      "linkToCatalog": true
+    },
+    {
+      "contestId": "siemens-cup",
+      "name": "西门子杯中国智能制造挑战赛",
+      "year": 2026,
+      "count": 1,
+      "unit": "队",
+      "scope": "第二十届CIMC · 工业硬件研发方向赛题二",
+      "breakdown": "特等奖、该赛项全国冠军",
+      "source": "https://news.sjtu.edu.cn/zhxw/20260824/225507.html",
+      "coverage": "AAII探索者队；不是整个赛事全部方向总冠军。",
+      "status": "已核实",
+      "linkToCatalog": true
     }
   ],
   "relatedAwards": [
@@ -892,26 +1082,27 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "icpc",
       "status": "有核实记录",
-      "note": "已逐站核对2024—2025、2025—2026赛季官方获奖附件；按赛季起始年归档，同队跨站按队次列出，不与全球总决赛合并。",
+      "note": "2024年 2024—2025赛季 · 成都；按赛季起始年归档，非公告发布年：银牌3队；2024年 2024—2025赛季 · 杭州；按赛季起始年归档，非公告发布年：金牌1队、银牌1队；2024年 2024—2025赛季 · 上海；按赛季起始年归档，非公告发布年：金牌2队；2024年 2024—2025赛季 · 沈阳；按赛季起始年归档，非公告发布年：金牌1队、铜牌1队；2024年 2024—2025赛季 · 昆明；按赛季起始年归档，非公告发布年：金牌1队、银牌2队、铜牌1队；2024年 2024—2025赛季 · 西安（EC Final）；按赛季起始年归档，非公告发布年：金牌1队、银牌3队、铜牌1队；2025年 2025—2026赛季 · 西安；按赛季起始年归档，非公告发布年：金牌2队；2025年 2025—2026赛季 · 成都；按赛季起始年归档，非公告发布年：金牌2队；2025年 2025—2026赛季 · 武汉；按赛季起始年归档，非公告发布年：金牌1队、银牌2队；2025年 2025—2026赛季 · 南京；按赛季起始年归档，非公告发布年：金牌2队、银牌1队；2025年 2025—2026赛季 · 沈阳；按赛季起始年归档，非公告发布年：金牌1队；2025年 2025—2026赛季 · 上海；按赛季起始年归档，非公告发布年：金牌3队、铜牌1队；2025年 2025—2026赛季 · 杭州（EC Final）；按赛季起始年归档，非公告发布年：金牌3队、银牌1队",
       "years": [
-        2025,
-        2024
+        2024,
+        2025
       ]
     },
     {
       "contestId": "cumcm",
       "status": "有核实记录",
-      "note": "已核实 3 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2021年 高晓沨教授组织的数学建模培训营，2021 赛季：全国一等奖 5 项、二等奖 6 项；2026年 全国组委会本科组正式名单，学校名称为上海交通大学：本科组一等奖 2 队、二等奖 8 队；2024年 游天明、陈诺严、陈静怡团队；2025年校方课程通知回溯确认：全国一等奖 1 项；另获北太天元数模之星（不重复计为另一支获奖队）；2025年 2025年参与校内赛的团队；2026年校内赛通知回溯；仅计全国奖：全国二等奖 1 项；另有上海市一等奖1项、二等奖2项，不计入本条全国奖数量",
       "years": [
-        2026,
+        2021,
+        2024,
         2025,
-        2024
+        2026
       ]
     },
     {
       "contestId": "nuedc",
       "status": "有核实记录",
-      "note": "已核实2026年嵌入式AI专题赛4支获奖队；与上海市TI杯、全国常规赛分开统计。",
+      "note": "2026年 组委会2026年7月22日名单中上海交通大学的4支队伍：一等奖1项、二等奖1项、三等奖2项",
       "years": [
         2026
       ]
@@ -919,23 +1110,23 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "smartcar",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "robomaster",
       "status": "有核实记录",
-      "note": "已核实 3 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2025年 云汉交龙战队，2025 赛季：全国总冠军 1 项；2023年 云汉交龙战队；2025年校方报道回溯确认该赛季夺冠：全国总冠军 1 项；2024年 云汉交龙战队；2025年校方报道回溯确认该赛季夺冠：全国总冠军 1 项",
       "years": [
-        2025,
+        2023,
         2024,
-        2023
+        2025
       ]
     },
     {
       "contestId": "computer-design",
       "status": "有核实记录",
-      "note": "已核实 1 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2024年 软件应用与开发类；徐宇飞、陈冠宇、林中阳；Mirai僵尸网络威胁狩猎系统：全国一等奖 1 项",
       "years": [
         2024
       ]
@@ -943,13 +1134,13 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "gplt",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "lanqiao",
       "status": "有核实记录",
-      "note": "已核实 1 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2023年 密西根学院报道的三名学生；软件赛总决赛：C/C++大学A组一等奖1项；Python A组二等奖1项；Web大学组二等奖1项",
       "years": [
         2023
       ]
@@ -957,19 +1148,19 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "software-cup",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "huawei-ict",
       "status": "待核实",
-      "note": "查到创新赛及教师教学赛报道；与目录实践赛不同，相关成绩另列，不合并计数。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "embedded",
       "status": "有核实记录",
-      "note": "已核实 1 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2025年 学校报道的芯片应用赛道参赛团队：全国一等奖 2 项",
       "years": [
         2025
       ]
@@ -977,67 +1168,67 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "baidu-star",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "system-design",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "robocup-china",
       "status": "有核实记录",
-      "note": "已核实 2 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2026年 浦江国际学院报道；智能车挑战赛标准竞速赛、航天器设计与空间机器人创新创意赛：标准竞速赛冠军1项；创新创意赛亚军1项；名次不擅自换算奖项等级；2025年 巴黎卓越工程师学院报道的团队；人形机器人接力赛及乒乓球机器人赛：全国一等奖2项（接力冠军、乒乓球季军）；全国三等奖1项",
       "years": [
-        2026,
-        2025
+        2025,
+        2026
       ]
     },
     {
       "contestId": "raicom",
       "status": "待核实",
-      "note": "学院2026年12月3日新闻标题确认获金牌；正文转至微信验证页，赛项及数量尚待核实，不填总数。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "datang-cup",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "craic",
       "status": "有核实记录",
-      "note": "已核实 2 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2024年 上海交大航模队，微型无人机赛项：全国一等奖 2 项、二等奖 1 项；2023年 船建学院乔磊指导；谭桐、张睿逸、李祥泓；机器人创新赛：全国一等奖 1 项",
       "years": [
-        2024,
-        2023
+        2023,
+        2024
       ]
     },
     {
       "contestId": "iscc",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "digital-media",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "global-ai",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "outsourcing",
       "status": "有核实记录",
-      "note": "已核实 2 条公开记录；仅覆盖下列年份与团队，不是全校完整统计。",
+      "note": "2026年 ISTeam，A 类企业命题组：全国一等奖 1 项；2026年 Artificial Idiot；人工智能专项赛道D类；团队编号T2603740：全国三等奖 1 项",
       "years": [
         2026
       ]
@@ -1045,26 +1236,293 @@ window.SJTU_EVIDENCE = {
     {
       "contestId": "c4-bigdata",
       "status": "待核实",
-      "note": "官网提供2024—2026获奖名单；部分表格仅列团队、成员，不列学校，不能据此判定交大获奖或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "c4-ai",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "compiler26",
       "status": "待核实",
-      "note": "尚未核实到2023—2026年与本目录赛道一致的交大获奖记录；不表示未参赛或零获奖。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
     },
     {
       "contestId": "cpu26",
       "status": "待核实",
-      "note": "2026年官网已发布团体赛和个人赛决赛名单，附件为金山文档；尚未完成学校逐项核对。2023/2024年部分现交大学生曾代表其他高校获奖，不计作交大成绩。",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
       "years": []
+    },
+    {
+      "contestId": "innovation-china",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "challenge-academic",
+      "status": "有核实记录",
+      "note": "2025年 第十九届全国主体赛 · 机动学院报道：特等奖1项",
+      "years": [
+        2025
+      ]
+    },
+    {
+      "contestId": "challenge-startup",
+      "status": "有核实记录",
+      "note": "2026年 第十五届全国主体赛：特等奖3项、一等奖2项、三等奖1项；2024年 第十四届全国主体赛：金奖2项、铜奖4项",
+      "years": [
+        2024,
+        2026
+      ]
+    },
+    {
+      "contestId": "innovation-training",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "siemens-cup",
+      "status": "有核实记录",
+      "note": "2026年 第二十届CIMC · 工业硬件研发方向赛题二：特等奖、该赛项全国冠军",
+      "years": [
+        2026
+      ]
+    },
+    {
+      "contestId": "ic-innovation",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "ciscn",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "chinaus-maker",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "robocon",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "robot-creative",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "ican",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "iot",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "statistical-modeling",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "c4-mobile",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "c4-network",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "csp",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "ccsp",
+      "status": "有核实记录",
+      "note": "2026年 CCSP2026官方完整获奖表 · 上海交通大学：金奖1人（刘一可，第26名）",
+      "years": [
+        2026
+      ]
+    },
+    {
+      "contestId": "ccpc",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "pat",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "software-testing",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "computer-games",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "bdci",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "mcm-icm",
+      "status": "有核实记录",
+      "note": "2026年 浦江国际学院领衔或参与队伍：Meritorious Winners 7队、Honorable Mentions 12队",
+      "years": [
+        2026
+      ]
+    },
+    {
+      "contestId": "shenzhen-cup",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "huawei-codecraft",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "shanghai-computer",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "teddy",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "tianchi",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "cross-strait",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "matibei",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "digital-literacy",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "software-innovation",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "domestic-software",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "computer-ability",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "h3c",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "c4-embedded",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "c4-interaction",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "wutong",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "zte",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "c4-aigc",
+      "status": "待核实",
+      "note": "暂无已核实交大获奖数据；未找到记录不代表未参赛或未获奖。",
+      "years": []
+    },
+    {
+      "contestId": "asc",
+      "status": "有核实记录",
+      "note": "2026年 ASC26全国/国际决赛：一等奖，另获最佳呈现奖并参与超级团队奖",
+      "years": [
+        2026
+      ]
+    },
+    {
+      "contestId": "ai-safety",
+      "status": "有核实记录",
+      "note": "2026年 第二届人工智能安全竞赛 · 作品赛：一等奖1项（TraceGuard）、二等奖1项（AutoCVulFix）",
+      "years": [
+        2026
+      ]
     }
   ]
 };

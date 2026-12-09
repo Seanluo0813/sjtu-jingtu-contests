@@ -2,9 +2,10 @@
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  const sourceCanOpen=r=>{if(r.sourceAccess===200)return true;try{return r.officialAccess!=='unavailable'||new URL(r.source).hostname!==new URL(r.officialUrlCandidate).hostname;}catch{return false;}};
   const rows = window.COMPETITION_RESULTS || [], db = window.SJTU_EVIDENCE;
   const host = document.querySelector('#competitionResults');
-  host.innerHTML = `<p class="advisor-note">覆盖目录全部 ${rows.length} 项赛事 · 核对日期 ${esc(db.checkedAt)}。优先展示 2026 届官网结果；成绩按届次、赛区与赛道区分。没有完整名单时保留查询入口，不推算奖数。 <a href="results-audit.md" target="_blank" rel="noopener">核对记录</a> · <a href="competition-results.json" download>下载成绩资料</a></p>
+  host.innerHTML = `<p class="advisor-note">与目录同步 ${rows.length} 项活动 · 核对日期 ${esc(db.checkedAt)}。展示最近已核实结果与明确的届次；能力认证单列成绩说明；成绩按届次、赛区与赛道区分。没有完整名单时保留查询入口，不推算奖数。 <a href="results-audit.md" target="_blank" rel="noopener">核对记录</a> · <a href="competition-results.json" download>下载成绩资料</a></p>
     <label class="results-search">查找赛事 <input type="search" id="resultSearch" placeholder="输入赛事名称或关键词"></label>
     <p id="resultCount" class="advisor-note" aria-live="polite"></p><div class="results-list"></div>`;
   const list = host.querySelector('.results-list'), search = host.querySelector('input');
@@ -12,7 +13,7 @@
     const term=search.value.trim().toLowerCase();
     const items=rows.filter(r=>(r.name+' '+r.status+' '+r.summary).toLowerCase().includes(term));
     host.querySelector('#resultCount').textContent=`显示 ${items.length} / ${rows.length} 项赛事`;
-    list.innerHTML=items.map(r=>`<article class="result-card"><div class="result-card-head"><h3>${esc(r.name)}</h3><span class="result-status">${esc(r.status)}</span></div><p>${esc(r.summary)}</p><div class="result-links">${link(r.source,'查看成绩来源')}${r.source!==r.officialUrl?link(r.officialUrl,'赛事官网'):''}<a href="#contest/${encodeURIComponent(r.contestId)}">赛事详情 →</a></div></article>`).join('') || '<p>没有匹配的赛事。</p>';
+    list.innerHTML=items.map(r=>`<article class="result-card"><div class="result-card-head"><h3>${esc(r.name)}</h3><span class="result-status">${esc(r.status)}</span></div><p>${esc(r.summary)}</p><div class="result-links">${r.source&&sourceCanOpen(r)?link(r.source,r.resultVerified?'查看成绩来源':'查看核查依据'):'<span>官方资料链接当前无法访问</span>'}${r.officialUrl && r.officialAccess!=='unavailable' && r.source!==r.officialUrl?link(r.officialUrl,'赛事官网'):r.officialAccess==='unavailable'?'<span class="official-unavailable">赛事官网暂不可访问</span>':''}<a href="#contest/${encodeURIComponent(r.contestId)}">赛事详情 →</a></div></article>`).join('') || '<p>没有匹配的赛事。</p>';
   }
   search.addEventListener('input',draw);draw();
   const guide=document.querySelector('#sjtuGuide');

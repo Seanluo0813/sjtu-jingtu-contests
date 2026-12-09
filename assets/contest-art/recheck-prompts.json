@@ -1,0 +1,254 @@
+[
+  {
+    "id": "innovation-china",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about student technology innovation, collaborative prototype exhibit. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "innovation-china.webp"
+  },
+  {
+    "id": "challenge-academic",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about scientific research prototype, academic invention. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "challenge-academic.webp"
+  },
+  {
+    "id": "innovation-training",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about student research project exhibition, carefully constructed experimental prototype. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "innovation-training.webp"
+  },
+  {
+    "id": "challenge-startup",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about technology venture plan, elegant product prototype and branching growth structure. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "challenge-startup.webp"
+  },
+  {
+    "id": "siemens-cup",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about intelligent manufacturing robotic cell and industrial control cabinet. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "siemens-cup.webp"
+  },
+  {
+    "id": "ic-innovation",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about integrated circuit design, refined wafer and fine copper logic traces. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "ic-innovation.webp"
+  },
+  {
+    "id": "robocon",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about university robotics arena, ivory mobile robots performing a precise object transfer. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "robocon.webp"
+  },
+  {
+    "id": "ciscn",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about cybersecurity research, layered encrypted transparent structures and secure network. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "ciscn.webp"
+  },
+  {
+    "id": "robot-creative",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about creative humanoid research robot and modular intelligent tools. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "robot-creative.webp"
+  },
+  {
+    "id": "statistical-modeling",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about statistical modeling, tactile probability distribution and structured data points. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "statistical-modeling.webp"
+  },
+  {
+    "id": "chinaus-maker",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about maker invention, miniature collaborative prototype and fabrication components. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "chinaus-maker.webp"
+  },
+  {
+    "id": "iot",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about internet of things, connected sensor network around a small intelligent device. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "iot.webp"
+  },
+  {
+    "id": "c4-mobile",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about mobile application development, refined tactile phone-shaped object and modular functions. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "c4-mobile.webp"
+  },
+  {
+    "id": "ican",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about original sensor-based invention, tiny ivory smart sensor and mechanism. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "ican.webp"
+  },
+  {
+    "id": "c4-network",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about network engineering topology, elegant switches and optical connections. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "c4-network.webp"
+  },
+  {
+    "id": "csp",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about professional programming assessment, logical graph and precise algorithmic puzzle. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "csp.webp"
+  },
+  {
+    "id": "bdci",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about big data and computational intelligence, rich sculptural data clusters and neural paths. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "bdci.webp"
+  },
+  {
+    "id": "mcm-icm",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about mathematical interdisciplinary modeling, elegant ivory saddle surface and data lattice. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "mcm-icm.webp"
+  },
+  {
+    "id": "ccsp",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about long-form systems programming challenge, computational graph and layered system blocks. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "ccsp.webp"
+  },
+  {
+    "id": "ccpc",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about team programming contest, three connected ivory algorithm structures. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "ccpc.webp"
+  },
+  {
+    "id": "shanghai-computer",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about student computing application design, elegant modular software prototype exhibit. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "shanghai-computer.webp"
+  },
+  {
+    "id": "shenzhen-cup",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about real-world mathematical modeling, geometric city abstraction and analytical curved surfaces. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "shenzhen-cup.webp"
+  },
+  {
+    "id": "pat",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about programming ability assessment, precise branching logic and compact ivory computation sculpture. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "pat.webp"
+  },
+  {
+    "id": "huawei-codecraft",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about software optimization challenge, precise flow network and carefully balanced computational structures. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "huawei-codecraft.webp"
+  },
+  {
+    "id": "software-testing",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about software quality engineering, branching test paths and refined inspection geometry. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "software-testing.webp"
+  },
+  {
+    "id": "computer-games",
+    "prompt": "Use case: stylized-concept. Asset type: individual competition directory background, wide landscape 3:2. Create a refined museum-quality photographic 3D still-life about computer game algorithms, ivory strategy board and elegant branching decision tree. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic light, high-end editorial composition with quieter negative space on the left and main thematic object toward the right. Distinct, beautiful, believable subject. No text, numbers, logos, people, UI, neon, trophies or watermarks.",
+    "generator": "built-in image_gen",
+    "asset": "computer-games.webp"
+  },
+  {
+    "id": "teddy",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about data mining, refined branching data clusters. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "teddy.webp"
+  },
+  {
+    "id": "domestic-software",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about domestic software engineering, clean structured computing stack. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "domestic-software.webp"
+  },
+  {
+    "id": "cross-strait",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about student software invention exhibit, modular computing prototype. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "cross-strait.webp"
+  },
+  {
+    "id": "computer-ability",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about computing challenge, beautiful algorithm tree and data blocks. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "computer-ability.webp"
+  },
+  {
+    "id": "software-innovation",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about software innovation, layered functional prototype. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "software-innovation.webp"
+  },
+  {
+    "id": "h3c",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about digital networks, refined optical switch and connected devices. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "h3c.webp"
+  },
+  {
+    "id": "tianchi",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about cloud computing research, floating ivory computation modules. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "tianchi.webp"
+  },
+  {
+    "id": "matibei",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about programming logic, elegant interlocking algorithm puzzle. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "matibei.webp"
+  },
+  {
+    "id": "wutong",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about big data intelligence, branching data canopy sculpture. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "wutong.webp"
+  },
+  {
+    "id": "c4-embedded",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about embedded computing design, tiny precise ivory control board. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "c4-embedded.webp"
+  },
+  {
+    "id": "c4-aigc",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about generative artificial intelligence, elegant flowing parametric sculpture. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "c4-aigc.webp"
+  },
+  {
+    "id": "zte",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about communications algorithms, sophisticated ivory signal lattice. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "zte.webp"
+  },
+  {
+    "id": "digital-literacy",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about digital literacy and software, ivory geometric computing tools. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "digital-literacy.webp"
+  },
+  {
+    "id": "c4-interaction",
+    "prompt": "Use case: stylized-concept. Asset type: competition directory background, landscape 3:2. Refined museum-quality photographic 3D still-life about intelligent human computer interaction, tactile adaptive interface sculpture. Matte ivory materials, antique brass, restrained amber light, subtle deep burgundy shadows. Soft cinematic lighting, quiet left space, main thematic object toward the right. Beautiful editorial art. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "c4-interaction.webp"
+  },
+  {
+    "id": "asc",
+    "prompt": "Use case: stylized-concept. Landscape 3:2 individual competition directory art. Refined photographic 3D still-life about supercomputing, refined ivory compute cluster and brass interconnects. Matte ivory, antique brass, restrained amber, deep burgundy shadows. Beautiful soft cinematic light, quiet left space, thematic object on the right. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "asc.webp"
+  },
+  {
+    "id": "ai-safety",
+    "prompt": "Use case: stylized-concept. Landscape 3:2 individual competition directory art. Refined photographic 3D still-life about AI security, protected neural structure and layered data flow. Matte ivory, antique brass, restrained amber, deep burgundy shadows. Beautiful soft cinematic light, quiet left space, thematic object on the right. No text, numbers, logos, people, UI, neon, trophies or watermark.",
+    "generator": "built-in image_gen",
+    "asset": "ai-safety.webp"
+  }
+]

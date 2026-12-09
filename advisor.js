@@ -8,7 +8,8 @@
     数据智能: ['数据分析、机器学习工程', '数据处理流程、模型评估和实验报告'],
     硬件系统: ['嵌入式、机器人和控制工程', '系统设计、联调记录、测试报告和演示视频'],
     工程开发: ['软件工程、系统研发和产品开发', '可运行的项目、接口文档和协作记录'],
-    网络安全: ['安全工程与安全研究', '安全评估报告、系统加固记录和风险分析']
+    网络安全: ['安全工程与安全研究', '安全评估报告、系统加固记录和风险分析'],
+    综合科创: ['技术产品、交叉研究与科技创业', '可运行的技术原型、调研依据、实验报告与项目展示']
   };
   const evidence = c => db.contests[c.id] || {};
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => (
@@ -128,7 +129,10 @@
   const awardScale='同届获奖占比越低，稀缺度分值越高。以 1%、5%、15%、30% 为上限依次计 5、4、3、2 分，超过 30% 计 1 分。';
   function awardEvidence(c) {
     const d=evidence(c).difficulty;
-    if (!d) return '';
+    const national=(window.COMPETITION_RESULTS || []).find(r=>r.contestId===c.id);
+    const sourceCanOpen=(()=>{if(national?.sourceAccess===200)return true;try{return c.officialLink?.status!=='unavailable'||new URL(national?.source).hostname!==new URL(c.officialUrlCandidate).hostname;}catch{return false;}})();
+    const nationalHtml=national ? `<section class="detail-section advisor-section"><h3>赛事成绩资料</h3><p><strong>${escape(national.status)}</strong></p><p>${escape(national.summary)}</p>${national.source&&sourceCanOpen?link(national.source,national.resultVerified?'查看成绩原文':'查看查询 / 核查依据'):'<span class="official-unavailable">该官方资料链接当前无法访问</span>'}</section>` : ''; 
+    if (!d) return nationalHtml+`<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><p>${c.activityType==='能力认证'?'能力认证按成绩报告呈现，不套用竞赛奖项。':'暂无已核实获奖数据；不据此推断未获奖。'}</p></section>`;
     const score=awardScore(c), r=d.rate;
     const records=[];
     if (r && score!==null) records.push(`<article><h4>${escape(r.year)} 年获奖比例</h4><b>${percentage(r.numerator/r.denominator)}</b>
@@ -139,7 +143,7 @@
     if (d.layers || d.quotas?.length) records.push(`<article><h4>选拔流程与章程名额</h4><p>${escape(d.layers)}</p>
       ${(d.quotas||[]).map(q=>`<p><strong>${escape(q.label)} · ${percentage(q.numerator/q.denominator)}</strong><br>${escape(q.year)} 年 · ${escape(q.numerator)} / ${escape(q.denominator)} ${escape(q.unit)}<br><small>${escape(q.caveat)}</small></p>`).join('')}${link(d.source || c.officialUrl,'查看赛制资料')}</article>`);
     if (d.school) records.push(`<article><h4>交大历年参赛记录</h4><p>${escape(d.school)}</p>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
-    return records.length ? `<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : '';
+    return records.length ? nationalHtml+`<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : nationalHtml;
   }
   function keywords(c) {
     const text=[c.name,c.summary,c.eligibility,c.deliveryMode,...(c.courseRelation||[]).map(r=>r.course+' '+r.use)].join(' ');
@@ -274,14 +278,14 @@
     const shortDate = d => d ? d.slice(5).replace('-', '.') : '待定';
     const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
     const reg = c.registration || {};
-    let badge = '2026 届', badgeKind = 'neutral';
+    let badge = c.eventStatus==='paused' ? '本年暂停' : reg.year ? reg.year+' 届' : '届次待核实', badgeKind = 'neutral';
     const regOngoing = stages.some(s => s.kind === 'registration' && s.start && s.end && s.start <= today && today <= s.end);
     const anyOngoing = stages.some(s => s.start && s.end && s.start <= today && today <= s.end);
     const regUpcoming = reg.end && reg.end >= today && (!reg.start || reg.start <= today);
     if (regOngoing || regUpcoming) { badge = '报名中'; badgeKind = 'active'; }
     else if (anyOngoing) { badge = '进行中'; badgeKind = 'active'; }
     else if (stages.some(s => (s.start || s.end) > today)) { badge = '备赛中'; badgeKind = 'upcoming'; }
-    else if (stages.some(s => s.start || s.end)) { badge = '2026 已结'; badgeKind = 'done'; }
+    else if (stages.some(s => s.start || s.end)) { badge = '已知赛程已结'; badgeKind = 'done'; }
 
     const deadlineDate = reg.end || reg.start || stages.find(s => s.start || s.end)?.start || stages.find(s => s.end)?.end || '';
     const deadlineLabel = reg.end ? '报名截止' : reg.start ? '报名开启' : '参考时间';

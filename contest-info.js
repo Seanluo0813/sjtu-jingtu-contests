@@ -18,9 +18,11 @@
     image.src = item.thumbnail || ('assets/contest-art/' + encodeURIComponent(contestId) + '.webp?v=20261209scope49');
     image.alt = '';
     image.width = 216;
-    image.height = 140 * (item.spriteCount || coverCount);
-    image.style.top = (-100 * item.coverIndex) + '%';
-    image.style.height = (100 * (item.spriteCount || coverCount)) + '%';
+    image.height = 140;
+    image.style.top = '0';
+    image.style.height = '100%';
+    image.style.objectFit = 'cover';
+    image.referrerPolicy = 'no-referrer';
     image.loading = 'lazy';
     image.decoding = 'async';
     thumbnail.append(image);
@@ -116,4 +118,3 @@
 
   window.JingtuContestInfo = {renderMedia,mountCourses};
 })();
-

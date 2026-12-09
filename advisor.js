@@ -146,7 +146,7 @@
       const items=d.school.split('；').map(x=>x.replace(/。该站官方名单中交大获奖队次.*$/,'').trim()).filter(Boolean);
       records.push(`<article><h4>交大历年参赛记录</h4><ul class="award-record-list">${items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${d.schoolSource?link(d.schoolSource,'查看成绩来源'):''}</article>`);
     }
-    return records.length ? nationalHtml+`<section class="detail-section advisor-section"><h3>选拔与获奖记录</h3><div class="advisor-grid">${records.join('')}</div></section>` : nationalHtml;
+    return records.length ? nationalHtml+`<details class="detail-section advisor-section advisor-collapsible"><summary><h3>选拔与获奖记录</h3><span>展开查看</span></summary><div class="advisor-grid">${records.join('')}</div></details>` : nationalHtml;
   }
   function keywords(c) {
     const text=[c.name,c.summary,c.eligibility,c.deliveryMode,...(c.courseRelation||[]).map(r=>r.course+' '+r.use)].join(' ');
